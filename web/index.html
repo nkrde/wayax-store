@@ -996,6 +996,17 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 
 /* Content Bytes shows only in its own panel view (it stayed visible under other views) */
 .pnl:not([data-v=cb]) .pv.cbv{display:none!important}
+
+/* skill tutorial: chat box mock matches the current ask bar (plus, effort, gradient send) */
+#pnl .tut-in{padding:0 4.354px 0 6px}
+#pnl .tut-in u.tp{text-decoration:none;flex:none;width:18px;height:18px;display:grid;place-items:center;font:400 14px/1 Inter,sans-serif;color:#4e5d72}
+#pnl .tut-in s.te{text-decoration:none;flex:none;font:600 7px/1 Inter,sans-serif;color:#171829;border:.726px solid #e2e8f0;border-radius:999px;padding:4px 7px}
+#pnl .tut-in i.ts{background:linear-gradient(135deg,#5ff3e6 0%,#4fb6ea 45%,#5d95df 75%,#8a7ff0 100%);border-radius:8px}
+#pnl .tut-list span b{font-weight:500;color:#94a3b8}
+#pnl .tut-list span.hi b{color:#1b76c8}
+#pnl .tut-list.tq span{justify-content:flex-start;gap:5px}
+#pnl .tut-list.tq span:not(.h)::before{content:"";width:5px;height:7px;border-radius:2px;background:#8b5cf6;flex:none;align-self:center}
+#pnl .tut-list.tq span.h{font-weight:700;color:#0f172a;background:#f8fafc}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>
@@ -1528,10 +1539,11 @@ $('#qmenu').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-q]')
 document.addEventListener('pointerdown',e=>{if($('#qmenu').classList.contains('show')&&!e.target.closest('.qwrap'))$('#qmenu').classList.remove('show')});
 
 
-const TUT={skills:{label:'Skill Tutorial',steps:['1. Select Skill','2. Auto-Insert','3. Edit Text'],body:[
-()=>`<p class="tut-t">Step 1: Open a Skill<em>Tap +</em></p><div class="tut-list"><span>Stock Recommendation<b>+</b></span><span class="hi">Stock Fundamentals<b>−</b></span><span>Stock Technicals<b>+</b></span></div><p class="tut-p">Every skill comes with ready-made prompt questions.</p>`,
-()=>`<p class="tut-t">Step 2: Prompt Loaded in Search Bar<em>✓ Auto-Inserted</em></p><div class="tut-in"><span>Review quarterly results of <b>TATASTEEL</b></span><i><img src="../assets/v2/tut-send.svg" alt=""></i></div><p class="tut-p">The full prompt template is automatically placed into the chat search bar.</p>`,
-()=>`<p class="tut-t">Step 3: Edit &amp; Send<em>✎ Editable</em></p><div class="tut-in"><span>Review quarterly results of <b>INFY</b><i class="caret"></i></span><i><img src="../assets/v2/tut-send.svg" alt=""></i></div><p class="tut-p">Change the stock or any words, then tap send.</p>`]},
+const TUT={skills:{label:'Skill Tutorial',steps:['1. Pick Skill','2. Pick Question','3. Auto-Insert','4. Edit & Send'],body:[
+()=>`<p class="tut-t">Step 1: Pick a skill<em>Click ›</em></p><div class="tut-list"><span>Stock Recommendation<b>›</b></span><span class="hi">Stock Fundamentals<b>›</b></span><span>Stock Technicals<b>›</b></span></div><p class="tut-p">Each skill has ready-made questions for you.</p>`,
+()=>`<p class="tut-t">Step 2: Pick a question<em>Under the chat box</em></p><div class="tut-list tq"><span class="h">Stock Fundamentals</span><span class="hi">Review quarterly results of TATASTEEL</span><span>How strong is the balance sheet of INFY?</span></div><p class="tut-p">The skill's questions open below the chat box.</p>`,
+()=>`<p class="tut-t">Step 3: Question added to the chat box<em>✓ Auto-inserted</em></p><div class="tut-in"><u class="tp">+</u><span>Review quarterly results of <b>TATASTEEL</b></span><s class="te">Medium</s><i class="ts"><img src="../assets/v2/tut-send.svg" alt=""></i></div><p class="tut-p">The full question is placed in the chat box for you.</p>`,
+()=>`<p class="tut-t">Step 4: Edit and send<em>✎ Editable</em></p><div class="tut-in"><u class="tp">+</u><span>Review quarterly results of <b>INFY</b><i class="caret"></i></span><s class="te">Medium</s><i class="ts"><img src="../assets/v2/tut-send.svg" alt=""></i></div><p class="tut-p">Change the stock or any words, then press send. Use <b>+</b> to add a file or image.</p>`]},
     watch: {
       label: 'Watching To Buy Tutorial',
       desc: 'This section helps you time your trades with precision. If you’re interested in a stock but unsure when to enter, Waya analyzes technical indicators to identify the right time to buy.',

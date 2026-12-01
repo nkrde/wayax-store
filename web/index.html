@@ -2327,7 +2327,7 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
     rcard({ mb:1, logo:'sjs', name:'SJS', price:'₹550', lbl:'Initial Entry Price',
       dark:[['Returns', '114%', 'up'], ['Duration', '472 Days'], ['Date of Recommendation', '24 Jul 2023']], light:[['Sell Price', '₹1,177'], ['Sell Date', '08 Nov 2024'], DL(1)] })
   ].join('');
-  const BASKETS = [['Promising MicroCaps<br>Fundamental', 'Waya Promising MicroCaps Fundamental'], ['Promising MicroCaps<br>Fundamental', 'Waya Promising MicroCaps Fundamental'], ['Waya Promising<br>MicroCaps Fundamental', 'Waya Promising MicroCaps Fundamental']];
+  const BASKETS = [['Promising MicroCaps<br>Fundamental', 'Waya Promising MicroCaps Fundamental']];   // one basket for now; new ones get added here
   $('.rv[data-v=baskets]').innerHTML = `<h3 class="bk-t">Thematic Collections</h3><div class="bk-list">${BASKETS.map(([t], i) => `<button class="bk-card" data-b="${i}">
     <div class="bk-r1"><b>${t}</b><img src="../assets/v2/bkchev.svg" alt=""></div>
     <p class="bk-d">Companies under 1,000 crore market cap with good fundamentals poised for significant wealth creation.</p>

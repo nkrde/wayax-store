@@ -38,10 +38,21 @@ const css=`
 #wgSheet .ck{font-size:13px;margin:6px 0}#wgSheet .ck:before{content:'✓';color:#1f9d6b;font-weight:700;margin-right:8px}
 #wgSheet button{display:block;width:100%;height:46px;border-radius:12px;border:0;font:600 14px Inter;cursor:pointer;margin-top:10px}#wgSheet .s{background:#171829;color:#fff;margin-top:18px}#wgSheet .l{background:#fff;border:1px solid #d9ddec;color:#171829}#wgSheet .n{background:none;color:#8a90a6;height:32px}
 `;
-document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+document.head.insertAdjacentHTML('beforeend','<style>'+css+`
+#ob .obtop{display:flex;align-items:center;justify-content:space-between}#ob .stp{font:600 12px Inter;color:#8a90a6}
+#ob p.eb{font:600 12px Inter;color:#8a90a6;margin:0 0 6px;letter-spacing:.02em}
+#ob .note{text-align:center;font-size:11.5px;color:#8a90a6;margin:10px 0 0}
+#ob .vchip{display:inline-flex;align-items:center;gap:6px;background:#e7f7ef;border:1px solid #b7e4cc;color:#166a45;border-radius:99px;padding:5px 12px;font:600 12px Inter;margin:0 0 12px}
+#ob .g.pri{background:#171829;color:#fff;border-color:#171829}
+#ob .otpo{display:flex;justify-content:space-between;margin-top:10px}#ob .lnk2{background:none;border:0;font:600 12.5px Inter;color:#171829;cursor:pointer;padding:0}#ob .lnk2:disabled{color:#9aa0ad;cursor:default}
+#ob .nudge{display:flex;gap:8px;background:#fff4f2;border:1px solid #f5c2bb;color:#8a2d22;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:-4px 0 6px}#ob .nudge[hidden]{display:none}
+#ob .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#ob .lg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid #e3e6ef;background:#fff;cursor:pointer;text-align:left}#ob .lg b{font:600 15px Inter}#ob .lg span{font-size:11.5px;color:#8a90a6}#ob .lg.on{border-color:#171829;box-shadow:0 0 0 3px rgba(23,24,41,.08)}
+#ob .wtag{font-style:normal;font-size:10.5px;font-weight:600;color:#166a45;background:#e7f7ef;border-radius:99px;padding:2px 8px}
+#ob .dlg .in button[data-loc="0"]{color:#5f6680}
+`+'</style>');
 const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 const LOGO='../assets/ai/logo.svg';
-const S={flow:'signup',phone:'',gmail:'',gname:'',name:'',age:''};
+const S={flow:'signup',phone:'',gmail:'',gname:'',name:'',age:'',mail:''};
 const ob=document.createElement('div');ob.id='ob';document.body.appendChild(ob);
 const bars=n=>'<div class="bars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
 const head=n=>'<div class="obbr"><img src="'+LOGO+'" alt="">WayaX</div>'+(n?bars(n):'<div style="height:22px"></div>');
@@ -53,71 +64,111 @@ function welcome(){
  '<button class="btn" id="oNew">Get started, it’s free</button><button class="btn sec" id="oHave">I already have an account</button>');
  $('#oNew').onclick=()=>{S.flow='signup';S.gmail='';S.gname='';mobile()};
  $('#oHave').onclick=login;
- $('#oDemo').onclick=()=>{try{localStorage.removeItem('wxwLast')}catch(e){}welcome()};
+ $('#oDemo').onclick=()=>{try{localStorage.removeItem('wxwLast');localStorage.removeItem('wxwLangSet')}catch(e){}lang()};
+}
+const N=6;const step=(n,eb)=>'<div class="obtop"><div class="obbr"><img src="'+LOGO+'" alt="">WayaX</div>'+(n?'<span class="stp">'+n+' of '+N+'</span>':'')+'</div>'+(n?'<div class="bars">'+Array.from({length:N},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>':'<div style="height:22px"></div>')+(eb?'<p class="eb">'+eb+'</p>':'');
+const MAIL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+const fmt=p=>'+91 '+p.replace(/(\d{5})(\d{5})/,'$1 $2');
+let tick=0;function timer(id){clearInterval(tick);let t=30;const el=$(id);const paint=()=>{if(!el)return;el.disabled=t>0;el.textContent=t>0?'Resend in 00:'+String(t).padStart(2,'0'):'Resend code'};paint();tick=setInterval(()=>{t--;paint();if(t<=0)clearInterval(tick)},1000);}
+/* language: same first step as the app (after the intro video) */
+function lang(){
+ const L=[['English','English'],['हिन्दी','Hindi'],['ગુજરાતી','Gujarati'],['मराठी','Marathi'],['ਪੰਜਾਬੀ','Punjabi'],['ಕನ್ನಡ','Kannada'],['தமிழ்','Tamil'],['తెలుగు','Telugu']];
+ let cur='English';try{cur=localStorage.getItem('wxLang')||'English'}catch(e){}
+ card(step(0,'Your language')+'<h2>Choose your language</h2><p class="d">You can change this later in the menu.</p><div class="lgrid">'+L.map(([n,e])=>'<button class="lg'+(e===cur?' on':'')+'" data-l="'+e+'"><b>'+n+'</b><span>'+e+'</span></button>').join('')+'</div><button class="btn" id="oLg">Continue</button>');
+ ob.querySelectorAll('.lg').forEach(x=>x.onclick=()=>{cur=x.dataset.l;ob.querySelectorAll('.lg').forEach(y=>y.classList.toggle('on',y===x))});
+ $('#oLg').onclick=()=>{try{localStorage.setItem('wxLang',cur)}catch(e){}LS.set('wxwLangSet',1);const ll=$('#langL'),f=L.find(x=>x[1]===cur);if(ll&&f)ll.textContent=f[0];welcome()};
 }
 function mobile(){
  const su=S.flow==='signup';
- card(head(su?1:0)+'<h2>'+(su?'Verify your mobile number':'Log in with your mobile number')+'</h2><p class="d">Enter your mobile number. We’ll send you a 6-digit code to verify it.</p>'+
+ card(step(su?1:0,su?'Secure your account':'Welcome back')+'<h2>'+(su?'What’s your mobile number?':'Log in with your mobile number')+'</h2><p class="d">'+(su?'We’ll send a one-time password to verify that it’s really you.':'Enter the number linked to your WayaX account. We’ll send you a one-time password.')+'</p>'+
  '<div class="f"><label for="oPh">Mobile number<em class="rq">*</em></label><div class="row"><span class="cc">+91</span><input id="oPh" inputmode="numeric" placeholder="98765 43210" maxlength="11"></div><p class="err" id="oPe">Enter your mobile number</p><p class="hint">Standard charges may apply.</p></div>'+
- '<button class="btn" id="oSend">Send code</button><button class="lnk mut" id="oBack">Back</button>');
+ '<button class="btn" id="oSend">Send OTP</button><button class="lnk mut" id="oBack">Back</button>');
  const i=$('#oPh'),b=$('#oSend');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,10);i.classList.remove('bad');$('#oPe').classList.remove('on')};
- const go=()=>{if(i.value.length!==10){i.classList.add('bad');$('#oPe').textContent=i.value?'Enter all 10 digits':'Enter your mobile number';$('#oPe').classList.add('on');return}S.phone=i.value;otp()};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
+ const go=()=>{if(i.value.length!==10){i.classList.add('bad');$('#oPe').textContent=i.value?'Invalid phone number. Check the digits and country code.':'Enter your mobile number';$('#oPe').classList.add('on');return}S.phone=i.value;otp()};b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
  $('#oBack').onclick=su?welcome:login;
+}
+function codeStep(o){
+ card(step(o.n,o.eb)+'<h2>'+o.t+'</h2><p class="d">'+o.d+'</p>'+
+ '<div class="f"><input id="oC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="letter-spacing:8px;font-size:18px;text-align:center" aria-label="6-digit code"><p class="err" id="oCe">'+o.err+'</p>'+
+ '<div class="otpo"><button class="lnk2" id="oEd">'+o.edit+'</button><button class="lnk2" id="oRs" disabled>Resend in 00:30</button></div><p class="hint">Use the latest code, or request a new one. Any 6 digits work in this demo, except 000000.</p></div>'+
+ '<button class="btn" id="oV" disabled>'+o.btn+'</button>'+(o.note?'<p class="note">'+o.note+'</p>':''));
+ timer('#oRs');
+ const i=$('#oC'),b=$('#oV');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);b.disabled=i.value.length!==6;i.classList.remove('bad');$('#oCe').classList.remove('on')};
+ const go=()=>{if(b.disabled)return;if(i.value==='000000'){i.classList.add('bad');$('#oCe').classList.add('on');return}clearInterval(tick);o.ok()};
+ b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};$('#oEd').onclick=()=>{clearInterval(tick);o.back()};
+ $('#oRs').onclick=()=>{i.value='';b.disabled=true;timer('#oRs');window.toast&&toast(o.resent)};
 }
 function otp(){
  const su=S.flow==='signup';
- card(head(su?2:0)+'<h2>Enter the 6-digit code</h2><p class="d">Sent to +91 '+S.phone.replace(/(\d{5})(\d{5})/,'$1 $2')+'. <a href="#" id="oEd" style="color:#b7791f;font-weight:600;text-decoration:none">Change</a></p>'+
- '<div class="f"><label for="oC">Verification code</label><input id="oC" inputmode="numeric" maxlength="6" placeholder="••••••" style="letter-spacing:8px;font-size:18px"><p class="err" id="oCe">That code didn’t work. Try again.</p><p class="hint">Any 6 digits work in this demo, except 000000.</p></div>'+
- '<button class="btn" id="oV" disabled>Verify &amp; continue</button>');
- const i=$('#oC'),b=$('#oV');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);b.disabled=i.value.length!==6;i.classList.remove('bad');$('#oCe').classList.remove('on')};
- const go=()=>{if(b.disabled)return;if(i.value==='000000'){i.classList.add('bad');$('#oCe').classList.add('on');return}if(su)gmail();else done(true)};
- b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};$('#oEd').onclick=e=>{e.preventDefault();mobile()};
+ codeStep({n:su?2:0,eb:su?'Verify your number':'Secure log in',t:'Enter your verification code',d:'We sent a 6-digit OTP to '+fmt(S.phone)+'.',err:'Incorrect OTP. Check the code and try again.',edit:'Edit number',btn:su?'Verify &amp; continue':'Verify &amp; log in',note:su?'Next, link your email.':'',resent:'A new OTP is on its way.',back:mobile,ok:()=>su?linkMail():done(true)});
 }
-function gmail(){
- const on=!!S.gmail;
- card(head(3)+'<h2>Link your Gmail?</h2><p class="d">Optional. Link Google once and next time you can log in with one tap, no OTP needed.</p>'+
- (on?'<div class="linked"><span class="av">'+S.gname[0]+'</span><span style="flex:1"><b>'+S.gmail+'</b>Linked · one-tap log in is on</span><a href="#" id="oUn" style="font-weight:600;color:#b7791f;text-decoration:none;font-size:12.5px">Change</a></div><button class="btn" id="oG2">Continue</button>'
-     :'<button class="g" id="oG">'+G+'Continue with Google</button><button class="lnk" id="oSkip">Skip for now</button>'));
- if(on){$('#oUn').onclick=e=>{e.preventDefault();S.gmail='';S.gname='';gmail()};$('#oG2').onclick=about;}
- else{$('#oG').onclick=()=>pick('link');$('#oSkip').onclick=()=>{S.gmail='';S.gname='';about()};}
+/* Link your email: Gmail or any mail (the app adds Apple on iPhone) */
+function linkMail(){
+ card(step(3,'Stay in the loop')+'<div class="vchip">✓ '+fmt(S.phone)+' verified</div><h2>Link your email</h2><p class="d">For account updates and important messages from WayaX. Gmail also gives you one-tap log in.</p>'+
+ '<button class="g pri" id="oGm">'+G+'Continue with Gmail</button><button class="g" id="oMl" style="margin-top:10px">'+MAIL+'Continue with Mail</button><p class="note">Next, your name and age.</p>');
+ $('#oGm').onclick=()=>pick('link');$('#oMl').onclick=()=>email();
+}
+function email(){
+ const lg=S.flow==='mail';
+ card(step(lg?0:3,lg?'Welcome back':'Stay in the loop')+'<h2>'+(lg?'Log in with your email':'What’s your email address?')+'</h2><p class="d">'+(lg?'Enter the email linked to your WayaX account. We’ll send you a 6-digit code.':'Add your email for account updates and important messages from WayaX.')+'</p>'+
+ '<div class="f"><label for="oEm">Email address<em class="rq">*</em></label><input id="oEm" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" maxlength="80" value="'+(S.mail||'')+'"><p class="err" id="oEe">Enter your email</p><p class="hint">Your email won’t be shown on your profile.</p></div>'+
+ '<button class="btn" id="oEb">Continue</button>'+(lg?'':'<p class="note">Next, verify your email.</p>')+'<button class="lnk mut" id="oEbk">Back</button>');
+ const i=$('#oEm');i.oninput=()=>{i.classList.remove('bad');$('#oEe').classList.remove('on')};
+ const go=()=>{const v=i.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){i.classList.add('bad');$('#oEe').textContent=v?'Enter a valid email address':'Enter your email';$('#oEe').classList.add('on');return}S.mail=v;eotp()};
+ $('#oEb').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};$('#oEbk').onclick=lg?login:linkMail;
+}
+function eotp(){
+ const lg=S.flow==='mail';
+ codeStep({n:lg?0:4,eb:'Verify your email',t:'Enter the code from your email',d:'We sent a 6-digit code to '+S.mail+'.',err:'Incorrect code. Check your email and try again.',edit:'Edit email',btn:lg?'Verify &amp; log in':'Verify &amp; continue',note:lg?'':'Next, we’ll get to know you better.',resent:'A new code is on its way.',back:email,ok:()=>{if(lg){done(true);return}about()}});
 }
 function pick(mode){
  const A=[['Rahul','rahul@gmail.com'],['Rahul Work','rahul.work@gmail.com']];
  card('<div class="obbr" style="font-size:16px">'+G+'<span>Choose an account</span></div><p class="d" style="margin:6px 0 18px">to continue to WayaX</p>'+
- A.map((a,k)=>'<button class="acct" data-k="'+k+'"><span class="av">R</span><span class="t"><b>'+a[0]+'</b>'+a[1]+'</span></button>').join('')+'<button class="lnk mut" id="oPc">Cancel</button>');
+ A.map((a,k)=>'<button class="acct" data-k="'+k+'"><span class="av">R</span><span class="t"><b>'+a[0]+'</b>'+a[1]+'</span>'+(mode==='login'&&k===0?'<em class="wtag">WayaX account</em>':'')+'</button>').join('')+'<button class="lnk mut" id="oPc">Cancel</button>');
  ob.querySelectorAll('.acct').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.k];
-  if(mode==='link'){S.gmail=a[1];S.gname=a[0].replace(/ Work$/,'');gmail();return}
+  if(mode==='link'){S.gmail=a[1];S.mail=a[1];S.gname=a[0].replace(/ Work$/,'');about();return}
   const l=last(),known=(l&&l.gmail)||'rahul@gmail.com';
   if(a[1]===known){S.name=(l&&l.name)||'Rahul';done(true);return}
-  card(head(0)+'<h2>No WayaX account for this Gmail</h2><p class="d">'+a[1]+' isn’t linked to an account. Log in with your mobile number, then link Gmail from Profile.</p><button class="btn" id="oNp">Log in with phone OTP</button><button class="btn sec" id="oNs">Sign up instead</button><button class="lnk mut" id="oNc">Cancel</button>');
+  card(step(0)+'<h2>No WayaX account for this Gmail</h2><p class="d">'+a[1]+' isn’t linked to an account. Log in with your mobile number, then link Gmail from Profile.</p><button class="btn" id="oNp">Log in with phone OTP</button><button class="btn sec" id="oNs">Sign up instead</button><button class="lnk mut" id="oNc">Cancel</button>');
   $('#oNp').onclick=()=>{S.flow='login';mobile()};$('#oNs').onclick=()=>{S.flow='signup';S.gmail='';mobile()};$('#oNc').onclick=login;});
- $('#oPc').onclick=mode==='link'?gmail:login;
+ $('#oPc').onclick=mode==='link'?linkMail:login;
 }
+/* name and age, with the minimum-age state (18+) */
 function about(){
- card(head(4)+'<h2>Your name and age</h2><p class="d">We use these to personalise WayaX and check that you’re eligible to join.</p>'+
- '<div class="f"><label for="oN">Name<em class="rq">*</em></label><input id="oN" placeholder="Your name" value="'+(S.gname||'')+'"><p class="hint">'+(S.gname?'From your Google account. You can change it.':'What should we call you?')+'</p><p class="err" id="oNe">Enter your name</p></div>'+
- '<div class="f"><label for="oA">Age<em class="rq">*</em></label><input id="oA" inputmode="numeric" maxlength="3" placeholder="Your age in years"><p class="err" id="oAe">You need to be 18 or older to join WayaX.</p></div>'+
- '<button class="btn" id="oAb">Continue</button><p class="hint" style="text-align:center;margin-top:10px">Next, your city.</p>');
- const n=$('#oN'),a=$('#oA'),b=$('#oAb');const chk=()=>{a.value=a.value.replace(/\D/g,'').slice(0,3);[a,n].forEach(x=>x.classList.remove('bad'));$('#oAe').classList.remove('on');$('#oNe').classList.remove('on')};
- n.oninput=chk;a.oninput=chk;if(S.gname)setTimeout(()=>a.focus(),80);
- const go=()=>{let bad=0;if(n.value.trim().length<2){n.classList.add('bad');$('#oNe').classList.add('on');bad=1}if(!a.value){a.classList.add('bad');$('#oAe').textContent='Enter your age';$('#oAe').classList.add('on');bad=1}else if(+a.value<18){a.classList.add('bad');$('#oAe').textContent='You need to be 18 or older to join WayaX.';$('#oAe').classList.add('on');bad=1}if(bad)return;S.name=n.value.trim().replace(/^./,c=>c.toUpperCase());S.age=a.value;loc()};
- b.onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};
+ card(step(5,'A little about you')+'<h2>Your name and age</h2><p class="d">We use these to personalise WayaX and check that you’re eligible to join.</p>'+
+ '<div class="f"><label for="oN">Name<em class="rq">*</em></label><input id="oN" placeholder="Your name" maxlength="40" value="'+(S.gname||'')+'"><p class="hint" id="oNh">'+(S.gname?'From your Google account. You can change it.':'What should we call you?')+'</p><p class="err" id="oNe">Enter your name</p></div>'+
+ '<div class="f"><label for="oA">Age<em class="rq">*</em></label><div class="row"><input id="oA" inputmode="numeric" maxlength="3" placeholder="Your age"><span class="cc" style="width:auto;padding:0 14px;font-weight:500;color:#5f6680">years</span></div><p class="hint">Enter your age in completed years.</p><p class="err" id="oAe">Enter your age</p></div>'+
+ '<div class="nudge" id="oNg" hidden>You can’t continue setup yet. Entered it by mistake? Review your age.</div>'+
+ '<button class="btn" id="oAb">Continue</button><button class="lnk" id="oSup" hidden>Contact support</button><p class="note" id="oAn">Next, we’ll ask to use your location.</p>');
+ const n=$('#oN'),a=$('#oA'),b=$('#oAb');let under=false;
+ const clear=()=>{under=false;[a,n].forEach(x=>x.classList.remove('bad'));$('#oAe').classList.remove('on');$('#oNe').classList.remove('on');$('#oNg').hidden=true;$('#oSup').hidden=true;b.textContent='Continue';$('#oAn').textContent='Next, we’ll ask to use your location.'};
+ n.oninput=()=>{$('#oNh').textContent='What should we call you?';clear()};a.oninput=()=>{a.value=a.value.replace(/\D/g,'').slice(0,3);clear()};if(S.gname)setTimeout(()=>a.focus(),80);
+ const go=()=>{if(under){clear();a.select();a.focus();return}
+  let bad=0;if(n.value.trim().length<2){n.classList.add('bad');$('#oNe').classList.add('on');bad=1}
+  const v=+a.value;if(!a.value||v<1||v>110){a.classList.add('bad');$('#oAe').textContent=a.value?'Enter a valid age':'Enter your age';$('#oAe').classList.add('on');bad=1}
+  if(bad)return;
+  if(v<18){under=true;a.classList.add('bad');$('#oAe').textContent='You don’t meet the minimum age requirement.';$('#oAe').classList.add('on');$('#oNg').hidden=false;$('#oSup').hidden=false;b.textContent='Review my age';$('#oAn').textContent='Need help? We’re here for you.';a.blur();return}
+  S.name=n.value.trim().replace(/^./,c=>c.toUpperCase());S.age=a.value;loc()};
+ b.onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('#oSup').onclick=()=>window.toast&&toast('Support chat is coming soon. Write to us at support@thewaya.com.');
 }
+/* city: the browser asks for location first, the city fills in if allowed */
 function loc(){
- card(head(5)+'<h2>Where are you based?</h2><p class="d">Your city helps WayaX bring you more relevant news and ideas.</p>'+
- '<div class="f"><label for="oCt">City or town<em class="rq">*</em></label><input id="oCt" placeholder="e.g. Mumbai, India"><p class="err" id="oCte">Enter your city to continue</p><p class="hint">Only your city is needed, not your exact address.</p></div>'+
- '<button class="btn" id="oCb">Continue</button>');
+ card(step(6,'Make it local')+'<h2>Where are you based?</h2><p class="d">Your city helps WayaX bring you more relevant news, insights and recommendations.</p>'+
+ '<div class="f"><label for="oCt">City or town<em class="rq">*</em></label><input id="oCt" placeholder="e.g. Mumbai, India" maxlength="60"><p class="err" id="oCte">Enter your city to continue</p><p class="hint">Only your city is needed, not your exact address.</p></div>'+
+ '<button class="btn" id="oCb">Continue</button><p class="note">Next, you’re in.</p>'+
+ '<div class="dlg" id="oLoc"><div class="in"><b>Allow “WayaX” to use your location?</b><p>We use your city to show local market timings and relevant ideas. You can change this in your browser settings.</p><button data-loc="1">Allow while visiting the site</button><button data-loc="1">Allow this time</button><button data-loc="0">Never allow</button></div></div>');
  const c=$('#oCt');c.oninput=()=>{c.classList.remove('bad');$('#oCte').classList.remove('on')};
+ $('#oLoc').onclick=e=>{const x=e.target.closest('[data-loc]');if(!x)return;$('#oLoc').remove();if(x.dataset.loc==='1'){c.value='Mumbai, India'}setTimeout(()=>c.focus(),60)};
  const go=()=>{if(!c.value.trim()){c.classList.add('bad');$('#oCte').classList.add('on');return}S.city=c.value.trim();done(false)};$('#oCb').onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()};
 }
 function login(){
  const l=last();S.flow='login';
- card(head(0)+'<h2>Log in to WayaX</h2><p class="d">Pick up where you left off.</p>'+
- (l?'<button class="acct" id="oSaved"><span class="av">'+(l.name||'R')[0]+'</span><span class="t"><b>Continue as '+(l.name||'Rahul')+'</b>+91 '+(l.phone||'98765 43210').replace(/^(\d{2})\d{3}\s?\d{2}(\d{3})$/,'$1••• ••$2')+' · last used here</span><span style="color:#9aa0ad;font-size:18px">›</span></button>':'')+
- '<div class="or">or log in with</div><div class="two"><button class="g" id="oLg">'+G+'Google</button><button class="g" id="oLp">📱 Phone OTP</button></div>'+
+ card(step(0,'Welcome back')+'<h2>Log in to WayaX</h2><p class="d">Pick up where you left off.</p>'+
+ (l?'<button class="acct" id="oSaved"><span class="av">'+(l.name||'R')[0]+'</span><span class="t"><b>Continue as '+(l.name||'Rahul')+'</b>+91 '+(l.phone||'98765 43210').replace(/^(\d{2})\d{3}\s?\d{2}(\d{3})$/,'$1••• ••$2')+' · last used here</span><span style="color:#9aa0ad;font-size:18px">›</span></button><button class="lnk mut" id="oOther" style="margin-top:0">Not you? Use another account</button>':'')+
+ '<div class="or">or log in with</div><div class="two"><button class="g" id="oLg">'+G+'Google</button><button class="g" id="oLm">'+MAIL+'Mail</button></div><button class="g" id="oLp" style="margin-top:10px">📱 Phone OTP</button>'+
  '<button class="lnk" id="oLn">New to WayaX? Sign up</button><button class="lnk mut" id="oLb">Back</button>');
- if(l)$('#oSaved').onclick=()=>{S.name=l.name||'Rahul';done(true)};
- $('#oLg').onclick=()=>pick('login');$('#oLp').onclick=mobile;$('#oLn').onclick=()=>{S.flow='signup';S.gmail='';mobile()};$('#oLb').onclick=welcome;
+ if(l){$('#oSaved').onclick=()=>{S.name=l.name||'Rahul';done(true)};$('#oOther').onclick=mobile;}
+ $('#oLg').onclick=()=>pick('login');$('#oLm').onclick=()=>{S.flow='mail';S.mail='';email()};$('#oLp').onclick=mobile;$('#oLn').onclick=()=>{S.flow='signup';S.gmail='';S.gname='';mobile()};$('#oLb').onclick=welcome;
 }
 function setName(nm){const hi=$('#hi');if(hi)hi.textContent=nm?'X, '+nm:'X';const a=$('#acmName');if(a)a.textContent=nm||'Guest';const v=$('#acmAva');if(v)v.textContent=(nm||'G')[0];}
 function done(back){
@@ -152,6 +203,6 @@ if(typeof orig==='function')window.send=function(){if(!isG())return orig.apply(t
 /* logout returns to the welcome screen */
 const lo=document.getElementById('loYes');if(lo)lo.onclick=()=>{try{const k=localStorage.getItem('wxwLast');localStorage.clear();if(k)localStorage.setItem('wxwLast',k)}catch(e){}location.reload()};
 /* start */
-if(LS.get('wxwIn')){ob.remove();const l=last();if(l)setName(l.name)}else welcome();
+if(LS.get('wxwIn')){ob.remove();const l=last();if(l)setName(l.name)}else if(!LS.get('wxwLangSet'))lang();else welcome();
 window.WXWEB={welcome:()=>{try{localStorage.removeItem('wxwIn')}catch(e){}document.body.appendChild(ob);ob.classList.remove('out');welcome()}};
 })();

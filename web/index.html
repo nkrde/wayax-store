@@ -968,6 +968,31 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .bp-bar{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:10px;color:#fff;font:600 12px Inter}.bp-bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}.bp-bar b{display:block;height:3px;width:0;border-radius:2px;background:#2e98ed}
 .bp-m{display:flex;align-items:center;gap:8px;font:400 12.5px Inter;color:#6b7080}.bp-m .cb-new{position:static}
 #bpTitle{margin:0;font:700 17px/1.35 Sora,sans-serif;color:#171829}.bp-d{margin:0;font:400 13.5px/1.5 Inter;color:#4b5060}
+
+/* plus menu (same as the app): add file, add image, saved prompts */
+.ask .pm-pop{position:absolute;left:10px;bottom:calc(100% + 10px);z-index:60;width:236px;padding:6px;border-radius:20px;background:#fff;border:1px solid #e6e8ef;box-shadow:0 10px 30px rgba(23,24,41,.14);display:flex;flex-direction:column;opacity:0;transform:translateY(8px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.22,1,.36,1)}
+.ask .pm-pop.on{opacity:1;transform:none;pointer-events:auto}
+.ask .pm-pop button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;font:500 14.5px Inter,sans-serif;color:#171829;text-align:left;cursor:pointer}
+.ask .pm-pop button:hover{background:#f3f5f9}
+.ask .pm-pop button i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#eef6fd;flex:none}
+.ask .pm-pop hr{border:0;height:1px;background:#eceef3;margin:4px 10px}
+.ask .att-row{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(100% + 8px);display:flex;gap:6px;flex-wrap:wrap}
+.ask .att{display:inline-flex;align-items:center;gap:6px;max-width:240px;height:32px;padding:0 6px 0 10px;border-radius:16px;background:#fff;border:1px solid #e2e6ee;box-shadow:0 2px 8px rgba(0,0,0,.06);font:500 12.5px Inter,sans-serif;color:#171829}
+.ask .att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ask .att button{width:22px;height:22px;border:0;border-radius:11px;background:#eef0f4;color:#4b5060;font:600 13px/1 Inter;cursor:pointer}
+.attach{cursor:pointer;border:0;background:transparent}.attach:hover{background:#f3f5f9}
+
+.cb2 .tn.rp{background:linear-gradient(160deg,#2d8ee6,#1f86df 45%,#8a7ff0);display:grid;place-items:center}
+.cb-rp{display:flex;flex-direction:column;align-items:center;gap:4px}.cb-rp em{font:700 10px Inter,sans-serif;font-style:normal;color:#fff;letter-spacing:1px;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:6px}
+.cb-ty.rp{background:#eef0ff;color:#4f46e5}
+
+/* same as the app (v1.7): In House gradient send button, focus ring, chat box grows 1 to 5 lines */
+.ask .send{background:linear-gradient(135deg,#5ff3e6 0%,#4fb6ea 45%,#5d95df 75%,#8a7ff0 100%);box-shadow:0 3px 10px rgba(79,182,234,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.ask{height:auto!important;min-height:72px;padding-top:14px;padding-bottom:14px}
+.ask.tall{align-items:flex-end}
+.ask textarea{max-height:109px!important;overflow-y:auto;scrollbar-width:none}
+.ask textarea::-webkit-scrollbar{display:none}
+.ask:focus-within{box-shadow:0 0 0 1px rgba(95,243,230,.55),0 0 0 1px rgba(138,127,240,.4),0 7px 14px rgba(0,0,0,.08)}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>
@@ -1045,7 +1070,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
     <div class="ch-empty"><span class="ch-eic"><img src="../assets/v3/message-circle.svg" alt=""></span><div class="ch-ecopy"><b>No conversations yet</b><p>You haven’t started a chat yet.<br>Start a new chat to begin a conversation with WayaX.</p></div><button class="ch-hint" id="chStart"><img src="../assets/v3/plus-blue.svg" alt="">Start your first chat</button></div>
   </div>
     <div class="pf"><button class="addsk" id="histNew"><em>+</em>New Chat</button></div></div>
-  <div class="pv cbv" data-v="cb"><p class="cb-st">Get updated in a simple way</p><div class="cb-tabs" id="cbTabs"><button class="on" data-f="all">All</button><button data-f="VIDEO">Videos</button><button data-f="READ">Reads</button></div><div class="cb-list" id="cbList"></div>
+  <div class="pv cbv" data-v="cb"><p class="cb-st">Get updated in a simple way</p><div class="cb-tabs" id="cbTabs"><button class="on" data-f="bites">Bytes</button><button data-f="blogs">Blogs</button><button data-f="research">Research</button></div><div class="cb-list" id="cbList"></div>
     <div class="cb-play" id="cbPlay" hidden><button class="cb-bk" id="cbBk">‹ All bytes</button><div class="bp-v"><img id="bpImg" alt=""><button id="bpPlay" aria-label="Play"></button><div class="bp-bar"><span id="bpT">0:00</span><i><b id="bpP"></b></i><span id="bpD"></span></div></div><div class="bp-m" id="bpM"></div><h3 id="bpTitle"></h3><p class="bp-d">A short update from the WayaX research team. The full video plays here once WayaX Research is connected.</p></div></div>
   <div class="pv rsx wxh" data-v="aiu"><button class="wxx" aria-label="Close" onclick="closeView()">✕</button><section class="screen wxs active" id="aiu"></section></div>
   <div class="pv rsx wxh" data-v="plan"><button class="wxx" aria-label="Close" onclick="closeView()">✕</button><section class="screen wxs active" id="plan"></section></div>
@@ -1385,7 +1410,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
   <div class="wchat" id="chat"></div>
   <div class="wxbn" id="wxBn"></div>
   <div class="ask focus" id="ask">
-    <button class="attach" data-toast="Attach an Excel workbook" aria-label="Attach an Excel workbook"><img src="fx/paperclip.svg" width="19" height="19" alt=""></button>
+    <button class="attach" id="plusBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Add file, image or saved prompt"><img src="../assets/ai/plus-dark.svg" width="34" height="34" alt=""></button><div class="pm-pop" id="pmPop" role="menu" aria-label="Add to your question"><button role="menuitem" id="pmFile"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e98ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></i>Add file</button><button role="menuitem" id="pmImg"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e98ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></i>Add image</button><hr><button role="menuitem" id="pmSaved"><i style="background:#fdf3e4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d68a1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i>Saved prompts</button><input type="file" id="pmFileIn" accept=".pdf,.csv,.xls,.xlsx,.doc,.docx,.txt" hidden><input type="file" id="pmImgIn" accept="image/*" hidden></div>
         <textarea id="q" rows="1" placeholder="Ask WayaX about stocks, entry zones, F&amp;Q, portfolio analysis, track record.."></textarea>
     <div class="qwrap" style="position:relative"><button class="qual" id="qual" aria-haspopup="menu" aria-expanded="false" aria-label="Effort"><span id="qv">Medium</span><img src="fx/chev-up-quality.svg" width="13" height="13" alt=""></button>
       <div class="qmenu" id="qmenu" role="menu"><p class="eh">Effort</p>
@@ -1493,7 +1518,7 @@ const syncAskW=()=>main.style.setProperty('--askw',ask.offsetWidth+'px');try{new
 const focusOn=v=>{ask.classList.toggle('focus',v);main.classList.toggle('focusmode',v)};
 q.addEventListener('focus',()=>focusOn(true));
 
-q.addEventListener('input',()=>{q.style.height='24px';q.style.height=Math.min(q.scrollHeight,180)+'px'});
+q.addEventListener('input',()=>{q.style.height='22px';const h=Math.min(q.scrollHeight,109);q.style.height=h+'px';ask.classList.toggle('tall',h>30)});
 let eff=LSget('wxEffort','Medium');const paintEff=()=>{$('#qv').textContent=eff;document.querySelectorAll('#qmenu [data-q]').forEach(b=>{b.classList.toggle('on',b.dataset.q===eff);b.setAttribute('aria-checked',b.dataset.q===eff)})};paintEff();
 $('#qual').onclick=e=>{e.stopPropagation();const o=!$('#qmenu').classList.contains('show');$('#qmenu').classList.toggle('show',o);$('#qual').setAttribute('aria-expanded',o)};
 $('#qmenu').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-q]');if(!b)return;eff=b.dataset.q;try{localStorage.setItem('wxEffort',eff)}catch(x){}paintEff();setTimeout(()=>{$('#qmenu').classList.remove('show');$('#qual').setAttribute('aria-expanded',false)},140)};
@@ -2336,18 +2361,40 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
 <script>
 (function(){const $=q=>document.querySelector(q),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const PL='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>',CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7080" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
- const I=[['thumb-week.webp','Week of 16th Nov 2026','4 days ago','9 min','VIDEO',1,'9:04'],['thumb-week.webp','Week of 09th Nov 2026','08 Nov','10 min','VIDEO',0,'10:12'],['thumb-sector.webp','Monthly Sectoral Update Nov 2026','01 Nov','12 min','VIDEO',1,'12:04'],['thumb-1.png','Russia-Ukraine war has its impact on wheat','2 days ago','2 min read','READ',1,''],['thumb-3.png','HDFC Bank after margining','3 days ago','5 min','VIDEO',0,'5:30'],['thumb-2.png','Bursting myths about the P/E ratio','1 week ago','6 min','VIDEO',0,'6:40']];
- let f='all',tm=null,pos=0,len=1;
- const paint=()=>{$('#cbList').innerHTML=I.map((x,i)=>[x,i]).filter(([x])=>f==='all'||x[4]===f).map(([x,i])=>`<button class="cb2" data-cb="${i}"><span class="tn"><img src="../assets/rs/${x[0]}" alt="">${x[4]==='VIDEO'?PL:''}${x[5]?'<span class="cb-new">NEW</span>':''}</span><span class="bd"><b>${esc(x[1])}</b><span class="mt">${CK}<span>${x[2]}</span><i></i><span>${x[3]}</span><span class="cb-ty ${x[4]==='READ'?'rd':''}">${x[4]}</span></span></span></button>`).join('')};
+ const I=[['thumb-week.webp','Week of 16th Nov 2026','4 days ago','9 min','VIDEO',1,'9:04','bites'],['thumb-week.webp','Week of 09th Nov 2026','08 Nov','10 min','VIDEO',0,'10:12','bites'],['thumb-sector.webp','Monthly Sectoral Update Nov 2026','01 Nov','12 min','VIDEO',1,'12:04','bites'],['thumb-3.png','HDFC Bank after margining','3 days ago','5 min','VIDEO',0,'5:30','bites'],['thumb-2.png','Bursting myths about the P/E ratio','1 week ago','6 min','VIDEO',0,'6:40','bites'],
+  ['thumb-1.png','Russia-Ukraine war has its impact on wheat','2 days ago','2 min read','BLOG',1,'','blogs'],['thumb-2.png','What a buy zone means, and why it matters','5 days ago','4 min read','BLOG',0,'','blogs'],['thumb-sector.webp','Small caps vs large caps in 2026','12 Nov','6 min read','BLOG',0,'','blogs'],['thumb-3.png','How to read a quarterly result in 5 minutes','05 Nov','5 min read','BLOG',0,'','blogs'],
+  ['','Adani Power · Initiating coverage','1 day ago','18 pages','REPORT',1,'','research'],['','Monthly Sectoral Report · November 2026','01 Nov','32 pages','REPORT',1,'','research'],['','Waya Promising MicroCaps · Q3 rebalance note','30 Sep','12 pages','REPORT',0,'','research'],['','ICICI Bank · Q2 FY27 results review','24 Oct','9 pages','REPORT',0,'','research'],['','Capital Goods sector deep dive','10 Oct','26 pages','REPORT',0,'','research']];
+ const RP='<span class="cb-rp"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><em>PDF</em></span>';
+ let f='bites',tm=null,pos=0,len=1;
+ const paint=()=>{$('#cbList').innerHTML=I.map((x,i)=>[x,i]).filter(([x])=>x[7]===f).map(([x,i])=>`<button class="cb2" data-cb="${i}"><span class="tn${x[4]==='REPORT'?' rp':''}">${x[4]==='REPORT'?RP:`<img src="../assets/rs/${x[0]}" alt="">`}${x[4]==='VIDEO'?PL:''}${x[5]?'<span class="cb-new">NEW</span>':''}</span><span class="bd"><b>${esc(x[1])}</b><span class="mt">${CK}<span>${x[2]}</span><i></i><span>${x[3]}</span><span class="cb-ty ${x[4]==='BLOG'?'rd':x[4]==='REPORT'?'rp':''}">${x[4]}</span></span></span></button>`).join('')};
  paint();
  const stop=()=>{clearInterval(tm);tm=null;$('#bpPlay').classList.remove('on')},fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const list=()=>{stop();$('.cbv').classList.remove('pl');$('#cbPlay').hidden=true};
  $('#cbTabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('#cbTabs button').forEach(x=>x.classList.toggle('on',x===b));paint()});
- $('#cbList').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const x=I[+b.dataset.cb];if(x[4]==='READ')return;
+ $('#cbList').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const x=I[+b.dataset.cb];if(x[4]==='BLOG'){toast('The blog opens here once WayaX Research is connected.');return}if(x[4]==='REPORT'){toast('The PDF report opens here once WayaX Research is connected.');return}
   const [m,s2]=x[6].split(':');len=(+m)*60+(+s2);pos=0;$('#bpImg').src='../assets/rs/'+x[0];$('#bpTitle').textContent=x[1];$('#bpM').innerHTML=(x[5]?'<span class="cb-new">NEW</span>':'')+'WayaX Research · '+x[2];$('#bpT').textContent='0:00';$('#bpD').textContent=x[6];$('#bpP').style.width='0';$('.cbv').classList.add('pl');$('#cbPlay').hidden=false;$('.cbv').scrollTop=0});
  $('#cbBk').addEventListener('click',list);
  $('#bpPlay').addEventListener('click',()=>{if(tm){stop();return}$('#bpPlay').classList.add('on');tm=setInterval(()=>{pos=Math.min(len,pos+1);$('#bpT').textContent=fmt(pos);$('#bpP').style.width=(pos/len*100)+'%';if(pos>=len)stop()},1000)});
  const o=window.onViewOpen;window.onViewOpen=v=>{if(o)o(v);if(v!=='cb')stop();else list()};
 })();
 </script>
-</body></html>
+
+<script>
+/* plus menu (same as the app): Add file, Add image, Saved prompts */
+(function(){const ask=document.getElementById('ask'),pop=document.getElementById('pmPop'),plus=document.getElementById('plusBtn');if(!ask||!pop||!plus)return;
+ const close=()=>{pop.classList.remove('on');plus.setAttribute('aria-expanded','false')};
+ const open=()=>{const r=ask.querySelector('.att-row');pop.style.bottom=r&&r.children.length?'calc(100% + '+(r.offsetHeight+18)+'px)':'';pop.classList.add('on');plus.setAttribute('aria-expanded','true')};
+ plus.addEventListener('click',e=>{e.stopPropagation();pop.classList.contains('on')?close():open()});
+ document.addEventListener('click',e=>{if(!pop.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ let row=null;const add=name=>{if(!row){row=document.createElement('div');row.className='att-row';ask.appendChild(row)}const c=document.createElement('span');c.className='att';const t=document.createElement('span');t.textContent=name;c.append(t);const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Remove '+name);x.textContent='×';x.onclick=ev=>{ev.stopPropagation();c.remove();if(row&&!row.children.length){row.remove();row=null}};c.append(x);row.append(c)};
+ const pick=id=>{close();document.getElementById(id).click()};
+ document.getElementById('pmFile').onclick=()=>pick('pmFileIn');
+ document.getElementById('pmImg').onclick=()=>pick('pmImgIn');
+ ['pmFileIn','pmImgIn'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{[...e.target.files].forEach(f=>add(f.name));e.target.value='';const q=document.getElementById('q');q&&q.focus()}));
+ document.getElementById('pmSaved').onclick=()=>{close();const b=document.getElementById('savedChip');if(b)b.click()};
+ const clear=()=>setTimeout(()=>{if(row){row.remove();row=null}},0);
+ document.getElementById('send').addEventListener('click',clear,true);
+ document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey)clear()},true);
+})();
+</script></body></html>

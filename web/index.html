@@ -1007,6 +1007,15 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 #pnl .tut-list.tq span{justify-content:flex-start;gap:5px}
 #pnl .tut-list.tq span:not(.h)::before{content:"";width:5px;height:7px;border-radius:2px;background:#8b5cf6;flex:none;align-self:center}
 #pnl .tut-list.tq span.h{font-weight:700;color:#0f172a;background:#f8fafc}
+
+/* How it works: one card. No side rail; the pill is the card's header and the tutorial sits inside the same card */
+#pnl .how{background:#f8fbff;border:.836px solid #d0e7fe;border-radius:14px;overflow:hidden}
+#pnl .how-rail{display:none!important}
+#pnl .how-pill,#pnl .how.open .how-pill{height:40px;background:transparent!important;border:0!important;border-radius:0!important}
+#pnl .how-in{padding:0!important}
+#pnl .how-in>div{padding:0!important;gap:8px}
+#pnl .how-desc{padding:0 10.632px!important}
+#pnl .how .tut{border:0!important;border-top:.726px solid #d0e7fe!important;border-radius:0!important;box-shadow:none!important}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>
@@ -1549,9 +1558,9 @@ const TUT={skills:{label:'Skill Tutorial',steps:['1. Pick Skill','2. Pick Questi
       desc: 'This section helps you time your trades with precision. If you’re interested in a stock but unsure when to enter, Waya analyzes technical indicators to identify the right time to buy.',
       steps: ['1. Watching', '2. Buy Zone', '3. To Portfolio', '4. Closed (2D)'],
       body: [
-        () => `<p class="tut-t">Point 1: Add a stock you’re watching<em style="color:#7e22ce">Watching</em></p>${mini('wt', 'Watching')}<p class="tut-p">Type a symbol and tap <b>Add</b>. Waya starts tracking it for you.</p>`,
+        () => `<p class="tut-t">Point 1: Add a stock you’re watching<em style="color:#7e22ce">Watching</em></p>${mini('wt', 'Watching')}<p class="tut-p">Type a symbol and click <b>Add</b>. Waya starts tracking it for you.</p>`,
         () => `<p class="tut-t">Point 2: Waya flags the right time<em>Buy Zone</em></p>${mini('buy', 'Buy')}<p class="tut-p">When the indicators line up, the stock is tagged <b>“Buy”</b> with a stop loss.</p>`,
-        () => `<p class="tut-t">Point 3: Move it to your portfolio<em>✓ Added</em></p>${mini('buy', 'Buy', true)}<p class="tut-p">Bought it? Tap <b>Add to Portfolio</b> and it moves to My Portfolio.</p>`,
+        () => `<p class="tut-t">Point 3: Move it to your portfolio<em>✓ Added</em></p>${mini('buy', 'Buy', true)}<p class="tut-p">Bought it? Click <b>Add to Portfolio</b> and it moves to My Portfolio.</p>`,
         () => `<p class="tut-t">Point 4: Transitions to “Action Closed” after 2 Days<em class="red">Action Closed</em></p>${mini('', 'Action Closed')}<p class="tut-p">Stocks tagged as <b>“Buy”</b> will automatically transition to <b>“Action Closed”</b> after 2 days.</p>`
       ]
     }};

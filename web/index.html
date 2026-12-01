@@ -993,6 +993,9 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .ask textarea{max-height:109px!important;overflow-y:auto;scrollbar-width:none}
 .ask textarea::-webkit-scrollbar{display:none}
 .ask:focus-within{box-shadow:0 0 0 1px rgba(95,243,230,.55),0 0 0 1px rgba(138,127,240,.4),0 7px 14px rgba(0,0,0,.08)}
+
+/* Content Bytes shows only in its own panel view (it stayed visible under other views) */
+.pnl:not([data-v=cb]) .pv.cbv{display:none!important}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>

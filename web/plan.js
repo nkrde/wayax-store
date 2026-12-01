@@ -39,7 +39,7 @@
   function paintSide(){
     const trial = S.plan === 'trial', noplan = !isPaid() && !trial, [fg, bg] = tone(), t = total();
     const val = noplan ? '—' : hasTopup() ? '+' + Math.round(S.pack - (S.tuUsed || 0)) + '%' : t + '%';
-    const sub = noplan ? (S.plan === 'ended' ? 'Free questions are over' : S.plan === 'lapsed' ? 'Plan ended' : 'No active plan') : trial ? (atLimit() ? 'Free · used up today' : `Free · ${100 - total()}% left today`) : hasTopup() ? 'Using top-up' : atLimit() ? 'Limit reached · resets Mon' : 'Resets 1 Dec';
+    const sub = noplan ? (S.plan === 'ended' ? 'Free questions are over' : S.plan === 'lapsed' ? 'Plan ended' : 'No active plan') : trial ? (atLimit() ? 'Free · used up today' : `Free · ${100 - total()}% left today`) : hasTopup() ? 'Using top-up' : atLimit() ? 'Limit reached · resets Mon' : 'Resets '+RM();
     const cls = hasTopup() ? 'tu' : atLimit() ? 'full' : t >= 80 ? 'warn' : '';
     const planL = trial ? ['Free access','Subscribe'] : isPaid() ? [`Believer · ${PLANS[S.plan][0]}`,'Manage'] : ['Become a Waya Believer','Subscribe'];
     $('.qfull').innerHTML = `<div class="wu ${cls}"><span class="wu-r">${ringW(40, 5, noplan ? 0 : t, fg, noplan ? '#3a3a44' : 'rgba(255,255,255,.1)')}<b>${val}</b></span>
@@ -52,6 +52,9 @@
   }
 
   /* ---------- pages and sheets: the app's own templates (preview.html) ---------- */
+  const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const RD=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.getDate()+' '+MO[d.getMonth()]};
+  const RM=()=>{const d=new Date();return '1 '+MO[(d.getMonth()+1)%12]};
   const sh = $('#wxSheet');
   function sheet(html){ sh.innerHTML = '<button class="shx" data-close aria-label="Close">✕</button>' + html; $('#wxSheetHost').classList.add('on'); }
   const closeSheet = () => $('#wxSheetHost').classList.remove('on');
@@ -82,9 +85,9 @@
     const P = PLANS[S.plan] || ['Free access','₹0','',''];
     const rib = trial ? 'FREE ACCESS' : tu ? 'TOP-UP IN USE' : '';
     const sub = S.plan === 'combo' ? ['Equity + FnO', 'Believer till 30 Aug 2027'] : trial ? [] : [tu ? 'Believer till 30 Aug 2027' : 'Believer till 30 Jan 2027'];
-    const keys = trial ? ['WayaX AI · free daily usage','Resets 17 Nov'] : tu ? ['Monthly limit + top-ups','Top-ups valid till 14 Mar']
-      : S.plan === 'combo' ? ['WayaX AI · ' + (100 - S.pct) + '% left this month','One limit · AI only in WayaX'] : ['WayaX AI','Resets 1 Dec'];
-    const foot = trial ? 'Subscribe for a monthly limit' : tu ? 'Monthly limit back 1 Dec' : 'Top-Up Usage: none';
+    const keys = trial ? ['WayaX AI · free daily usage','Resets '+RD()] : tu ? ['Monthly limit + top-ups','Top-ups valid till 14 Mar']
+      : S.plan === 'combo' ? ['WayaX AI · ' + (100 - S.pct) + '% left this month','One limit · AI only in WayaX'] : ['WayaX AI','Resets '+RM()];
+    const foot = trial ? 'Subscribe for a monthly limit' : tu ? 'Monthly limit back '+RM() : 'Top-Up Usage: none';
     el.innerHTML = `<header class="wx-hd ctr"><button class="wx-bk" aria-label="Back">${back}</button><h1>${trial ? 'You’re on free access' : 'You’re a Waya Believer'}</h1>${trial ? '' : '<p>Enjoy your benefits</p>'}</header>
       <div class="wx-sheet pl" style="gap:50px"><div class="pg" style="gap:${S.plan === 'combo' ? 10 : 12}px"><h3>Active plan</h3>
         <div class="pg" style="gap:${trial ? 8 : S.plan === 'combo' ? 10 : 12}px"><div class="wx-apr${trial ? ' tr' : ''}${tu ? ' tu' : ''}${S.plan === 'combo' ? ' cmb' : ''}">${rib ? `<span class="rib">${rib}</span>` : ''}<div class="in"><div class="t" style="gap:${trial ? 16 : S.plan === 'quarterly' ? 12 : 14}px"><span class="n">${P[0]}</span>${sub.map(d => `<span class="d">${d}</span>`).join('')}
@@ -114,11 +117,11 @@
       <div class="wx-buy tu"><div class="h">+${S.pack}% top-up<small>${on ? (inUse ? 'In use' : 'Ready') : 'Paused'}</small></div>${tbar()}
         <div class="mt"><span>Bought 14 Feb</span><span>Valid till your subscription ends</span></div></div>
       <p class="wx-tu-note" style="margin:0;font:400 13px/1.45 Inter,sans-serif;color:#6b7080">Top-up will only be used after your monthly limit is exhausted.</p>
-      <p style="font-size:12px;color:#6b7280;margin:-4px 0 4px">${on ? 'Can use after your monthly limit.' : 'Paused. Waits for the reset on 1 Dec.'}</p>`;
+      <p style="font-size:12px;color:#6b7280;margin:-4px 0 4px">${on ? 'Can use after your monthly limit.' : 'Paused. Waits for the reset on '+RM()+'.'}</p>`;
     el.innerHTML = `<header class="wx-hd ctr"><button class="wx-bk" aria-label="Back">${back}</button><h1>AI Usage</h1></header>
-      <div class="wx-sheet"><div class="wx-row">${chip}<small>${trial ? 'Resets 17 Nov' : 'Resets 1 Dec'}</small></div>
+      <div class="wx-sheet"><div class="wx-row">${chip}<small>${trial ? 'Resets '+RD() : 'Resets '+RM()}</small></div>
         <div class="wx-hero"><div class="rg">${ring(150, 14, pp, fg, bg, 64)}<div><b>${pp}%</b><span>${trial ? 'USED TODAY' : 'OF WEEKLY LIMIT'}</span></div></div>
-          <div class="sm2"><strong>${left}</strong><em>${trial ? 'Resets 17 Nov' : 'Resets 1 Dec'}</em>${trial ? '<button class="wx-sub" data-subsheet>Subscribe to WayaX</button>' : ''}</div></div>
+          <div class="sm2"><strong>${left}</strong><em>${trial ? 'Resets '+RD() : 'Resets '+RM()}</em>${trial ? '<button class="wx-sub" data-subsheet>Subscribe to WayaX</button>' : ''}</div></div>
         ${tu}
         <div class="wx-row"><h3 style="font-size:16px">Usage history</h3><small>Scroll for more</small></div>
         <div class="wx-box">${list}</div>
@@ -248,7 +251,7 @@
     const fl = 3 - (S.used || 0);
     if (S.plan === 'trial' && fl <= 0) { cls = 'dk'; h = `<span class="t">You’ve used today’s 3 free questions</span><span class="m">Subscribe to WayaX for unlimited questions.</span><span class="sp"></span><button class="b" data-b="pro">Subscribe</button>`; }
     else if (S.plan === 'trial' && fl === 1 && !S.dis80) { cls = 'lt'; h = `<span class="t">1 free question left today</span><span class="sp"></span><button class="lk" data-b="pro">Subscribe to Waya</button>`; }
-    else if (isPaid() && atLimit()) { cls = 'dk'; h = `<span class="t">Monthly limit reached.</span><span class="m">Resets 1 Dec.</span><span class="sp"></span><button class="b" data-b="topup">Buy top-ups</button>`; }
+    else if (isPaid() && atLimit()) { cls = 'dk'; h = `<span class="t">Monthly limit reached.</span><span class="m">Resets ${RM()}.</span><span class="sp"></span><button class="b" data-b="topup">Buy top-ups</button>`; }
     else if (S.plan === 'ended' || S.plan === 'lapsed') { cls = 'dk'; h = `<span class="t">${S.plan === 'ended' ? 'Your free questions are over.' : 'Your WayaX plan has ended.'}</span><span class="m">${S.plan === 'lapsed' ? 'Top-ups saved till 26 Mar.' : 'Subscribe to WayaX for unlimited questions.'}</span><span class="sp"></span><button class="b" data-b="pro">See plans</button>`; }
     if (cls === 'dk' && S.disDk === S.plan + S.pct + (S.day || '')) h = '';
     if (h) h += '<button class="x" data-b="x" aria-label="Dismiss">✕</button>';

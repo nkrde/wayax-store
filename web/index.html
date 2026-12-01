@@ -1086,6 +1086,47 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 #pnl .pv[data-v=watch] .wc.cl .wc-f{margin-top:16px!important}
 #pnl .pv[data-v=watch] .wc.wt .wc-in{padding:22px 18px!important}
 #pnl .pv[data-v=watch] .w-list{gap:14px!important}
+
+.sheet2.ns .grab{position:relative;z-index:2;background:rgba(255,255,255,.9)}
+.sheet2.ns .ns-art{position:absolute;inset:0 0 auto 0;height:330px;pointer-events:none;overflow:hidden;border-radius:32px 32px 0 0}
+.sheet2.ns .ns-in{position:relative;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+.sheet2.ns .ns-in>.ic{margin-top:56px}
+.sheet2.ns .ns-t{margin:22px 0 0;font:700 24px/1.2 Sora,sans-serif;text-align:center;color:#171829}
+.sheet2.ns .ns-s{margin:8px 0 0;font:400 15px/1.5 Inter,sans-serif;color:#5f6680;text-align:center}
+.sheet2.ns .ns-ck{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.sheet2.ns .ns-ck div{display:flex;align-items:center;gap:12px;font:400 15px Inter,sans-serif;color:#171829}
+.sheet2.ns .ns-ck i{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;font-style:normal;background:var(--tb);color:var(--ac)}
+.sheet2.ns .ns-pl{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.sheet2.ns .ns-pl button{padding:14px;border-radius:16px;border:1.5px solid #e3e5ec;background:#fff;text-align:left}
+.sheet2.ns .ns-pl button span{display:block;font:400 13px Inter,sans-serif;color:#5f6680}
+.sheet2.ns .ns-pl button b{font:700 20px Sora,sans-serif;color:#171829}
+.sheet2.ns .ns-pl button.on{border:2px solid var(--ac);background:var(--acb)}.sheet2.ns .ns-pl button.on span{color:var(--ac);font-weight:600}
+.sheet2.ns .ns-cta{display:block;width:100%;align-self:stretch;height:56px;margin-top:22px;border-radius:16px;background:#171829;color:#fff;font:600 16px Inter,sans-serif}
+.sheet2.ns .ns-sec{display:block;margin-top:6px;height:40px;font:500 14px Inter,sans-serif;color:#6b7080}
+.sheet2.ns .ns-op{align-self:stretch;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-top:10px;border-radius:16px;border:1.5px solid #e3e5ec;background:#fff;text-align:left}
+.sheet2.ns .ns-op:first-of-type{margin-top:22px}
+.sheet2.ns .ns-op span{display:flex;flex-direction:column;gap:2px;font:700 16px Inter,sans-serif;color:#171829}.sheet2.ns .ns-op small{font:500 12px Inter,sans-serif;color:#6b7080}
+.sheet2.ns .ns-op>b{font:700 18px Sora,sans-serif;color:#171829}
+.sheet2.ns .ns-op.on{border:2px solid #14b8a6;background:#effbf9}.sheet2.ns .ns-op.on small{color:#0f766e}
+.sheet2.ns .ns-n{margin-top:12px;font:400 12px Inter,sans-serif;color:#6b7080}
+.sheet2.ns .ns-box{align-self:stretch;margin-top:20px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;background:#effbf9;border:1.5px solid #9fe3d9}
+.sheet2.ns .ns-box b{display:block;font:600 14px Inter,sans-serif;color:#171829}.sheet2.ns .ns-box span{font:400 12px Inter,sans-serif;color:#0f766e}
+.sheet2.ns .ns-ls{align-self:stretch;margin-top:22px;border:1.5px solid #f0e3c4;border-radius:16px;overflow:hidden}
+.sheet2.ns .ns-ls div{display:flex;justify-content:space-between;padding:14px 16px;font:400 14px Inter,sans-serif;color:#5f6680;background:#fffdf7}
+.sheet2.ns .ns-ls div+div{border-top:1px solid #f3ead4}.sheet2.ns .ns-ls b{font:700 14px Inter,sans-serif;color:#171829}
+#wxSheet[data-kind="upgraded"] .ns-ls{border-color:#e4dcfb}#wxSheet[data-kind="upgraded"] .ns-ls div{background:#faf8ff}#wxSheet[data-kind="upgraded"] .ns-ls div+div{border-top-color:#ede7fc}
+
+/* plan sheets with art header (same as the app), as centred popups */
+.wxsh .sheet2.ns{padding:0 0 22px!important;gap:0!important;overflow-x:hidden;border-radius:26px!important;width:440px!important}
+.wxsh .sheet2.ns .shx{z-index:3;background:rgba(255,255,255,.85)}
+.wxsh .sheet2.ns .ns-art{border-radius:26px 26px 0 0!important}
+.wxsh .sheet2.ns .ns-in>.ic{margin-top:44px}
+.wxsh .sheet2.ns .ns-t{font-size:22px!important}
+.wxsh .sheet2.ns .ns-cta,.wxsh .sheet2.ns .ns-sec,.wxsh .sheet2.ns .ns-pl button,.wxsh .sheet2.ns .ns-op{cursor:pointer;border:0}
+.wxsh .sheet2.ns .ns-pl button,.wxsh .sheet2.ns .ns-op{border:1.5px solid #e3e5ec}
+.wxsh .sheet2.ns .ns-pl button.on{border:2px solid var(--ac)}.wxsh .sheet2.ns .ns-op.on{border:2px solid #14b8a6}
+.wxsh .sheet2.ns .ns-sec{background:transparent}
+.wxsh .sheet2.ns .ns-cta{height:52px}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>

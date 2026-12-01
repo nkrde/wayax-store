@@ -20,7 +20,7 @@
 .wxbn{display:none;width:896px;max-width:100%;margin-top:14px;margin-bottom:-4px;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:12px;font:400 12.5px Inter}
 .wxbn.on{display:flex}.wxbn .t{font-weight:600}.wxbn .m{opacity:.8;margin-left:2px}.wxbn .sp{flex:1}
 .wxbn.lt{background:#fff7ec;border:1px solid #fde4c0;color:#7a4a12}.wxbn.dk{background:#1c1c1e;color:#fff}
-.wxbn button.b{height:30px;padding:0 14px;border-radius:99px;background:linear-gradient(90deg,#7065fb,#a05ec8);color:#fff;font:600 12px Inter}
+.wxbn button.b{height:30px;padding:0 14px;border-radius:99px;background:linear-gradient(90deg,#2e98ed,#1f86df);color:#fff;font:600 12px Inter}
 .wxbn button.lk{font:600 12px Inter;color:#a5651d;text-decoration:underline}.wxbn button.x{width:24px;height:24px;border-radius:6px;opacity:.6}.wxbn button.x:hover{opacity:1}
 .main.chatting .wxbn{margin-top:6px}
 .ask.locked .send{filter:grayscale(1);opacity:.55}

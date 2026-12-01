@@ -1127,6 +1127,15 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .wxsh .sheet2.ns .ns-pl button.on{border:2px solid var(--ac)}.wxsh .sheet2.ns .ns-op.on{border:2px solid #14b8a6}
 .wxsh .sheet2.ns .ns-sec{background:transparent}
 .wxsh .sheet2.ns .ns-cta{height:52px}
+
+/* Content Bytes player: actions and Up next (same as the app) */
+.bp-act{display:flex;gap:8px;flex-wrap:wrap}.bp-act button{padding:7px 14px;border-radius:18px;background:#f2f3f6;border:0;font:600 12.5px Inter,sans-serif;color:#171829;cursor:pointer}.bp-act button:hover{background:#e9ebf0}.bp-act button.on{background:#e3f0fc;color:#1f5f99}
+.bp-nh{margin:6px 0 0;font:600 14px Inter,sans-serif;color:#171829}
+#bpNext{display:flex;flex-direction:column;gap:12px}
+.bp-n{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:0;border:0;background:none;cursor:pointer}.bp-n .tn{position:relative;flex:none;width:132px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}.bp-n img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-n .tn .pl{position:absolute;right:6px;bottom:6px;width:20px;height:20px}
+.bp-n b{display:block;font:600 13px/1.35 Inter,sans-serif;color:#171829}.bp-n>span:last-child>span{font:400 11.5px Inter,sans-serif;color:#6b7080}
+.bp-n:hover b{color:#1f5f99}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>
@@ -1205,7 +1214,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
   </div>
     <div class="pf"><button class="addsk" id="histNew"><em>+</em>New Chat</button></div></div>
   <div class="pv cbv" data-v="cb"><p class="cb-st">Get updated in a simple way</p><div class="cb-tabs" id="cbTabs"><button class="on" data-f="bites">Bytes</button><button data-f="blogs">Blogs</button><button data-f="research">Research</button></div><div class="cb-list" id="cbList"></div>
-    <div class="cb-play" id="cbPlay" hidden><button class="cb-bk" id="cbBk">‹ All bytes</button><div class="bp-v"><img id="bpImg" alt=""><button id="bpPlay" aria-label="Play"></button><div class="bp-bar"><span id="bpT">0:00</span><i><b id="bpP"></b></i><span id="bpD"></span></div></div><div class="bp-m" id="bpM"></div><h3 id="bpTitle"></h3><p class="bp-d">A short update from the WayaX research team. The full video plays here once WayaX Research is connected.</p></div></div>
+    <div class="cb-play" id="cbPlay" hidden><button class="cb-bk" id="cbBk">‹ All bytes</button><div class="bp-v"><img id="bpImg" alt=""><button id="bpPlay" aria-label="Play"></button><div class="bp-bar"><span id="bpT">0:00</span><i><b id="bpP"></b></i><span id="bpD"></span></div></div><div class="bp-m" id="bpM"></div><h3 id="bpTitle"></h3><div class="bp-act"><button type="button" id="bpSave">Save</button><button type="button" id="bpShare">Share</button><button type="button" id="bpAsk">Ask WayaX AI</button></div><p class="bp-d">A short update from the WayaX research team. The full video plays here once WayaX Research is connected.</p><h4 class="bp-nh">Up next</h4><div id="bpNext"></div></div></div>
   <div class="pv rsx wxh" data-v="aiu"><button class="wxx" aria-label="Close" onclick="closeView()">✕</button><section class="screen wxs active" id="aiu"></section></div>
   <div class="pv rsx wxh" data-v="plan"><button class="wxx" aria-label="Close" onclick="closeView()">✕</button><section class="screen wxs active" id="plan"></section></div>
   <div class="pv rsx wxh" data-v="xpl"><button class="wxx" aria-label="Close" onclick="closeView()">✕</button><section class="screen wxs active" id="xpl"></section></div>
@@ -2496,9 +2505,12 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
 <script>
 (function(){const $=q=>document.querySelector(q),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const PL='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>',CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7080" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
- const I=[['thumb-week.webp','Week of 16th Nov 2026','4 days ago','9 min','VIDEO',1,'9:04','bites'],['thumb-week.webp','Week of 09th Nov 2026','08 Nov','10 min','VIDEO',0,'10:12','bites'],['thumb-sector.webp','Monthly Sectoral Update Nov 2026','01 Nov','12 min','VIDEO',1,'12:04','bites'],['thumb-3.png','HDFC Bank after margining','3 days ago','5 min','VIDEO',0,'5:30','bites'],['thumb-2.png','Bursting myths about the P/E ratio','1 week ago','6 min','VIDEO',0,'6:40','bites'],
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),ago=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return d},
+ ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th'),when=n=>n===0?'Today':n===1?'Yesterday':n<7?n+' days ago':String(ago(n).getDate()).padStart(2,'0')+' '+MO[ago(n).getMonth()],
+ mon=(now.getDay()+6)%7,wk=n=>{const d=ago(mon+7*n);return 'Week of '+ord(d.getDate())+' '+MO[d.getMonth()]+' '+d.getFullYear()},mth=MO[now.getMonth()]+' '+now.getFullYear();
+ const I=[['thumb-week.webp',wk(0),when(mon),'9 min','VIDEO',1,'9:04','bites'],['thumb-week.webp',wk(1),when(mon+7),'10 min','VIDEO',0,'10:12','bites'],['thumb-sector.webp','Monthly Sectoral Update '+mth,when(now.getDate()-1),'12 min','VIDEO',1,'12:04','bites'],['thumb-3.png','HDFC Bank after margining','3 days ago','5 min','VIDEO',0,'5:30','bites'],['thumb-2.png','Bursting myths about the P/E ratio','1 week ago','6 min','VIDEO',0,'6:40','bites'],
   ['thumb-1.png','Russia-Ukraine war has its impact on wheat','2 days ago','2 min read','BLOG',1,'','blogs'],['thumb-2.png','What a buy zone means, and why it matters','5 days ago','4 min read','BLOG',0,'','blogs'],['thumb-sector.webp','Small caps vs large caps in 2026','12 Nov','6 min read','BLOG',0,'','blogs'],['thumb-3.png','How to read a quarterly result in 5 minutes','05 Nov','5 min read','BLOG',0,'','blogs'],
-  ['','Adani Power · Initiating coverage','1 day ago','18 pages','REPORT',1,'','research'],['','Monthly Sectoral Report · November 2026','01 Nov','32 pages','REPORT',1,'','research'],['','Waya Promising MicroCaps · Q3 rebalance note','30 Sep','12 pages','REPORT',0,'','research'],['','ICICI Bank · Q2 FY27 results review','24 Oct','9 pages','REPORT',0,'','research'],['','Capital Goods sector deep dive','10 Oct','26 pages','REPORT',0,'','research']];
+  ['','Adani Power · Initiating coverage','1 day ago','18 pages','REPORT',1,'','research'],['','Monthly Sectoral Report · '+mth,when(now.getDate()-1),'32 pages','REPORT',1,'','research'],['','Waya Promising MicroCaps · Q3 rebalance note','30 Sep','12 pages','REPORT',0,'','research'],['','ICICI Bank · Q2 FY27 results review','24 Oct','9 pages','REPORT',0,'','research'],['','Capital Goods sector deep dive','10 Oct','26 pages','REPORT',0,'','research']];
  const RP='<span class="cb-rp"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><em>PDF</em></span>';
  let f='bites',tm=null,pos=0,len=1;
  const paint=()=>{$('#cbList').innerHTML=I.map((x,i)=>[x,i]).filter(([x])=>x[7]===f).map(([x,i])=>`<button class="cb2" data-cb="${i}"><span class="tn${x[4]==='REPORT'?' rp':''}">${x[4]==='REPORT'?RP:`<img src="../assets/rs/${x[0]}" alt="">`}${x[4]==='VIDEO'?PL:''}${x[5]?'<span class="cb-new">NEW</span>':''}</span><span class="bd"><b>${esc(x[1])}</b><span class="mt">${CK}<span>${x[2]}</span><i></i><span>${x[3]}</span><span class="cb-ty ${x[4]==='BLOG'?'rd':x[4]==='REPORT'?'rp':''}">${x[4]}</span></span></span></button>`).join('')};
@@ -2506,8 +2518,20 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
  const stop=()=>{clearInterval(tm);tm=null;$('#bpPlay').classList.remove('on')},fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const list=()=>{stop();$('.cbv').classList.remove('pl');$('#cbPlay').hidden=true};
  $('#cbTabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('#cbTabs button').forEach(x=>x.classList.toggle('on',x===b));paint()});
- $('#cbList').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const x=I[+b.dataset.cb];if(x[4]==='BLOG'){toast('The blog opens here once WayaX Research is connected.');return}if(x[4]==='REPORT'){toast('The PDF report opens here once WayaX Research is connected.');return}
-  const [m,s2]=x[6].split(':');len=(+m)*60+(+s2);pos=0;$('#bpImg').src='../assets/rs/'+x[0];$('#bpTitle').textContent=x[1];$('#bpM').innerHTML=(x[5]?'<span class="cb-new">NEW</span>':'')+'WayaX Research · '+x[2];$('#bpT').textContent='0:00';$('#bpD').textContent=x[6];$('#bpP').style.width='0';$('.cbv').classList.add('pl');$('#cbPlay').hidden=false;$('.cbv').scrollTop=0});
+ const open=i=>{const x=I[i];if(x[4]==='BLOG'){toast('The blog opens here once WayaX Research is connected.');return}if(x[4]==='REPORT'){toast('The PDF report opens here once WayaX Research is connected.');return}
+  stop();const [m,s2]=x[6].split(':');len=(+m)*60+(+s2);pos=0;cur=i;$('#bpImg').src='../assets/rs/'+x[0];$('#bpTitle').textContent=x[1];$('#bpM').innerHTML=(x[5]?'<span class="cb-new">NEW</span>':'')+'WayaX Research · '+x[2];$('#bpT').textContent='0:00';$('#bpD').textContent=x[6];$('#bpP').style.width='0';$('#bpSave').textContent=saved.has(i)?'Saved':'Save';$('#bpSave').classList.toggle('on',saved.has(i));
+  $('#bpNext').innerHTML=I.map((y,j)=>[y,j]).filter(([y,j])=>j!==i&&y[4]==='VIDEO').slice(0,3).map(([y,j])=>`<button class="bp-n" data-cb="${j}"><span class="tn"><img src="../assets/rs/${y[0]}" alt="">${PL}</span><span><b>${esc(y[1])}</b><span>Video · ${y[2]} · ${y[3]}</span></span></button>`).join('');
+  $('.cbv').classList.add('pl');$('#cbPlay').hidden=false;$('.cbv').scrollTop=0};
+ let cur=-1;const saved=new Set();
+ $('#cbList').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(b)open(+b.dataset.cb)});
+ $('#bpNext').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(b)open(+b.dataset.cb)});
+ $('#bpSave').addEventListener('click',()=>{if(cur<0)return;const on=!saved.has(cur);on?saved.add(cur):saved.delete(cur);$('#bpSave').textContent=on?'Saved':'Save';$('#bpSave').classList.toggle('on',on);toast(on?'Saved to your Content Bytes':'Removed from saved')});
+ $('#bpShare').addEventListener('click',()=>{const t=I[cur]?I[cur][1]:'';try{navigator.clipboard.writeText(location.href.split('#')[0]+'#bytes').then(()=>toast('Link copied'),()=>toast('Share opens here once WayaX Research is connected.'))}catch(er){toast('Share opens here once WayaX Research is connected.')}});
+ $('#bpAsk').addEventListener('click',()=>{const t=I[cur]?I[cur][1]:'';stop();closeView();const q=$('#q');if(q){q.value='Summarise the key points of "'+t+'"';q.dispatchEvent(new Event('input'));q.focus()}});
+ /* home: Content Bytes cards and View all open the same flow */
+ const hv=document.querySelector('#cbHdr .link');hv&&hv.addEventListener('click',e=>{e.stopPropagation();openView('cb')});
+ const hc=[...document.querySelectorAll('#cbHdr + .cards .cb')];hc.forEach((c,k)=>{const m=[2,0][k];if(m!=null){const x=I[m],mt=c.querySelector('.meta');c.querySelector('h3').textContent=x[1];if(mt){const ic=mt.querySelector('img');mt.innerHTML='';if(ic)mt.append(ic);mt.insertAdjacentHTML('beforeend',x[2]+'<span class="vs"></span>'+x[3]+'<span class="ty">VIDEO</span>')}}
+  c.style.cursor='pointer';c.addEventListener('click',()=>{const t=c.querySelector('h3').textContent.toLowerCase();let i=I.findIndex(x=>t.startsWith(x[1].toLowerCase().slice(0,14)));openView('cb');if(i>=0)setTimeout(()=>open(i),60)})});
  $('#cbBk').addEventListener('click',list);
  $('#bpPlay').addEventListener('click',()=>{if(tm){stop();return}$('#bpPlay').classList.add('on');tm=setInterval(()=>{pos=Math.min(len,pos+1);$('#bpT').textContent=fmt(pos);$('#bpP').style.width=(pos/len*100)+'%';if(pos>=len)stop()},1000)});
  const o=window.onViewOpen;window.onViewOpen=v=>{if(o)o(v);if(v!=='cb')stop();else list()};

@@ -4513,7 +4513,9 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
         const v = vid(); if (!v) { onDone && onDone(); return; }
         fit(); v.onended = null; v.currentTime = 0;
         v.onended = () => { v.onended = null; onDone && onDone(); };
-        const p = v.play(); if (p && p.catch) p.catch(() => {});
+        // play with the logo-reveal sound; if the browser blocks sound before a tap, play muted and unmute on the first tap
+        v.muted = false; v.volume = 1;
+        const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; const q = v.play(); if (q && q.catch) q.catch(() => {}); });
       },
       stop(){ const v = vid(); if (!v) return; v.onended = null; v.pause(); },
       seek(t){ fit(); const v = vid(); if (!v) return; v.onended = null; v.pause(); try { v.currentTime = Math.min(t, CINE_LEN - .05); } catch (e) {} },
@@ -4521,6 +4523,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     };
   })();
   window.__cineSeek = t => cine.seek(t);
+  { const c = document.getElementById('cine'); c && c.addEventListener('pointerdown', e => { const v = document.getElementById('cineVid'); if (v && v.muted && !v.paused && !e.target.closest('#cskip')) v.muted = false; }); }
   addEventListener('resize', () => cine.fit());
   const leaveCine = () => { cine.stop(); go('nlang', true); };
   // Welcome actions: sign up and log in continue to the demo picker; guest goes straight in

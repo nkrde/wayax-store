@@ -83,6 +83,9 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .wst button:hover{filter:brightness(1.08)}
 #ob .wst .wp{background:#fff;color:#171829}#ob .wst .ws{background:#1d1d27;color:#fff;border:1px solid #33334a}
 #ob .wst .wk{height:28px;background:none;color:#5f6378;font:500 11.5px Inter,sans-serif;letter-spacing:.3px;margin-top:4px}
+/* buttons sit where the next step's main button is (same top and width), the logo follows a little */
+@media(min-width:600px){#ob .wst{--up:-80px}#ob .wst-ctas{top:calc(50% + 125px);width:424px}}
+@media(min-width:600px) and (max-height:760px){#ob .wst-ctas{width:432px}}
 @media(max-width:599px){#ob .wst{--t1:178px;--up:-90px}#ob .wst-ctas{top:auto;bottom:40px}}
 #wsp{position:fixed;inset:0;z-index:9600;background:#000;transition:opacity .45s}#wsp.out{opacity:0;pointer-events:none}
 #wsp video{width:100%;height:100%;object-fit:cover;display:block}

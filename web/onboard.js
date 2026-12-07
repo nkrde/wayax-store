@@ -237,7 +237,7 @@ function done(back){
  const l=last()||{};const nm=S.name||l.name||'Rahul';
  LS.set('wxwLast',{name:nm,phone:S.phone||l.phone||'9876543210',gmail:S.gmail||l.gmail||''});LS.set('wxwIn',1);
  setName(nm);ob.classList.add('out');setTimeout(()=>ob.remove(),400);
- setTimeout(()=>window.toast&&toast(back?'Welcome back, '+nm:'Welcome, '+nm+' · 3 free AI questions a day'),500);
+ setTimeout(()=>window.toast&&toast(back?'Welcome back, '+nm:'Welcome, '+nm+' · 3 free AI questions a day for 3 days'),500);
 }
 /* logout returns to the welcome screen */
 const lo=document.getElementById('loYes');if(lo)lo.onclick=()=>{try{const k=localStorage.getItem('wxwLast');localStorage.clear();if(k)localStorage.setItem('wxwLast',k)}catch(e){}location.reload()};

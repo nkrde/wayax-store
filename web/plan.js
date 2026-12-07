@@ -5,16 +5,16 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const KEY = 'wxWebPlan';
   const PRESETS = {
-    trial:{plan:'trial',day:1,used:0,pct:0}, trial80:{plan:'trial',day:3,used:2,pct:67}, trial100:{plan:'trial',day:3,used:3,pct:100}, trialEnded:{plan:'ended',day:7,used:3,pct:100},
+    trial:{plan:'trial',day:1,used:0,pct:0}, trial80:{plan:'trial',day:3,used:2,pct:67}, trial100:{plan:'trial',day:3,used:3,pct:100}, trialEnded:{plan:'ended',day:3,used:3,pct:100},
     quarterly:{plan:'quarterly',pct:31}, yearly:{plan:'yearly',pct:62}, yearlyLimit:{plan:'yearly',pct:100},
     yearlyTopup:{plan:'yearly',pct:100,pack:200,tuUsed:122}, combo:{plan:'combo',pct:31}, lapsed:{plan:'lapsed',pct:0}, none:{plan:'none',pct:0}
   };
-  const DEMO = [['trial','Free · day 1, 0 of 3 used'],['trial80','Free · day 3, 2 of 3 used (banner)'],['trial100','Free · day 3, today’s 3 used'],['trialEnded','Free · 7 days over'],['nextday','Free · move to the next day'],
+  const DEMO = [['trial','Free · day 1, 0 of 3 used'],['trial80','Free · 2 of 3 used (banner)'],['trial100','Free · today’s 3 used'],['trialEnded','Free · 3 free days over (locked)'],['nextday','Free · move to the next day'],
     ['quarterly','Migrated · Believer Quarterly'],['yearly','WayaX · Yearly'],['yearlyLimit','WayaX · monthly limit hit'],['yearlyTopup','WayaX · top-up in use'],
-    ['combo','Combo · Equity + FnO'],['lapsed','Lapsed Believer'],['none','No plan'],['push','Monday reset · notification']];
+    ['combo','Combo · Equity + FnO'],['lapsed','Lapsed Believer'],['none','No plan'],['push','Monthly reset · push notification']];
   // the app's three user flows (preview.html START): new user, migrated subscriber, WayaX user
   const START = { new:{ plan:'trial', day:1, used:0, pct:0, welcome:1 }, migration:{ plan:'quarterly', pct:2, upgraded:1 }, pro:{ plan:'yearly', pct:31 } };
-  const FLOWS = [['new','New user','Free: 3 AI questions a day (7-day cycle, backend)'],['migration','Migrated subscriber','Existing Believer, plan now includes WayaX AI'],['pro','Full WayaX user','Yearly plan, 31% of this month used']];
+  const FLOWS = [['new','New user','Free for 3 days: 3 AI questions a day'],['migration','Migrated subscriber','Existing Believer, plan now includes WayaX AI'],['pro','Full WayaX user','Yearly plan, 31% of this month used']];
   let firstRun = false;
   let S = load();
   function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.plan) return s; } catch (e) {} firstRun = true; return Object.assign({ answers:0 }, START.new); }
@@ -41,7 +41,7 @@
     const val = noplan ? '—' : hasTopup() ? '+' + Math.round(S.pack - (S.tuUsed || 0)) + '%' : t + '%';
     const sub = noplan ? (S.plan === 'ended' ? 'Free questions are over' : S.plan === 'lapsed' ? 'Plan ended' : 'No active plan') : trial ? (atLimit() ? 'Free · used up today' : `Free · ${100 - total()}% left today`) : hasTopup() ? 'Using top-up' : atLimit() ? 'Limit reached · resets ' + RM() : 'Resets '+RM();
     const cls = hasTopup() ? 'tu' : atLimit() ? 'full' : t >= 80 ? 'warn' : '';
-    const planL = trial ? ['Free access','Subscribe'] : isPaid() ? [`Believer · ${PLANS[S.plan][0]}`,'Manage'] : ['Become a Waya Believer','Subscribe'];
+    const dl = Math.max(0, 3 - (S.day || 1)), planL = trial ? [dl ? 'Free · ends ' + dd(-dl) : 'Free · last day today','Subscribe'] : isPaid() ? [`Believer · ${PLANS[S.plan][0]}`,'Manage'] : ['Become a Waya Believer','Subscribe'];
     $('.qfull').innerHTML = `<div class="wu ${cls}"><span class="wu-r">${ringW(40, 5, noplan ? 0 : t, fg, noplan ? '#3a3a44' : 'rgba(255,255,255,.1)')}<b>${val}</b></span>
       <span class="wu-t"><b>AI Usage${noplan ? '<em>See Plans</em>' : ''}</b><span>${sub}</span></span><img class="wu-c" src="fx/chev-right-nav.svg" alt=""></div>
       <div class="wu-p"><span>${planL[0]}</span><b>${planL[1]} ›</b></div>`;
@@ -257,9 +257,9 @@
     const t = e.target;
     if (t.closest('[data-close]')) { closeSheet(); if (sh.dataset.kind === 'chat') { const n = $('#wxSheet h3').textContent; let i = CHATS.findIndex(c => c[0] === n); if (i < 0) { CHATS.unshift([n, 'Mon']); i = 0; } if (t.closest('.ol')) window.openChat(i); } return; }
     const fl = t.closest('[data-flow]'); if (fl) { startFlow(fl.dataset.flow); return; }
-    const st = t.closest('[data-st]'); if (st) { closeSheet(); if (st.dataset.st === 'push') { $('#wxPush').classList.add('on'); return; }
-      if (st.dataset.st === 'nextday') { if (S.plan !== 'trial') S = { plan:'trial', day:0, used:0, pct:0, answers:1 }; if ((S.day || 1) >= 7) { S.plan = 'ended'; save(); refresh(); wxToast('Your free questions are over · subscribe to WayaX for unlimited questions'); return; }
-        S.day = (S.day || 1) + 1; S.used = 0; S.pct = 0; S.dis80 = 0; save(); refresh(); wxToast('You get 3 free questions today · or subscribe to Waya for unlimited'); return; }
+    const st = t.closest('[data-st]'); if (st) { closeSheet(); if (st.dataset.st === 'push') { const p = $('#wxPush'); p.querySelector('p').textContent = 'Your monthly AI usage is reset. You’re back to 100% till ' + RM() + '.'; p.classList.add('on'); return; }
+      if (st.dataset.st === 'nextday') { if (S.plan !== 'trial') S = { plan:'trial', day:0, used:0, pct:0, answers:1 }; if ((S.day || 1) >= 3) { S.plan = 'ended'; S.endShown = 1; save(); refresh(); freePush(); return; }
+        S.day = (S.day || 1) + 1; S.used = 0; S.pct = 0; S.dis80 = 0; save(); refresh(); wxToast('You get 3 free questions today · or subscribe to WayaX for unlimited'); return; }
       S = Object.assign({ answers:1, shown:1 }, PRESETS[st.dataset.st]); save(); refresh(); if (S.plan === 'ended') S.endShown = 1;
       if (S.plan === 'ended' || S.plan === 'lapsed') setTimeout(() => wxToast(S.plan === 'ended' ? 'Your free questions are over · subscribe to WayaX' : 'Your WayaX plan has ended'), 300); return; }
     const cy = t.closest('[data-cy]'); if (cy) { cycle = cy.dataset.cy; openProSheet(sh.dataset.kind); return; }
@@ -317,14 +317,15 @@
   function wxToast(text){ const t = $('#wxToast'); t.innerHTML = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#5ee0b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span><button aria-label="Close">✕</button>';
     t.querySelector('span').textContent = text; t.querySelector('button').onclick = () => { t.classList.remove('on'); paintBanner(); }; t.classList.add('on'); paintBanner(); clearTimeout(tT); tT = setTimeout(() => { t.classList.remove('on'); paintBanner(); }, 3600); }
   function showPush(){ $('#wxPush').classList.add('on'); }
-  $('#wxPush').addEventListener('click', () => { $('#wxPush').classList.remove('on'); if (!isPaid()) S.plan = 'yearly'; S.pct = 0; S.dis80 = 0; S.pack = 0; S.tuUsed = 0; save(); refresh(); closeView(); resetChat(); setTimeout(() => wxToast('Welcome back · your monthly limit is fresh'), 300); });
+  function freePush(){ const p = $('#wxPush'); p.querySelector('p').textContent = 'Your 3 free days are over. Subscribe to WayaX for unlimited questions and calls.'; p.classList.add('on'); }
+  $('#wxPush').addEventListener('click', () => { $('#wxPush').classList.remove('on'); if (S.plan === 'ended') { openProSheet('ended'); return; } if (!isPaid()) S.plan = 'yearly'; S.pct = 0; S.dis80 = 0; S.pack = 0; S.tuUsed = 0; save(); refresh(); closeView(); resetChat(); setTimeout(() => wxToast('Welcome back · your monthly limit is fresh'), 300); });
 
   /* ---------- hooks into the chat ---------- */
   window.planGate = () => { if (!blocked()) return false; if (isPaid()) openTopups(200); else if (S.plan === 'trial' || S.plan === 'ended') openProSheet(); else openView('xpl'); return true; };
   document.addEventListener('wx:answer', () => {
     S.answers = (S.answers || 0) + 1;
     if (S.plan === 'trial') { S.used = Math.min(3, (S.used || 0) + 1); S.pct = Math.round(S.used / 3 * 100);
-      if (S.used === 3) setTimeout(() => wxToast((S.day || 1) >= 7 ? 'That was your last free question · subscribe to WayaX for unlimited questions' : 'You’ve used today’s 3 free questions · Subscribe to WayaX for unlimited questions'), 400); }
+      if (S.used === 3) setTimeout(() => wxToast((S.day || 1) >= 3 ? 'That was your last free question · subscribe to WayaX for unlimited questions' : 'You’ve used today’s 3 free questions · Subscribe to WayaX for unlimited questions'), 400); }
     else if (hasTopup() && S.pct >= 100) S.tuUsed = Math.min(S.pack, (S.tuUsed || 0) + 8);
     else if (isPaid()) S.pct = Math.min(100, S.pct + 6);
     save(); refresh();

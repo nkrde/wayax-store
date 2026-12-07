@@ -50,8 +50,9 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .wtag{font-style:normal;font-size:10.5px;font-weight:600;color:#166a45;background:#e7f7ef;border-radius:99px;padding:2px 8px}
 #ob .dlg .in button[data-loc="0"]{color:#5f6680}
 /* roomier, easier to read cards */
-#ob .card{width:480px;padding:40px 40px 36px;border-radius:26px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
-#ob .dlg{border-radius:26px}
+#ob .card{width:520px;padding:48px 48px 44px;border-radius:28px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
+#ob .dlg{border-radius:28px}
+@media(min-width:600px){#ob .card{zoom:calc(1 / var(--z,1))}}   /* onboarding shows at full size, not the scaled-down app size */
 #ob .obbr{font-size:21px;gap:12px}
 #ob .bars{margin:22px 0 26px}
 #ob p.eb{font-size:12.5px;margin:0 0 8px}
@@ -71,8 +72,13 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .welcome .tile{width:104px;height:104px;border-radius:28px;margin:10px auto 22px}#ob .welcome .tile img{width:52px;height:auto}
 #ob .welcome h2{font-size:28px}#ob .welcome p.d{max-width:340px;margin:0 auto 28px}
 #ob .demo{top:16px;right:18px}
-@media(max-width:520px){#ob .card{padding:28px 22px 26px;border-radius:22px}#ob h2{font-size:22px}#ob .welcome h2{font-size:24px}#ob .lg{min-height:68px;padding:14px}}
-@media(max-height:760px) and (min-width:521px){#ob .card{padding:30px 36px 28px}#ob .lg{min-height:66px;padding:12px 16px}}
+#ob .or{margin:26px 0 18px;font-size:12.5px}
+#ob .two{gap:12px}#ob .two .g{height:52px;font-size:14.5px}#ob #oLp{margin-top:12px}
+#ob .acct{border-radius:18px}#ob .av{width:44px;height:44px;border-radius:22px}
+#ob .btn+.btn{margin-top:12px}
+#ob .note{font-size:12.5px;margin-top:14px}#ob .hint{font-size:12px;margin-top:8px}
+@media(max-width:560px){#ob .card{padding:30px 22px 28px;border-radius:22px}#ob h2{font-size:22px}#ob .welcome h2{font-size:24px}#ob .lg{min-height:68px;padding:14px}}
+@media(max-height:760px) and (min-width:561px){#ob .card{padding:34px 44px 30px}#ob .lg{min-height:66px;padding:12px 16px}}
 `+'</style>');
 const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 const LOGO='../assets/ai/logo.svg';
@@ -189,7 +195,7 @@ function login(){
  const l=last();S.flow='login';
  card(step(0,'Welcome back')+'<h2>Log in to WayaX</h2><p class="d">Pick up where you left off.</p>'+
  (l?'<button class="acct" id="oSaved"><span class="av">'+(l.name||'R')[0]+'</span><span class="t"><b>Continue as '+(l.name||'Rahul')+'</b>+91 '+(l.phone||'98765 43210').replace(/^(\d{2})\d{3}\s?\d{2}(\d{3})$/,'$1••• ••$2')+' · last used here</span><span style="color:#9aa0ad;font-size:18px">›</span></button><button class="lnk mut" id="oOther" style="margin-top:0">Not you? Use another account</button>':'')+
- '<div class="or">or log in with</div><div class="two"><button class="g" id="oLg">'+G+'Google</button><button class="g" id="oLm">'+MAIL+'Mail</button></div><button class="g" id="oLp" style="margin-top:10px">📱 Phone OTP</button>'+
+ '<div class="or">or log in with</div><div class="two"><button class="g" id="oLg">'+G+'Google</button><button class="g" id="oLm">'+MAIL+'Mail</button></div><button class="g" id="oLp">Phone OTP</button>'+
  '<button class="lnk" id="oLn">New to WayaX? Sign up</button><button class="lnk mut" id="oLb">Back</button>');
  if(l){$('#oSaved').onclick=()=>{S.name=l.name||'Rahul';done(true)};$('#oOther').onclick=mobile;}
  $('#oLg').onclick=()=>pick('login');$('#oLm').onclick=()=>{S.flow='mail';S.mail='';email()};$('#oLp').onclick=mobile;$('#oLn').onclick=()=>{S.flow='signup';S.gmail='';S.gname='';mobile()};$('#oLb').onclick=welcome;

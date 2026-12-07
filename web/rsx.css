@@ -2052,7 +2052,7 @@
 .rsx .wxs .wx-sheet>*{flex:none}
 .rsx .wx-apr .f b svg,.rsx .wx-xpl svg,.rsx .wx-tu .f b svg{width:7px;height:12px;flex:none}
 .rsx .wxs .wx-ft{position:absolute;left:0;right:0;bottom:0;padding:14px 20px calc(16px + var(--sb));background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 24px -16px rgba(23,24,41,.3)}
-.rsx .wxs .wx-ft button{width:100%;height:52px;border-radius:26px;background:#171829;color:#fff;font:600 16px Sora,sans-serif}
+.rsx .wxs .wx-ft button{width:100%;height:52px;border-radius:26px;background:#1c1c1e;color:#fff;font:600 16px Sora,sans-serif}
 .rsx .wx-chip{background:#f7ecfe;border-radius:99px;padding:6px 10px;font:600 10.5px Inter,sans-serif;letter-spacing:.5px;color:#56306e}
 .rsx .wx-chip.te{background:#e9fbf8;color:#118e85}
 .rsx .wx-hero{position:relative;width:200px;height:200px;align-self:center}

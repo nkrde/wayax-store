@@ -23,6 +23,12 @@
 .wxbn button.b{height:30px;padding:0 14px;border-radius:99px;background:linear-gradient(90deg,#2e98ed,#1f86df);color:#fff;font:600 12px Inter}
 .wxbn button.lk{font:600 12px Inter;color:#a5651d;text-decoration:underline}.wxbn button.x{width:24px;height:24px;border-radius:6px;opacity:.6}.wxbn button.x:hover{opacity:1}
 .main.chatting .wxbn{margin-top:6px}
+/* taller banner, larger text */
+.wxbn{min-height:58px;gap:14px;padding:12px 14px 12px 20px;border-radius:16px;font:400 14px/1.4 Inter,sans-serif;box-sizing:border-box;flex-wrap:wrap}
+.wxbn .t{font-size:14.5px}.wxbn .m{margin-left:0}
+.wxbn button.b{height:38px;padding:0 20px;font:600 14px Inter,sans-serif;border:0;cursor:pointer}
+.wxbn button.lk{font:600 14px Inter,sans-serif;background:none;border:0;cursor:pointer}
+.wxbn button.x{width:30px;height:30px;font-size:14px;background:none;border:0;color:inherit;cursor:pointer}
 .ask.locked .send{filter:grayscale(1);opacity:.55}
 /* toast + push */
 .wxtoast{position:fixed;left:50%;top:18px;z-index:95;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:12px;background:#1c1c1e;color:#fff;font:500 13px Inter;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translate(-50%,-80px);opacity:0;transition:transform .35s var(--spring),opacity .2s}

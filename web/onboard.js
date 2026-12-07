@@ -43,6 +43,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#ob .lg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid #e3e6ef;background:#fff;cursor:pointer;text-align:left}#ob .lg b{font:600 15px Inter}#ob .lg span{font-size:11.5px;color:#8a90a6}#ob .lg.on{border-color:#171829;box-shadow:0 0 0 3px rgba(23,24,41,.08)}
 #ob .wtag{font-style:normal;font-size:10.5px;font-weight:600;color:#166a45;background:#e7f7ef;border-radius:99px;padding:2px 8px}
 #ob .dlg .in button[data-loc="0"]{color:#5f6680}
+#ob .gps{flex:none;cursor:pointer;border:1px solid #e3e6ef}#ob .gps:hover{background:#eceef4}
 /* roomier, easier to read cards */
 #ob .card{width:520px;padding:48px 48px 44px;border-radius:28px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
 #ob .dlg{border-radius:28px}
@@ -213,14 +214,25 @@ function about(){
   S.name=n.value.trim().replace(/^./,c=>c.toUpperCase());S.age=a.value;loc()};
  b.onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};$('#oSup').onclick=()=>window.toast&&toast('Support chat is coming soon. Write to us at support@thewaya.com.');
 }
-/* city: the browser asks for location first, the city fills in if allowed */
+/* city: the browser's own location prompt (next to the address bar); if allowed, the nearest city fills in */
+const CITIES=[['Mumbai',19.076,72.877],['Delhi',28.614,77.209],['Bengaluru',12.972,77.594],['Hyderabad',17.385,78.487],['Ahmedabad',23.023,72.571],['Chennai',13.083,80.271],['Kolkata',22.573,88.364],['Pune',18.520,73.857],['Jaipur',26.912,75.787],['Surat',21.170,72.831],['Lucknow',26.847,80.947],['Kanpur',26.449,80.332],['Nagpur',21.146,79.088],['Indore',22.720,75.858],['Thane',19.218,72.978],['Bhopal',23.260,77.413],['Visakhapatnam',17.687,83.219],['Patna',25.594,85.138],['Vadodara',22.307,73.181],['Ghaziabad',28.669,77.454],['Ludhiana',30.901,75.857],['Agra',27.177,78.008],['Nashik',19.998,73.790],['Noida',28.535,77.391],['Gurugram',28.459,77.027],['Chandigarh',30.733,76.779],['Coimbatore',11.017,76.956],['Kochi',9.931,76.267],['Thiruvananthapuram',8.524,76.937],['Mysuru',12.296,76.639],['Rajkot',22.303,70.802],['Navi Mumbai',19.033,73.030],['Goa',15.491,73.828],['Bhubaneswar',20.296,85.825],['Guwahati',26.144,91.736],['Dehradun',30.317,78.032],['Raipur',21.251,81.630],['Ranchi',23.344,85.310],['Amritsar',31.634,74.872],['Varanasi',25.318,82.974],['Madurai',9.925,78.120],['Vijayawada',16.506,80.648],['Jodhpur',26.239,73.024],['Udaipur',24.585,73.712],['Mangaluru',12.915,74.856],['Aurangabad',19.876,75.343],['Jabalpur',23.181,79.986],['Gwalior',26.218,78.183],['Kozhikode',11.259,75.780],['Srinagar',34.084,74.797]];
+function nearCity(lat,lon){let best=null,bd=1e9;CITIES.forEach(([n,a,o])=>{const dx=(o-lon)*Math.cos(lat*Math.PI/180),dy=a-lat,d=Math.sqrt(dx*dx+dy*dy)*111;if(d<bd){bd=d;best=n}});return bd<=80?best+', India':''}
 function loc(){
  card(step(6,'Make it local')+'<h2>Where are you based?</h2><p class="d">Your city helps WayaX bring you more relevant news, insights and recommendations.</p>'+
- '<div class="f"><label for="oCt">City or town<em class="rq">*</em></label><input id="oCt" placeholder="e.g. Mumbai, India" maxlength="60"><p class="err" id="oCte">Enter your city to continue</p><p class="hint">Only your city is needed, not your exact address.</p></div>'+
- '<button class="btn" id="oCb">Continue</button><p class="note">Next, you’re in.</p>'+
- '<div class="dlg" id="oLoc"><div class="in"><b>Allow “WayaX” to use your location?</b><p>We use your city to show local market timings and relevant ideas. You can change this in your browser settings.</p><button data-loc="1">Allow while visiting the site</button><button data-loc="1">Allow this time</button><button data-loc="0">Never allow</button></div></div>');
- const c=$('#oCt');c.oninput=()=>{c.classList.remove('bad');$('#oCte').classList.remove('on')};
- $('#oLoc').onclick=e=>{const x=e.target.closest('[data-loc]');if(!x)return;$('#oLoc').remove();if(x.dataset.loc==='1'){c.value='Mumbai, India'}setTimeout(()=>c.focus(),60)};
+ '<div class="f"><label for="oCt">City or town<em class="rq">*</em></label><div class="row"><input id="oCt" placeholder="e.g. Mumbai, India" maxlength="60"><button type="button" class="cc gps" id="oGps" title="Use my location" aria-label="Use my location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#171829" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg></button></div><p class="err" id="oCte">Enter your city to continue</p><p class="hint" id="oCh">Only your city is needed, not your exact address.</p></div>'+
+ '<button class="btn" id="oCb">Continue</button><p class="note">Next, you’re in.</p>');
+ const c=$('#oCt'),h=$('#oCh'),HINT=h.textContent;c.oninput=()=>{c.classList.remove('bad');$('#oCte').classList.remove('on')};
+ const ask=manual=>{
+  if(!navigator.geolocation){if(manual)h.textContent='This browser can’t share location. Type your city instead.';return}
+  h.textContent='Asking your browser for your location…';
+  navigator.geolocation.getCurrentPosition(p=>{const n=nearCity(p.coords.latitude,p.coords.longitude);
+    if(n){c.value=n;c.classList.remove('bad');$('#oCte').classList.remove('on');h.textContent='Filled from your location. You can change it.'}
+    else{h.textContent='We couldn’t match a city near you. Type it in.';c.focus()}},
+   e=>{h.textContent=e&&e.code===1?'Location is off for this site. Type your city, or allow location from the icon in the address bar.':HINT;c.focus()},
+   {enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+ };
+ $('#oGps').onclick=()=>ask(true);
+ setTimeout(()=>ask(false),350);   // the browser shows its own permission prompt near the address bar
  const go=()=>{if(!c.value.trim()){c.classList.add('bad');$('#oCte').classList.add('on');return}S.city=c.value.trim();done(false)};$('#oCb').onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()};
 }
 function login(){

@@ -122,7 +122,8 @@ function splash(next){
  const W=innerWidth,H=innerHeight,big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>2200;
  const sp=document.createElement('div');sp.id='wsp';
  sp.innerHTML='<video playsinline webkit-playsinline preload="auto" src="../assets/web/wayax-web-splash-'+(big?'2k':'1080')+'.mp4?v=1207d"></video><button type="button" class="wsk">Skip</button>';
- document.body.appendChild(sp);const v=sp.querySelector('video');let done=false;
+ document.body.appendChild(sp);const v=sp.querySelector('video');v.volume=0.3;   // sound at 30% (70% quieter)
+ let done=false;
  const end=()=>{if(done)return;done=true;
   const dw=Math.max(W,H*16/9),k=innerWidth<600?(window.UIZ||1):1;   // tile size in the last frame (video fills the screen)
   if(next===welcome){tileReady().then(()=>{welcome(Math.round(dw*350/2560/k));setTimeout(()=>sp.remove(),80)})}

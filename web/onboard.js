@@ -7,7 +7,7 @@ const css=`
  background:radial-gradient(40% 50% at 20% 15%,rgba(124,196,190,.45),transparent 70%),radial-gradient(35% 45% at 85% 20%,rgba(178,150,214,.45),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(222,190,160,.35),transparent 70%),#cfd3dc;transition:opacity .35s}
 #ob.out{opacity:0;pointer-events:none}
 #ob .card{width:400px;max-width:calc(100vw - 32px);background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(23,24,41,.18);padding:32px;position:relative}
-#ob .obbr{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font:700 20px Sora,Inter,sans-serif}#ob .obbr img{width:28px;height:28px}
+#ob .obbr{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font:700 20px Sora,Inter,sans-serif}#ob .obbr img{height:30px;width:auto;flex:none}
 #ob .bars{display:flex;gap:6px;margin:20px 0 22px}#ob .bars i{flex:1;height:3px;border-radius:2px;background:#e6e8ef}#ob .bars i.on{background:#171829}
 #ob h2{font:700 21px/1.25 Sora,Inter,sans-serif;margin:0 0 8px}#ob p.d{font-size:13.5px;line-height:1.6;color:#5f6680;margin:0 0 20px}
 #ob label{display:block;font:600 12.5px Inter;margin:0 0 6px}#ob .rq{font-style:normal;color:#e0453a;margin-left:3px}#ob .hint{font-size:11.5px;color:#8a90a6;margin:6px 0 0}
@@ -45,10 +45,34 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .vchip{display:inline-flex;align-items:center;gap:6px;background:#e7f7ef;border:1px solid #b7e4cc;color:#166a45;border-radius:99px;padding:5px 12px;font:600 12px Inter;margin:0 0 12px}
 #ob .g.pri{background:#171829;color:#fff;border-color:#171829}
 #ob .otpo{display:flex;justify-content:space-between;margin-top:10px}#ob .lnk2{background:none;border:0;font:600 12.5px Inter;color:#171829;cursor:pointer;padding:0}#ob .lnk2:disabled{color:#9aa0ad;cursor:default}
-#ob .nudge{display:flex;gap:8px;background:#fff4f2;border:1px solid #f5c2bb;color:#8a2d22;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:-4px 0 6px}#ob .nudge[hidden]{display:none}
+#ob .nudge{display:flex;gap:8px;background:#fff4f2;border:1px solid #f5c2bb;color:#8a2d22;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin:-4px 0 6px}#ob .nudge[hidden],#ob [hidden]{display:none!important}
 #ob .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#ob .lg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid #e3e6ef;background:#fff;cursor:pointer;text-align:left}#ob .lg b{font:600 15px Inter}#ob .lg span{font-size:11.5px;color:#8a90a6}#ob .lg.on{border-color:#171829;box-shadow:0 0 0 3px rgba(23,24,41,.08)}
 #ob .wtag{font-style:normal;font-size:10.5px;font-weight:600;color:#166a45;background:#e7f7ef;border-radius:99px;padding:2px 8px}
 #ob .dlg .in button[data-loc="0"]{color:#5f6680}
+/* roomier, easier to read cards */
+#ob .card{width:480px;padding:40px 40px 36px;border-radius:26px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
+#ob .dlg{border-radius:26px}
+#ob .obbr{font-size:21px;gap:12px}
+#ob .bars{margin:22px 0 26px}
+#ob p.eb{font-size:12.5px;margin:0 0 8px}
+#ob h2{font-size:25px;margin:0 0 10px}
+#ob p.d{font-size:14.5px;line-height:1.6;margin:0 0 24px}
+#ob label{font-size:13px;margin:0 0 8px}
+#ob .f{margin-bottom:18px}
+#ob input{height:52px;font-size:15.5px;padding:0 16px}#ob .cc{height:52px;width:68px;font-size:15px}
+#ob .btn{height:54px;font-size:15.5px;border-radius:14px;margin-top:16px}
+#ob .g{height:52px;font-size:14.5px;border-radius:14px}
+#ob .lnk{font-size:13.5px;margin-top:14px}
+#ob .acct{padding:16px 18px;margin-bottom:12px}
+#ob .linked{padding:16px 18px}
+#ob .lgrid{gap:12px;margin-bottom:8px}
+#ob .lg{min-height:76px;justify-content:center;gap:4px;padding:16px 18px;border-radius:14px}
+#ob .lg b{font-size:16.5px}#ob .lg span{font-size:12.5px}
+#ob .welcome .tile{width:104px;height:104px;border-radius:28px;margin:10px auto 22px}#ob .welcome .tile img{width:52px;height:auto}
+#ob .welcome h2{font-size:28px}#ob .welcome p.d{max-width:340px;margin:0 auto 28px}
+#ob .demo{top:16px;right:18px}
+@media(max-width:520px){#ob .card{padding:28px 22px 26px;border-radius:22px}#ob h2{font-size:22px}#ob .welcome h2{font-size:24px}#ob .lg{min-height:68px;padding:14px}}
+@media(max-height:760px) and (min-width:521px){#ob .card{padding:30px 36px 28px}#ob .lg{min-height:66px;padding:12px 16px}}
 `+'</style>');
 const G='<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 const LOGO='../assets/ai/logo.svg';

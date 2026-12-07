@@ -77,6 +77,23 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .acct{border-radius:18px}#ob .av{width:44px;height:44px;border-radius:22px}
 #ob .btn+.btn{margin-top:12px}
 #ob .note{font-size:12.5px;margin-top:14px}#ob .hint{font-size:12px;margin-top:8px}
+#ob.dark{background:#000}
+#ob .wst{position:absolute;inset:0;--t0:190px;--t1:190px;--up:-128px}
+@media(min-width:600px){#ob .wst{zoom:calc(1 / var(--z,1))}}
+#ob .wst-tile{position:absolute;left:50%;top:50%;width:var(--t0);height:var(--t0);transform:translate(-50%,-50%);transition:width .9s cubic-bezier(.2,.8,.2,1) .15s,height .9s cubic-bezier(.2,.8,.2,1) .15s,transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+#ob .wst.in .wst-tile{width:var(--t1);height:var(--t1);transform:translate(-50%,-50%) translateY(var(--up))}
+#ob .wst-ctas{position:absolute;left:50%;top:calc(50% + 4px);width:380px;max-width:calc(100% - 48px);transform:translate(-50%,24px);opacity:0;display:flex;flex-direction:column;gap:12px;transition:opacity .6s ease .6s,transform .6s ease .6s}
+#ob .wst.in .wst-ctas{opacity:1;transform:translate(-50%,0)}
+#ob .wst button{height:56px;border-radius:28px;border:0;font:600 15.5px Inter,sans-serif;cursor:pointer;transition:filter .15s}
+#ob .wst button:hover{filter:brightness(1.08)}
+#ob .wst .wp{background:#fff;color:#171829}#ob .wst .ws{background:#1d1d27;color:#fff;border:1px solid #33334a}
+#ob .wst .wg{height:40px;background:none;color:#a7abc0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#ob .wst .wk{height:24px;background:none;color:#5f6378;font:500 11.5px Inter,sans-serif;letter-spacing:.3px;margin-top:-4px}
+@media(max-width:599px){#ob .wst{--t1:178px;--up:-90px}#ob .wst-ctas{top:auto;bottom:40px}}
+#wsp{position:fixed;inset:0;z-index:9600;background:#000;transition:opacity .45s}#wsp.out{opacity:0;pointer-events:none}
+#wsp video{width:100%;height:100%;object-fit:cover;display:block}
+#wsp .wsk{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:max(22px,env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#a7abc0;font:500 13px Inter,sans-serif;height:34px;padding:0 16px;border-radius:17px;cursor:pointer}
+#wsp .wsk:hover{color:#fff}
 @media(max-width:560px){#ob .card{padding:30px 22px 28px;border-radius:22px}#ob h2{font-size:22px}#ob .welcome h2{font-size:24px}#ob .lg{min-height:68px;padding:14px}}
 @media(max-height:760px) and (min-width:561px){#ob .card{padding:34px 44px 30px}#ob .lg{min-height:66px;padding:12px 16px}}
 `+'</style>');
@@ -86,15 +103,36 @@ const S={flow:'signup',phone:'',gmail:'',gname:'',name:'',age:'',mail:''};
 const ob=document.createElement('div');ob.id='ob';document.body.appendChild(ob);
 const bars=n=>'<div class="bars">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
 const head=n=>'<div class="obbr"><img src="'+LOGO+'" alt="">WayaX</div>'+(n?bars(n):'<div style="height:22px"></div>');
-function card(html){ob.innerHTML='<div class="card">'+html+'</div>';const f=ob.querySelector('input');if(f)setTimeout(()=>f.focus(),60);}
+function card(html){ob.classList.remove('dark');ob.innerHTML='<div class="card">'+html+'</div>';const f=ob.querySelector('input');if(f)setTimeout(()=>f.focus(),60);}
 const last=()=>LS.get('wxwLast');
 
-function welcome(){
- card('<button class="demo" id="oDemo">Demo · start fresh</button><div class="welcome"><div class="tile"><img src="'+LOGO+'" alt=""></div><h2>Your AI for the market</h2><p class="d">Ask anything about stocks, get research from Waya’s analysts, and track what you own.</p></div>'+
- '<button class="btn" id="oNew">Get started, it’s free</button><button class="btn sec" id="oHave">I already have an account</button>');
+function welcome(t0){
+ /* same layout as the app: black screen, the logo tile rises, the buttons fade in below it */
+ ob.classList.add('dark');
+ ob.innerHTML='<div class="wst"><img class="wst-tile" src="../assets/web/splash-tile.png" alt="WayaX"><div class="wst-ctas">'+
+  '<button type="button" class="wp" id="oNew">Get started, it’s free</button><button type="button" class="ws" id="oHave">I already have an account</button>'+
+  '<button type="button" class="wg" id="oGuest">Explore as guest</button><button type="button" class="wk" id="oDemo">Demo · start fresh</button></div></div>';
+ const w=ob.querySelector('.wst');if(t0)w.style.setProperty('--t0',t0+'px');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('in')));
  $('#oNew').onclick=()=>{S.flow='signup';S.gmail='';S.gname='';mobile()};
  $('#oHave').onclick=login;
- $('#oDemo').onclick=()=>{try{localStorage.removeItem('wxwLast');localStorage.removeItem('wxwLangSet')}catch(e){}lang()};
+ $('#oGuest').onclick=guest;
+ $('#oDemo').onclick=()=>{try{localStorage.removeItem('wxwLast');localStorage.removeItem('wxwLangSet')}catch(e){}splash(lang)};
+}
+/* web splash: the 10 s intro, then the first onboarding step */
+function splash(next){
+ const W=innerWidth,H=innerHeight,big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>2200;
+ const sp=document.createElement('div');sp.id='wsp';
+ sp.innerHTML='<video playsinline webkit-playsinline preload="auto" src="../assets/web/wayax-web-splash-'+(big?'2k':'1080')+'.mp4"></video><button type="button" class="wsk">Skip</button>';
+ document.body.appendChild(sp);const v=sp.querySelector('video');let done=false;
+ const end=()=>{if(done)return;done=true;
+  const dw=Math.max(W,H*16/9),k=innerWidth<600?(window.UIZ||1):1;   // tile size in the last frame (video fills the screen)
+  if(next===welcome){welcome(Math.round(dw*400/2560/k));setTimeout(()=>sp.remove(),60)}
+  else{next();sp.classList.add('out');setTimeout(()=>sp.remove(),500)}};
+ v.addEventListener('ended',end);v.addEventListener('error',end);sp.querySelector('.wsk').onclick=e=>{e.stopPropagation();end()};
+ sp.addEventListener('pointerdown',()=>{v.muted=false});            // first tap turns the sound on
+ v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});
+ setTimeout(()=>{if(!done&&v.currentTime===0)end()},5000);          // never get stuck on a blank screen
 }
 const N=6;const step=(n,eb)=>'<div class="obtop"><div class="obbr"><img src="'+LOGO+'" alt="">WayaX</div>'+(n?'<span class="stp">'+n+' of '+N+'</span>':'')+'</div>'+(n?'<div class="bars">'+Array.from({length:N},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>':'<div style="height:22px"></div>')+(eb?'<p class="eb">'+eb+'</p>':'');
 const MAIL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
@@ -233,6 +271,6 @@ if(typeof orig==='function')window.send=function(){if(!isG())return orig.apply(t
 /* logout returns to the welcome screen */
 const lo=document.getElementById('loYes');if(lo)lo.onclick=()=>{try{const k=localStorage.getItem('wxwLast');localStorage.clear();if(k)localStorage.setItem('wxwLast',k)}catch(e){}location.reload()};
 /* start */
-if(LS.get('wxwIn')){ob.remove();const l=last();if(l)setName(l.name)}else if(!LS.get('wxwLangSet'))lang();else welcome();
+if(LS.get('wxwIn')){ob.remove();const l=last();if(l)setName(l.name)}else splash(LS.get('wxwLangSet')?welcome:lang);
 window.WXWEB={welcome:()=>{try{localStorage.removeItem('wxwIn')}catch(e){}document.body.appendChild(ob);ob.classList.remove('out');welcome()}};
 })();

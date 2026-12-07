@@ -739,6 +739,10 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .rsx h1{display:block;min-height:0;color:inherit;letter-spacing:normal}
 .wxsh.rsx{background:rgba(15,17,26,.45)!important;height:auto!important}
 .mpv .pf-hdr h1{display:none}.mpv .pf-hdr{justify-content:flex-end!important}
+/* round top corners that hold in every browser: solid header (no see-through blur), every layer clipped to the same 22px curve */
+.pnl[data-v=mp] .mpv{overflow:hidden;isolation:isolate}
+.mpv .screen,.mpv .pf-scroll,.mpv .us-scroll,.mpv .iab-scroll{border-radius:22px 22px 0 0;overflow-x:hidden}
+.mpv #profile .pf-hdr{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:22px 22px 0 0}
 .mpv #about{zoom:calc(var(--mz) * 1.25)}
 
 /* account drop-up: dark, matches the sidebar */
@@ -1297,7 +1301,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 
 /* polish: on phones the demo 'Plan state' button sits at the top right so it doesn't cover the SEBI line */
 @media(max-width:600px){#demoBtn{top:62px!important;bottom:auto!important;right:14px!important}}
-</style><link rel="stylesheet" href="rsx.css?v=1207j">
+</style><link rel="stylesheet" href="rsx.css?v=1207p">
 <link rel="stylesheet" href="plan.css?v=1207o">
 </head><body>
 <div class="shell" id="shell">

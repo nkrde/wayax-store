@@ -741,8 +741,8 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .mpv .pf-hdr h1{display:none}.mpv .pf-hdr{justify-content:flex-end!important}
 /* round top corners that hold in every browser: solid header (no see-through blur), every layer clipped to the same 22px curve */
 .pnl[data-v=mp] .mpv{overflow:hidden;isolation:isolate}
-.mpv .screen,.mpv .pf-scroll,.mpv .us-scroll,.mpv .iab-scroll{border-radius:22px 22px 0 0;overflow-x:hidden}
-.mpv #profile .pf-hdr{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:22px 22px 0 0}
+.mpv .screen,.mpv .pf-scroll,.mpv .us-scroll,.mpv .iab-scroll{border-radius:28px 28px 0 0;overflow-x:hidden}
+.mpv #profile .pf-hdr{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:28px 28px 0 0}
 .mpv #about{zoom:calc(var(--mz) * 1.25)}
 
 /* account drop-up: dark, matches the sidebar */
@@ -991,8 +991,8 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .pnl:is([data-v=mp],[data-v=cb]) .ph{margin:-20px -18px 0;padding:18px 18px 18px;background:#1b1b1d;align-items:center}
 .pnl:is([data-v=mp],[data-v=cb]) .ph h2{color:#fff}
 .pnl:is([data-v=mp],[data-v=cb]) .ph .px{background:rgba(255,255,255,.12);color:#fff}
-.pnl[data-v=cb] .cbv{background:#fff;border-radius:22px 22px 0 0;margin:0 -18px -18px;padding:16px 18px 18px}.pnl[data-v=mp] .mpv{background:#fff;border-radius:22px 22px 0 0;margin:0 -18px -18px;padding:14px 0 0;overflow:auto}
-.pnl:is([data-v=mp],[data-v=cb]) :is(.mpv,.cbv){clip-path:inset(0 round 22px 22px 0 0)}   /* keeps the blurred sticky header inside the round corners */
+.pnl[data-v=cb] .cbv{background:#fff;border-radius:28px 28px 0 0;margin:0 -18px -18px;padding:16px 18px 18px}.pnl[data-v=mp] .mpv{background:#fff;border-radius:28px 28px 0 0;margin:0 -18px -18px;padding:14px 0 0;overflow:auto}
+.pnl:is([data-v=mp],[data-v=cb]) :is(.mpv,.cbv){clip-path:inset(0 round 28px 28px 0 0)}   /* keeps the blurred sticky header inside the round corners */
 
 /* Content Bytes (web) */
 .cbv{overflow:auto;padding:4px 2px 18px;display:flex;flex-direction:column;gap:12px}

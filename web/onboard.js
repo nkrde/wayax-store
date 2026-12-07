@@ -1,4 +1,4 @@
-/* WayaX web: welcome, sign up, log in and guest flows (same rules as the mobile app) */
+/* WayaX web: welcome, sign up and log in flows (same rules as the mobile app) */
 (function(){
 const $=s=>document.querySelector(s);
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -31,12 +31,6 @@ const css=`
 #ob .dlg .in{width:100%;background:#fafafc;border-radius:18px;overflow:hidden;text-align:center;padding-top:18px}
 #ob .dlg .in b{display:block;font:600 15px Inter;padding:0 16px}#ob .dlg .in p{font-size:12.5px;color:#5f6680;padding:6px 16px 14px;margin:0;line-height:1.5}
 #ob .dlg .in button{display:block;width:100%;height:44px;border:0;border-top:1px solid #e3e5ec;background:none;color:#0a6cff;font:500 15px Inter;cursor:pointer}
-.wg-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:800;display:flex;align-items:center;gap:10px;background:#171829;color:#fff;border-radius:99px;padding:6px 6px 6px 16px;font:500 13px Inter;box-shadow:0 10px 30px rgba(23,24,41,.2)}
-.wg-bar button{border:0;border-radius:99px;height:30px;padding:0 14px;font:600 12.5px Inter;cursor:pointer;background:#fff;color:#171829}.wg-bar button.l{background:transparent;color:#fff}
-#wgSheet{position:fixed;inset:0;z-index:8500;background:rgba(23,24,41,.35);display:none;align-items:center;justify-content:center;font-family:Inter,sans-serif}#wgSheet.on{display:flex}
-#wgSheet .c{width:380px;background:#fff;border-radius:20px;padding:26px;box-shadow:0 24px 60px rgba(23,24,41,.2)}#wgSheet h3{font:700 19px Sora,Inter;margin:0 0 8px}#wgSheet p{font-size:13px;color:#5f6680;line-height:1.55;margin:0 0 14px}
-#wgSheet .ck{font-size:13px;margin:6px 0}#wgSheet .ck:before{content:'✓';color:#1f9d6b;font-weight:700;margin-right:8px}
-#wgSheet button{display:block;width:100%;height:46px;border-radius:12px;border:0;font:600 14px Inter;cursor:pointer;margin-top:10px}#wgSheet .s{background:#171829;color:#fff;margin-top:18px}#wgSheet .l{background:#fff;border:1px solid #d9ddec;color:#171829}#wgSheet .n{background:none;color:#8a90a6;height:32px}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .obtop{display:flex;align-items:center;justify-content:space-between}#ob .stp{font:600 12px Inter;color:#8a90a6}
@@ -87,8 +81,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+`
 #ob .wst button{height:56px;border-radius:28px;border:0;font:600 15.5px Inter,sans-serif;cursor:pointer;transition:filter .15s}
 #ob .wst button:hover{filter:brightness(1.08)}
 #ob .wst .wp{background:#fff;color:#171829}#ob .wst .ws{background:#1d1d27;color:#fff;border:1px solid #33334a}
-#ob .wst .wg{height:40px;background:none;color:#a7abc0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
-#ob .wst .wk{height:24px;background:none;color:#5f6378;font:500 11.5px Inter,sans-serif;letter-spacing:.3px;margin-top:-4px}
+#ob .wst .wk{height:28px;background:none;color:#5f6378;font:500 11.5px Inter,sans-serif;letter-spacing:.3px;margin-top:4px}
 @media(max-width:599px){#ob .wst{--t1:178px;--up:-90px}#ob .wst-ctas{top:auto;bottom:40px}}
 #wsp{position:fixed;inset:0;z-index:9600;background:#000;transition:opacity .45s}#wsp.out{opacity:0;pointer-events:none}
 #wsp video{width:100%;height:100%;object-fit:cover;display:block}
@@ -113,12 +106,11 @@ function welcome(t0){
  ob.classList.add('dark');
  ob.innerHTML='<div class="wst"><img class="wst-tile" src="'+TILE+'" alt="WayaX" onerror="this.onerror=null;this.src=\'../assets/intro2/cine-tile.jpg\'"><div class="wst-ctas">'+
   '<button type="button" class="wp" id="oNew">Get started, it’s free</button><button type="button" class="ws" id="oHave">I already have an account</button>'+
-  '<button type="button" class="wg" id="oGuest">Explore as guest</button><button type="button" class="wk" id="oDemo">Demo · start fresh</button></div></div>';
+  '<button type="button" class="wk" id="oDemo">Demo · start fresh</button></div></div>';
  const w=ob.querySelector('.wst');if(t0)w.style.setProperty('--t0',t0+'px');
  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('in')));
  $('#oNew').onclick=()=>{S.flow='signup';S.gmail='';S.gname='';mobile()};
  $('#oHave').onclick=login;
- $('#oGuest').onclick=guest;
  $('#oDemo').onclick=()=>{try{localStorage.removeItem('wxwLast');localStorage.removeItem('wxwLangSet')}catch(e){}splash(lang)};
 }
 /* web splash: the 10 s intro, then the first onboarding step */
@@ -244,32 +236,9 @@ function setName(nm){const hi=$('#hi');if(hi)hi.textContent=nm?'X, '+nm:'X';cons
 function done(back){
  const l=last()||{};const nm=S.name||l.name||'Rahul';
  LS.set('wxwLast',{name:nm,phone:S.phone||l.phone||'9876543210',gmail:S.gmail||l.gmail||''});LS.set('wxwIn',1);
- document.body.classList.remove('wguest');document.querySelector('.wg-bar')&&document.querySelector('.wg-bar').remove();
  setName(nm);ob.classList.add('out');setTimeout(()=>ob.remove(),400);
  setTimeout(()=>window.toast&&toast(back?'Welcome back, '+nm:'Welcome, '+nm+' · 3 free AI questions a day'),500);
 }
-/* ---------- guest: whole AI section for 2 questions, then sign up ---------- */
-let gq=0;
-function guest(){
- document.body.classList.add('wguest');gq=0;setName('');ob.classList.add('out');setTimeout(()=>{ob.remove()},400);
- document.body.insertAdjacentHTML('beforeend','<div class="wg-bar">You’re exploring as a guest · 2 free AI questions<button class="l" id="wgL">Log in</button><button id="wgS">Sign up free</button></div>');
- $('#wgS').onclick=()=>restart('signup');$('#wgL').onclick=()=>restart('login');
-}
-document.body.insertAdjacentHTML('beforeend','<div id="wgSheet"><div class="c"><h3 id="wgT"></h3><p id="wgP"></p><div id="wgK"></div><button class="s" id="wgSs">Sign up free</button><button class="l" id="wgSl">Already have an account? Log in</button><button class="n" id="wgSn">Not now</button></div></div>');
-const SH={ask:['Sign up to keep asking','You’ve used your 2 guest questions. Create a free account in under a minute.',['3 free AI questions every day','Chats saved to History','Watch To Buy and Portfolio']],
- hist:['Sign up to save your chats','Guest chats are not saved. Sign up and every chat stays in History.',['Search past chats','Pin, rename and delete','Pick up on any device']],
- watch:['Sign up to build your watch list','Track ideas until they reach the buy zone.',['Watch To Buy list','Waya Score for each stock','Add to Portfolio in one tap']],
- port:['Sign up to track your portfolio','Add your holdings and ask WayaX what to do with them.',['Invested, current value and returns','Upload from your broker','Analyze my Portfolio']]};
-function sheet(k){const s=SH[k];$('#wgT').textContent=s[0];$('#wgP').textContent=s[1];$('#wgK').innerHTML=s[2].map(t=>'<div class="ck">'+t+'</div>').join('');$('#wgSheet').classList.add('on');}
-$('#wgSn').onclick=()=>$('#wgSheet').classList.remove('on');$('#wgSs').onclick=()=>restart('signup');$('#wgSl').onclick=()=>restart('login');
-function restart(f){$('#wgSheet').classList.remove('on');document.body.classList.remove('wguest');const b=document.querySelector('.wg-bar');b&&b.remove();
- document.body.appendChild(ob);ob.classList.remove('out');if(f==='login')login();else{S.flow='signup';S.gmail='';S.gname='';mobile()}}
-const isG=()=>document.body.classList.contains('wguest');
-document.addEventListener('click',e=>{if(!isG()||gq<2)return;const k=e.target.closest('#navHist')?'hist':e.target.closest('#navWatch')?'watch':e.target.closest('#navPort')?'port':'';if(k){e.preventDefault();e.stopImmediatePropagation();sheet(k)}},true);
-const orig=window.send;
-if(typeof orig==='function')window.send=function(){if(!isG())return orig.apply(this,arguments);const q=document.getElementById('q');if(!q||!q.value.trim())return orig.apply(this,arguments);
- if(gq>=2){sheet('ask');return}gq++;const r=orig.apply(this,arguments);setTimeout(()=>window.toast&&toast(gq<2?'1 more free question · chats, Watch To Buy and Portfolio are open to try':'That was your last guest question · sign up for 3 free a day'),2600);return r};
-{const sb=document.getElementById('send');if(sb&&typeof orig==='function')sb.onclick=()=>window.send();}
 /* logout returns to the welcome screen */
 const lo=document.getElementById('loYes');if(lo)lo.onclick=()=>{try{const k=localStorage.getItem('wxwLast');localStorage.clear();if(k)localStorage.setItem('wxwLast',k)}catch(e){}location.reload()};
 /* start */

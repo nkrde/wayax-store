@@ -27,6 +27,14 @@
 /* toast + push */
 .wxtoast{position:fixed;left:50%;top:18px;z-index:95;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:12px;background:#1c1c1e;color:#fff;font:500 13px Inter;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translate(-50%,-80px);opacity:0;transition:transform .35s var(--spring),opacity .2s}
 .wxtoast.on{transform:translate(-50%,0);opacity:1}.wxtoast svg{width:18px}.wxtoast button{opacity:.6;font-size:12px;color:#fff}
+/* bigger toast; the tick sits in a ring with a white line going round it */
+.wxtoast{gap:12px;padding:13px 16px 13px 14px;border-radius:15px;font:500 14.5px/1.35 Inter,sans-serif;max-width:calc(100vw - 32px)}
+.wxtoast .tk{position:relative;flex:none;width:26px;height:26px;display:block}
+.wxtoast .tk svg{position:absolute;inset:0;width:26px;height:26px}
+.wxtoast .tk .spin{animation:tkSpin 1.6s linear infinite;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+@keyframes tkSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wxtoast .tk .spin{animation:none;opacity:.5}}
+.wxtoast button{font-size:13px;margin-left:4px;background:none;border:0;cursor:pointer}
 .wxpush{position:fixed;right:20px;top:20px;z-index:96;width:360px;display:flex;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid #e6e8ee;box-shadow:0 18px 40px rgba(17,19,29,.18);text-align:left;transform:translateX(420px);transition:transform .45s var(--spring)}
 .wxpush.on{transform:none}.wxpush .ap{width:38px;height:38px;border-radius:10px;background:#1c1c1e;display:grid;place-items:center;flex:none}.wxpush .ap img{width:22px}
 .wxpush div b{font:600 13px Inter;color:#171829}.wxpush div b span{font-weight:400;color:#94a3b8;margin-left:6px;font-size:11px}.wxpush p{margin:3px 0 0;font:400 12.5px/17px Inter;color:#334155}

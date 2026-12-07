@@ -103,7 +103,7 @@ const head=n=>'<div class="obbr"><img src="'+LOGO+'" alt="">WayaX</div>'+(n?bars
 function card(html){ob.classList.remove('dark');ob.innerHTML='<div class="card">'+html+'</div>';const f=ob.querySelector('input');if(f)setTimeout(()=>f.focus(),60);}
 const last=()=>LS.get('wxwLast');
 
-const TILE='../assets/web/splash-tile.png?v=1207d',TILE_IMG=new Image();TILE_IMG.src=TILE;   // load the logo tile early so the welcome page never shows an empty slot
+const TILE='../assets/web/splash-tile.png?v=1207r',TILE_IMG=new Image();TILE_IMG.src=TILE;   // load the logo tile early so the welcome page never shows an empty slot
 const tileReady=()=>Promise.race([TILE_IMG.decode?TILE_IMG.decode().catch(()=>{}):Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);
 function welcome(t0){
  /* same layout as the app: black screen, the logo tile rises, the buttons fade in below it */
@@ -121,12 +121,12 @@ function welcome(t0){
 function splash(next){
  const W=innerWidth,H=innerHeight,big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>2200;
  const sp=document.createElement('div');sp.id='wsp';
- sp.innerHTML='<video playsinline webkit-playsinline preload="auto" src="../assets/web/wayax-web-splash-'+(big?'2k':'1080')+'.mp4?v=1207d"></video><button type="button" class="wsk">Skip</button>';
+ sp.innerHTML='<video playsinline webkit-playsinline preload="auto" src="../assets/web/wayax-web-splash-'+(big?'2k':'1080')+'.mp4?v=1207r"></video><button type="button" class="wsk">Skip</button>';
  document.body.appendChild(sp);const v=sp.querySelector('video');v.volume=0.6;   // sound at 60%
  let done=false;
  const end=()=>{if(done)return;done=true;
   const dw=Math.max(W,H*16/9),k=innerWidth<600?(window.UIZ||1):1;   // tile size in the last frame (video fills the screen)
-  if(next===welcome){tileReady().then(()=>{welcome(Math.round(dw*350/2560/k));setTimeout(()=>sp.remove(),80)})}
+  if(next===welcome){tileReady().then(()=>{welcome(Math.round(dw*300/2560/k));setTimeout(()=>sp.remove(),80)})}
   else{next();sp.classList.add('out');setTimeout(()=>sp.remove(),500)}};
  v.addEventListener('ended',end);v.addEventListener('error',end);sp.querySelector('.wsk').onclick=e=>{e.stopPropagation();end()};
  sp.addEventListener('pointerdown',()=>{v.muted=false});            // first tap turns the sound on

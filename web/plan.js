@@ -332,14 +332,14 @@
   window.onViewOpen = v => { if (v === 'aiu') renderUsage(); if (v === 'plan') { if (S.plan === 'trial' || S.plan === 'ended') { openView('xpl'); return; } renderPlan(); } if (v === 'xpl') renderExplore(); };
   function refresh(){
     paintSide(); paintBanner();
-    const r = $('#research'); if (r) r.classList.toggle('unsub', !isPaid());
+    const r = $('#research'); if (r) r.classList.toggle('unsub', !isPaid()); window.WXRS && WXRS.paint();
     if (shell.classList.contains('panel') && window.onViewOpen) onViewOpen(pnlEl.dataset.v);
   }
   $('.quota').addEventListener('click', () => openView(isPaid() || S.plan === 'trial' ? 'aiu' : 'xpl'));
   $$('[data-sub]').forEach(b => b.addEventListener('click', () => openView(isPaid() || S.plan === 'trial' ? 'plan' : 'xpl')));
   $('#rlUnlock') && $('#rlUnlock').addEventListener('click', () => openView('xpl'));
   $('#demoBtn').addEventListener('click', openDemo);
-  window.WXPLAN = { get state(){ return S; }, set(k){ S = Object.assign({ answers:1 }, PRESETS[k]); save(); refresh(); }, openTopups, openProSheet, openUpgraded };
+  window.WXPLAN = { get state(){ return S; }, pro: () => openPro(), set(k){ S = Object.assign({ answers:1 }, PRESETS[k]); save(); refresh(); }, openTopups, openProSheet, openUpgraded };
   refresh();
   if (firstRun) save(); else arrive();   // first visit: the onboarding (onboard.js) runs instead of the user picker
 })();

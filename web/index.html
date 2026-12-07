@@ -1192,14 +1192,6 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 #research .bc.tbl p{font-size:11.61px!important;line-height:1.45!important}
 #research .bc.tbl p.h{font:600 9.82px/1.3 Inter,sans-serif!important;letter-spacing:.04em;text-transform:uppercase}
 #research .bc.tbl p.s{font-weight:600!important}
-/* PMS */
-#research .pms-t span{font:700 13.39px/1.35 Sora,sans-serif!important}
-#research .pms-t em{font:600 9.82px/1.3 Inter,sans-serif!important}
-#research .pms-m span,#research .pms-r .g span{font:600 9.82px/1.35 Inter,sans-serif!important;letter-spacing:.04em}
-#research .pms-m b{font:700 12.50px/1.35 Sora,sans-serif!important}
-#research .pms-r .g b{font:700 14.29px/1.3 Sora,sans-serif!important}
-#research .pms-fn{font:400 9.82px/1.4 Inter,sans-serif!important}
-#research .pms-min,#research .pms-fs{font:600 11.61px/1.3 Inter,sans-serif!important}
 /* My Portfolio: summary */
 #pnl .pv[data-v=port] .pf-lbl{font:700 12px/1.3 Sora,sans-serif!important;letter-spacing:.04em}
 #pnl .pv[data-v=port] #pfAnalyze{font:600 12px/1.2 Inter,sans-serif!important}
@@ -1220,14 +1212,43 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 #pnl .pv[data-v=port] .hc-del img{width:14px!important;height:14px!important}
 #pnl .pv[data-v=port] .hc-x p,#pnl .pv[data-v=port] .hc-x b{font-size:12px!important;line-height:17px!important}
 
-/* PMS card sits in an extra 1.3 zoom: same design sizes, divided by 1.12 x 1.3 */
-#research .pms-in .pms-t span{font-size:10.30px!important}
-#research .pms-in .pms-t em{font-size:7.55px!important}
-#research .pms-in .pms-m span,#research .pms-in .pms-r .g span{font-size:7.55px!important}
-#research .pms-in .pms-m b{font-size:9.62px!important}
-#research .pms-in .pms-r .g b{font-size:10.99px!important}
-#research .pms-in .pms-fn{font-size:7.55px!important}
-#research .pms-in .pms-min,#research .pms-in .pms-fs{font-size:8.93px!important}
+/* PMS card v2, same as the app (no extra zoom: the app sizes already read well) */
+.rsx .pm2 .pms-in{zoom:1;padding:14px;gap:12px}
+.rsx .pm-h{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#f6faff;border:1px solid #cfe5fb}
+.rsx .pm-h div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rsx .pm-h b{font:700 15px/1.3 Sora,sans-serif;color:#0f172a}.rsx .pm-h span{display:flex;align-items:center;gap:4px;font:400 12px/1.3 Inter,sans-serif;color:#64748b}
+.rsx .pm-h em{font:600 12px/1 Inter,sans-serif;font-style:normal;color:#059669;background:#eafbf3;border-radius:999px;padding:3px 8px;margin-left:2px}
+.rsx .pm-kv{border-radius:14px;border:1px solid #eef1f5;overflow:hidden}
+.rsx .pm-kv div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px}.rsx .pm-kv div+div{border-top:1px solid #eef1f5}
+.rsx .pm-kv span{font:400 13px Inter,sans-serif;color:#64748b}.rsx .pm-kv b{font:600 14px Inter,sans-serif;color:#0f172a;text-align:right}
+.rsx .pm-rt{display:flex;flex-direction:column;gap:10px}.rsx .pm-rt p{margin:0;font:600 13px Inter,sans-serif;color:#0f172a}
+.rsx .pm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rsx .pm-g div{padding:12px;border-radius:12px;background:#f3fbf7;display:flex;flex-direction:column;gap:4px}
+.rsx .pm-g span{font:400 12px Inter,sans-serif;color:#64748b}.rsx .pm-g b{font:700 18px Sora,sans-serif;color:#059669;letter-spacing:-.3px}
+.rsx .pm-rt small{font:400 12px Inter,sans-serif;color:#94a3b8;text-align:right}
+.rsx .pm-min{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;background:#f6f7f9}
+.rsx .pm-min span{font:400 13px Inter,sans-serif;color:#64748b}.rsx .pm-min b{font:700 16px Sora,sans-serif;color:#0f172a}
+.rsx .pm2 .pms-fs{height:50px;padding:0 16px;border-radius:14px;font:600 14px Inter,sans-serif!important}
+.rsx .pm2 .pms-fs i{width:28px;height:28px;border-radius:8px;background:#2e98ed}.rsx .pm2 .pms-fs i img{width:13px;height:13px}
+
+/* In House, unsubscribed (same as the app): open calls show price and status only, name and logo blurred, no details */
+.rsx #research.unsub .rv[data-v$="-open"] :is(.rc,.wk) :is(.lt,.below),.rsx #research.unsub .rv[data-v$="-open"] :is(.rc,.wk) .tog{display:none!important}
+.rsx #research.unsub .rv[data-v$="-open"] :is(.rc,.wk) :is(.kv,.sep){display:none!important}
+.rsx #research.unsub .rv[data-v$="-open"] :is(.rc,.wk) .lh :is(.lbox,b){filter:blur(6px);user-select:none}
+.rsx #research.unsub .rv[data-v$="-open"] :is(.rc,.wk){pointer-events:none}
+.rsx #research.unsub #pastList>*{filter:none!important}
+.rsx .rs-lock{display:none}.rsx #research.unsub .rs-lock{display:block;margin:16px 0 24px}
+.rsx .rs-lock .rl-t{flex:1;width:auto;height:auto!important;padding-bottom:18px;display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;row-gap:4px;align-items:center}
+.rsx .rs-lock .rl-t>svg{grid-row:1/3;width:44px;height:44px;margin:0!important}.rsx .rs-lock .rl-t>b{grid-column:2;align-self:end;margin:0!important}.rsx .rs-lock .rl-t>p{grid-column:2;align-self:start;margin:0!important}.rsx .rs-lock .rl-t>.rs-wbtn{grid-column:1/3}
+.rsx .rs-lock .rl-box{height:auto!important}
+.rsx .rs-lock .rs-wbtn{all:unset;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;width:100%;height:44px!important;min-height:44px;flex:none;margin-top:18px;border-radius:22px;background:#fff;color:#17181f;font:600 14px Inter,sans-serif;cursor:pointer}
+/* basket detail, unsubscribed: equal pie, stock names blurred, one CTA */
+.rsx .donut.eq{background:conic-gradient(#f59e0b 0 16.2%,#fff 0 16.67%,#fb923c 0 32.9%,#fff 0 33.33%,#10b981 0 49.5%,#fff 0 50%,#3b82f6 0 66.2%,#fff 0 66.67%,#06b6d4 0 82.9%,#fff 0 83.33%,#f43f5e 0 99.5%,#fff 0 100%)}
+.rsx .bdl-n{filter:blur(6px);user-select:none}
+.rsx .bdl-card{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:84%;box-sizing:border-box;padding:18px 16px 16px;border-radius:20px;background:#fff;box-shadow:0 14px 34px rgba(17,22,33,.16),0 0 0 1px #eef0f4;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;z-index:2}
+.rsx .bdl-card.bdl-in{top:50%;width:90%;padding:14px 14px 12px;gap:4px}
+.rsx .bdl-card .bdl-ic{width:40px;height:40px;border-radius:20px;background:#17181f;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.rsx .bdl-card b{font:600 15px Inter,sans-serif;color:#171829}.rsx .bdl-card p{margin:0;font:400 13px Inter,sans-serif;color:#6b7080}
+.rsx .bdl-card button{margin-top:6px;width:100%;height:40px;border:0;border-radius:22px;background:#17181f;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
 
 /* holding and Watch To Buy cards: same gradient outline as the In House cards (about 8px, round corners) */
 #pnl .pv[data-v=port] .hc,#pnl .pv[data-v=watch] .wc{padding:8px!important;border-radius:26px!important}
@@ -1253,7 +1274,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 /* polish: on phones the demo 'Plan state' button sits at the top right so it doesn't cover the SEBI line */
 @media(max-width:600px){#demoBtn{top:62px!important;bottom:auto!important;right:14px!important}}
 </style><link rel="stylesheet" href="rsx.css">
-<link rel="stylesheet" href="plan.css?v=1207e">
+<link rel="stylesheet" href="plan.css?v=1207f">
 </head><body>
 <div class="shell" id="shell">
 <aside class="side">
@@ -1565,7 +1586,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
             <div class="rl-t"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="15" fill="white"/><path d="M11 12.3333V11.6667C11 10.6058 11.4214 9.58839 12.1716 8.83824C12.9217 8.08809 13.9391 7.66667 15 7.66667C16.0609 7.66667 17.0783 8.08809 17.8284 8.83824C18.5786 9.58839 19 10.6058 19 11.6667V12.3333H20.3333C20.5101 12.3333 20.6797 12.4036 20.8047 12.5286C20.9298 12.6536 21 12.8232 21 13V21C21 21.1768 20.9298 21.3464 20.8047 21.4714C20.6797 21.5964 20.5101 21.6667 20.3333 21.6667H9.66667C9.48986 21.6667 9.32029 21.5964 9.19526 21.4714C9.07024 21.3464 9 21.1768 9 21V13C9 12.8232 9.07024 12.6536 9.19526 12.5286C9.32029 12.4036 9.48986 12.3333 9.66667 12.3333H11ZM19.6667 13.6667H10.3333V20.3333H19.6667V13.6667ZM14.3333 17.488C14.0791 17.3412 13.8805 17.1147 13.7682 16.8435C13.6558 16.5724 13.6361 16.2717 13.7121 15.9882C13.7881 15.7047 13.9555 15.4542 14.1883 15.2755C14.4212 15.0968 14.7065 15 15 15C15.2935 15 15.5788 15.0968 15.8117 15.2755C16.0445 15.4542 16.2119 15.7047 16.2879 15.9882C16.3639 16.2717 16.3442 16.5724 16.2318 16.8435C16.1195 17.1147 15.9209 17.3412 15.6667 17.488V19H14.3333V17.488ZM12.3333 12.3333H17.6667V11.6667C17.6667 10.9594 17.3857 10.2811 16.8856 9.78105C16.3855 9.28095 15.7072 9 15 9C14.2928 9 13.6145 9.28095 13.1144 9.78105C12.6143 10.2811 12.3333 10.9594 12.3333 11.6667V12.3333Z" fill="#3E3E3E"/></svg><b>Today’s Recommendations</b><p>Get High Octane stock calls</p></div>
             <div class="rl-t"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="15" fill="white"/><path d="M11 12.3333V11.6667C11 10.6058 11.4214 9.58839 12.1716 8.83824C12.9217 8.08809 13.9391 7.66667 15 7.66667C16.0609 7.66667 17.0783 8.08809 17.8284 8.83824C18.5786 9.58839 19 10.6058 19 11.6667V12.3333H20.3333C20.5101 12.3333 20.6797 12.4036 20.8047 12.5286C20.9298 12.6536 21 12.8232 21 13V21C21 21.1768 20.9298 21.3464 20.8047 21.4714C20.6797 21.5964 20.5101 21.6667 20.3333 21.6667H9.66667C9.48986 21.6667 9.32029 21.5964 9.19526 21.4714C9.07024 21.3464 9 21.1768 9 21V13C9 12.8232 9.07024 12.6536 9.19526 12.5286C9.32029 12.4036 9.48986 12.3333 9.66667 12.3333H11ZM19.6667 13.6667H10.3333V20.3333H19.6667V13.6667ZM14.3333 17.488C14.0791 17.3412 13.8805 17.1147 13.7682 16.8435C13.6558 16.5724 13.6361 16.2717 13.7121 15.9882C13.7881 15.7047 13.9555 15.4542 14.1883 15.2755C14.4212 15.0968 14.7065 15 15 15C15.2935 15 15.5788 15.0968 15.8117 15.2755C16.0445 15.4542 16.2119 15.7047 16.2879 15.9882C16.3639 16.2717 16.3442 16.5724 16.2318 16.8435C16.1195 17.1147 15.9209 17.3412 15.6667 17.488V19H14.3333V17.488ZM12.3333 12.3333H17.6667V11.6667C17.6667 10.9594 17.3857 10.2811 16.8856 9.78105C16.3855 9.28095 15.7072 9 15 9C14.2928 9 13.6145 9.28095 13.1144 9.78105C12.6143 10.2811 12.3333 10.9594 12.3333 11.6667V12.3333Z" fill="#3E3E3E"/></svg><b>This Week’s Recommendations</b><p>Check our quick returns</p></div>
           </div>
-          <button class="rl-btn" id="rlUnlock">Unlock all features</button>
+          <button class="rl-btn" id="rlUnlock">Subscribe to WayaX</button>
         </div>
                 <h2 class="sec first rs-paid">Today’s Recommendation</h2>
         <div class="today rs-paid">
@@ -2473,13 +2494,12 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
     <div class="bk-r1"><b>${t}</b><img src="../assets/v2/bkchev.svg" alt=""></div>
     <p class="bk-d">Companies under 1,000 crore market cap with good fundamentals poised for significant wealth creation.</p>
     <div class="bk-f"><span class="bk-vol">High Volatility</span><span class="bk-cagr"><span>CAGR</span><b>34.22%</b></span></div></button>`).join('')}</div>`;
-  $('.rv[data-v=pms]').innerHTML = `<div class="pms"><div class="pms-in">
-    <div class="pms-t"><span><i><img src="../assets/v2/pms-ic.svg" alt=""></i>Waya – Bin73 SunriseAlpha</span><em>Active</em></div>
-    <div class="pms-m"><div><span>Category</span><b>Small Cap</b></div><div><span>Style</span><b>Aggressive</b></div><div><span>Fund Manager</span><b>Amit Vora</b></div></div>
-    <div class="pms-r"><div class="g"><span>1 Month</span><span>3 Months</span><span>1 Year</span><span>Since<br>Inception</span></div><hr><div class="g"><b>3.30%</b><b>12.54%</b><b>19.77%</b><b>18.55%</b></div></div>
-    <p class="pms-fn">* Data as on 31 Aug</p>
-    <div class="pms-min">Minimum Investment: ₹50L</div>
-    <button class="pms-fs" id="pmsFs">Fact sheet<i><img src="../assets/v2/pms-dl.svg" alt=""></i></button></div></div>`;
+  $('.rv[data-v=pms]').innerHTML = `<div class="pms pm2"><div class="pms-in">
+    <div class="pm-h"><div><b>Waya – Bin73 SunriseAlpha</b><span>PMS · <em>Active</em></span></div></div>
+    <div class="pm-kv"><div><span>Category</span><b>Small Cap</b></div><div><span>Style</span><b>Aggressive</b></div><div><span>Fund manager</span><b>Amit Vora</b></div></div>
+    <div class="pm-rt"><p>Returns</p><div class="pm-g"><div><span>1 month</span><b>3.30%</b></div><div><span>3 months</span><b>12.54%</b></div><div><span>1 year</span><b>19.77%</b></div><div><span>Since inception</span><b>18.55%</b></div></div><small>Data as on 31 Aug</small></div>
+    <div class="pm-min"><span>Minimum investment</span><b>₹50 L</b></div>
+    <button class="pms-fs" id="pmsFs">Download fact sheet<i><img src="../assets/v2/pms-dl.svg" alt=""></i></button></div></div>`;
   $('#pmsFs').addEventListener('click', () => toast('The fact sheet will download here once WayaX Research is connected.'));
   rsEl.addEventListener('click', e => {
     const t = e.target.closest('.rc .tog'); if (t) { t.closest('.rc').classList.toggle('open'); return; }
@@ -2540,7 +2560,16 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   }
   let bdTab = 'ov';
   function paintBD(){
+    const lk = bdTab === 'cw' && $('#research').classList.contains('unsub');
     $('#bdBody').innerHTML = `<div>${BD[bdTab]()}</div>`;
+    if (lk) {   // unsubscribed, same as the app: pie stays (equal slices), stock names blur, one CTA on the rebalance card
+      const cards = $$('#bdBody .bc'), [segC, tblC, rbC] = cards;
+      const cta = (t, d) => `<div class="bdl-card bdl-in"><span class="bdl-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>${t}</b><p>${d}</p><button type="button">Subscribe to WayaX</button></div>`;
+      if (segC) segC.querySelector('.donut').classList.add('eq');
+      if (tblC) { tblC.style.position = 'relative'; tblC.querySelectorAll('p.k>span:first-child').forEach(n => n.classList.add('bdl-n')); }
+      if (rbC) { rbC.style.position = 'relative'; rbC.querySelectorAll('.rb-g p:not(:first-child)>b:first-child').forEach(n => n.classList.add('bdl-n')); rbC.insertAdjacentHTML('beforeend', cta('Subscribe to see the stock names', 'Sectors and weights are open. Stock names unlock with WayaX.')); }
+      $$('#bdBody .bdl-card button').forEach(bt => bt.addEventListener('click', () => { closeBasket(); window.WXPLAN && WXPLAN.pro && WXPLAN.pro(); }));
+    }
     const seg = $('#bdSeg'), on = seg.querySelector(`[data-v=${bdTab}]`), k = seg.querySelector('i');
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === on));
     k.style.width = on.offsetWidth + 'px'; k.style.transform = `translateX(${on.offsetLeft - 3.364}px)`;
@@ -2554,6 +2583,20 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   }
   $('#bdSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.v === bdTab) return; bdTab = b.dataset.v; paintBD(); $('#bdScroll').scrollTo({ top: 0 }); });
   function openBasket(i){ $('#bdTitle').textContent = BASKETS[i][1]; bdTab = 'ov'; $('#bDet').classList.add('on'); $('#rsx').classList.add('bd-open'); $('#bDet').setAttribute('aria-hidden', 'false'); $('#bdScroll').scrollTop = 0; requestAnimationFrame(paintBD); pushOv();  }
+  /* unsubscribed In House, same as the app: lock card on open Swing and MultiBagger calls */
+  window.WXRS = { paint(){
+    const r = $('#research'); if (!r) return;
+    const LK = { 'swing-open': ['Swing Trade Calls', 'Entry, target and stop loss'], 'mb-open': ['MultiBagger Picks', 'Long-term high growth ideas'] };
+    Object.keys(LK).forEach(v => { const el = r.querySelector('.rv[data-v="' + v + '"]'), src = $('#rLock'); if (!el || !src || el.querySelector('.rs-lock')) return;
+      const box = src.cloneNode(true); box.removeAttribute('id'); box.classList.add('rs-lock');
+      const ts = box.querySelectorAll('.rl-t'); ts[1].remove(); const t = ts[0];
+      t.querySelector('b').textContent = LK[v][0]; t.querySelector('p').textContent = LK[v][1];
+      box.querySelector('.rl-btn').remove();
+      t.insertAdjacentHTML('beforeend', '<button class="rs-wbtn" type="button">Subscribe to WayaX</button>');
+      t.querySelector('.rs-wbtn').addEventListener('click', e => { e.stopPropagation(); window.WXPLAN && WXPLAN.pro && WXPLAN.pro(); });
+      el.insertAdjacentElement('afterbegin', box); });
+    if ($('#bDet').classList.contains('on')) paintBD();
+  } };
   function closeBasket(fromBack){ const d = $('#bDet'); if (!d.classList.contains('on')) return; d.classList.remove('on'); $('#rsx').classList.remove('bd-open'); d.setAttribute('aria-hidden', 'true'); if (!fromBack) popOv(); }
 
   (function(){ const nav = document.getElementById('rsNav'); if (!nav) return; const pk = nav.querySelector('.rpuck');
@@ -2642,7 +2685,7 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   m.onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;cur=x.dataset.l;try{localStorage.setItem('wxLang',cur)}catch(er){}draw();m.classList.remove('on');b.setAttribute('aria-expanded',false);if(cur!=='English')toast(`${cur} answers are coming soon. The app stays in English for now.`)};
   document.addEventListener('pointerdown',e=>{if(m.classList.contains('on')&&!e.target.closest('.langw')){m.classList.remove('on');b.setAttribute('aria-expanded',false)}});
 })();
-</script><script src="plan.js?v=1207e"></script><script src="onboard.js?v=1207e"></script>
+</script><script src="plan.js?v=1207f"></script><script src="onboard.js?v=1207f"></script>
 <script>
 (function(){const $=q=>document.querySelector(q),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const PL='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>',CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7080" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';

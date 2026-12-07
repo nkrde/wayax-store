@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
-<base href="/web/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/web/"><meta charset="utf-8">
+<meta name="google-client-id" content=""><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WayaX — AI Investment Research</title><link rel="icon" href="fx/logo.png">
 <style>
 @font-face{font-family:'Sora';src:url('../assets/fonts/Sora.ttf') format('truetype');font-weight:100 800;font-display:swap}
@@ -987,6 +988,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .pnl:is([data-v=mp],[data-v=cb]) .ph h2{color:#fff}
 .pnl:is([data-v=mp],[data-v=cb]) .ph .px{background:rgba(255,255,255,.12);color:#fff}
 .pnl[data-v=cb] .cbv{background:#fff;border-radius:22px 22px 0 0;margin:0 -18px -18px;padding:16px 18px 18px}.pnl[data-v=mp] .mpv{background:#fff;border-radius:22px 22px 0 0;margin:0 -18px -18px;padding:14px 0 0;overflow:auto}
+.pnl:is([data-v=mp],[data-v=cb]) :is(.mpv,.cbv){clip-path:inset(0 round 22px 22px 0 0)}   /* keeps the blurred sticky header inside the round corners */
 
 /* Content Bytes (web) */
 .cbv{overflow:auto;padding:4px 2px 18px;display:flex;flex-direction:column;gap:12px}
@@ -1296,7 +1298,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 /* polish: on phones the demo 'Plan state' button sits at the top right so it doesn't cover the SEBI line */
 @media(max-width:600px){#demoBtn{top:62px!important;bottom:auto!important;right:14px!important}}
 </style><link rel="stylesheet" href="rsx.css?v=1207j">
-<link rel="stylesheet" href="plan.css?v=1207l">
+<link rel="stylesheet" href="plan.css?v=1207n">
 </head><body>
 <div class="shell" id="shell">
 <aside class="side">
@@ -2681,7 +2683,7 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   $('#wsmBox').addEventListener('click',e=>{if(e.target.closest('[data-wsmx]'))closeM()});
   $('#loNo').onclick=closeM;$('#loYes').onclick=()=>{try{localStorage.clear()}catch(e){}location.reload()};
   /* edit profile: name and city are editable; mobile, email, gender and age are fixed from sign-up (same rules as the app) */
-  const ST=Object.assign({name:'Rahul',last:'',age:'25',phone:'98765 43210',email:'',city:'',gender:''},LS.get('wxWebUser',{}));
+  const ST=Object.assign({name:'Rahul',last:'',age:'25',phone:'98765 43210',email:'',city:'',gender:''},LS.get('wxWebUser',{}));window.WXST=ST;
   const paintName=()=>{const f=ST.name;$('#hi').textContent='X, '+f;$('#uName').textContent=(f+' '+ST.last).trim();$('#ava').textContent=f[0].toUpperCase();$('#acmAva').textContent=f[0].toUpperCase();$('#acmName').textContent=(f+' '+ST.last).trim();
     $$('.uname').forEach(n=>n.textContent=f);$$('#mpv .ava-disc b').forEach(b=>b.textContent=f[0].toUpperCase());};
   paintName();
@@ -2690,10 +2692,13 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   const pfErr=on=>{const e=$('#pfFirstErr');if(e){e.classList.toggle('on',on);e.previousElementSibling.classList.toggle('bad',on)}};
   const pfDirty=()=>{$('#pfSave').disabled=pfSnap()===pfInit};
   const pfLive=()=>{$('#pfFull').textContent=(($('#pfFirst').value.trim()||ST.name)+' '+$('#pfLast').value.trim()).trim()};
-  function fillProfile(){$('#pfFirst').value=ST.name;$('#pfLast').value=ST.last;$('#pfCity').value=ST.city;$('#pfAge').value=ST.age?ST.age+' years old':'';$('#pfMail').value=ST.email;$('#pfGender').value=ST.gender;$('#pfPhone').value=ST.phone?'+91 '+ST.phone:'Not added';pfErr(false);pfLive();pfInit=pfSnap();pfDirty()}
+  function fillProfile(){$('#pfFirst').value=ST.name;$('#pfLast').value=ST.last;$('#pfCity').value=ST.city;$('#pfAge').value=ST.age||'';$('#pfMail').value=ST.email;$('#pfGender').value=ST.gender;$('#pfPhone').value=ST.phone?'+91 '+ST.phone:'Not added';pfErr(false);pfLive();pfInit=pfSnap();pfDirty()}
   PF.forEach(k=>$(k).addEventListener('input',pfDirty));$('#pfFirst').addEventListener('input',pfLive);$('#pfLast').addEventListener('input',pfLive);
   PF.forEach((k,i)=>$(k).addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if(PF[i+1])$(PF[i+1]).focus();else if(!$('#pfSave').disabled)$('#pfSave').click()}));
-  $('#pfLoc')&&$('#pfLoc').addEventListener('click',()=>{const b=$('#pfLoc');if(b.classList.contains('busy'))return;b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy');$('#pfCity').value='Mumbai, India';pfDirty();toast('Location set to Mumbai, India.')},900)});
+  $('#pfLoc')&&$('#pfLoc').addEventListener('click',()=>{const b=$('#pfLoc');if(b.classList.contains('busy'))return;   /* the browser's own location prompt */
+    if(!navigator.geolocation){toast('This browser can’t share location. Type your city.');return}b.classList.add('busy');
+    navigator.geolocation.getCurrentPosition(g=>{b.classList.remove('busy');const n=window.WXNEAR&&WXNEAR(g.coords.latitude,g.coords.longitude);if(n){$('#pfCity').value=n;pfDirty();toast('Location set to '+n+'.')}else toast('We couldn’t match a city near you. Type it in.')},
+      e=>{b.classList.remove('busy');toast(e&&e.code===1?'Location is off for this site. Allow it from the icon in the address bar.':'Couldn’t get your location. Type your city.')},{timeout:12000,maximumAge:600000})});
   $('#pfSave').addEventListener('click',()=>{if($('#pfSave').disabled)return;const f=$('#pfFirst').value.trim();if(f.length<2){pfErr(true);$('#pfFirst').focus();return}
     ST.name=f.replace(/^./,c=>c.toUpperCase());ST.last=$('#pfLast').value.trim().replace(/^./,c=>c.toUpperCase());ST.city=$('#pfCity').value.trim();LS.set('wxWebUser',ST);paintName();pfInit=pfSnap();pfDirty();toast('Profile saved.')});
   ['#pfCam','#pfCam2'].forEach(id=>$(id)&&$(id).addEventListener('click',()=>toast('Changing your photo is coming soon.')));
@@ -2707,7 +2712,7 @@ $('#holdSheet').onsubmit=e=>{e.preventDefault();
   m.onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;cur=x.dataset.l;try{localStorage.setItem('wxLang',cur)}catch(er){}draw();m.classList.remove('on');b.setAttribute('aria-expanded',false);if(cur!=='English')toast(`${cur} answers are coming soon. The app stays in English for now.`)};
   document.addEventListener('pointerdown',e=>{if(m.classList.contains('on')&&!e.target.closest('.langw')){m.classList.remove('on');b.setAttribute('aria-expanded',false)}});
 })();
-</script><script src="plan.js?v=1207l"></script><script src="onboard.js?v=1207l"></script>
+</script><script src="plan.js?v=1207n"></script><script src="onboard.js?v=1207n"></script>
 <script>
 (function(){const $=q=>document.querySelector(q),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  const PL='<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>',CK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7080" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';

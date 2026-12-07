@@ -187,16 +187,34 @@ function eotp(){
  const lg=S.flow==='mail';
  codeStep({n:lg?0:4,eb:'Verify your email',t:'Enter the code from your email',d:'We sent a 6-digit code to '+S.mail+'.',err:'Incorrect code. Check your email and try again.',edit:'Edit email',btn:lg?'Verify &amp; log in':'Verify &amp; continue',note:lg?'':'Next, we’ll get to know you better.',resent:'A new code is on its way.',back:email,ok:()=>{if(lg){done(true);return}about()}});
 }
-function pick(mode){
+/* Gmail: the real Google account chooser when a Google client ID is set (meta google-client-id in index.html), the demo chooser otherwise */
+const GCID=(document.querySelector('meta[name="google-client-id"]')||{}).content||'';
+function pick(mode){ if(GCID) googlePick(mode); else demoPick(mode); }
+function googlePick(mode){
+ const run=()=>{try{
+  const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'openid email profile',prompt:'select_account',
+   callback:r=>{if(!r||!r.access_token){window.toast&&toast('Google sign-in was cancelled.');return}
+    fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(x=>x.json())
+     .then(u=>{if(!u||!u.email)throw 0;chosen(mode,u.given_name||u.name||'',u.email)})
+     .catch(()=>{window.toast&&toast('Couldn’t read your Google account. Try again.')})},
+   error_callback:()=>{}});
+  tc.requestAccessToken();
+ }catch(e){demoPick(mode)}};
+ if(window.google&&google.accounts&&google.accounts.oauth2)return run();
+ const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=run;sc.onerror=()=>demoPick(mode);document.head.appendChild(sc);
+}
+function chosen(mode,name,mail){
+ if(mode==='link'){S.gmail=mail;S.mail=mail;S.gname=name;about();return}
+ const l=last(),known=(l&&l.gmail)||'rahul@gmail.com';
+ if(mail===known||GCID&&l&&l.gmail===mail){S.name=(l&&l.name)||name||'Rahul';done(true);return}
+ card(step(0)+'<h2>No WayaX account for this Gmail</h2><p class="d">'+mail.replace(/[<>&]/g,'')+' isn’t linked to an account. Log in with your mobile number, then link Gmail from Profile.</p><button class="btn" id="oNp">Log in with phone OTP</button><button class="btn sec" id="oNs">Sign up instead</button><button class="lnk mut" id="oNc">Cancel</button>');
+ $('#oNp').onclick=()=>{S.flow='login';mobile()};$('#oNs').onclick=()=>{S.flow='signup';S.gmail='';mobile()};$('#oNc').onclick=login;
+}
+function demoPick(mode){
  const A=[['Rahul','rahul@gmail.com'],['Rahul Work','rahul.work@gmail.com']];
  card('<div class="obbr" style="font-size:16px">'+G+'<span>Choose an account</span></div><p class="d" style="margin:6px 0 18px">to continue to WayaX</p>'+
  A.map((a,k)=>'<button class="acct" data-k="'+k+'"><span class="av">R</span><span class="t"><b>'+a[0]+'</b>'+a[1]+'</span>'+(mode==='login'&&k===0?'<em class="wtag">WayaX account</em>':'')+'</button>').join('')+'<button class="lnk mut" id="oPc">Cancel</button>');
- ob.querySelectorAll('.acct').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.k];
-  if(mode==='link'){S.gmail=a[1];S.mail=a[1];S.gname=a[0].replace(/ Work$/,'');about();return}
-  const l=last(),known=(l&&l.gmail)||'rahul@gmail.com';
-  if(a[1]===known){S.name=(l&&l.name)||'Rahul';done(true);return}
-  card(step(0)+'<h2>No WayaX account for this Gmail</h2><p class="d">'+a[1]+' isn’t linked to an account. Log in with your mobile number, then link Gmail from Profile.</p><button class="btn" id="oNp">Log in with phone OTP</button><button class="btn sec" id="oNs">Sign up instead</button><button class="lnk mut" id="oNc">Cancel</button>');
-  $('#oNp').onclick=()=>{S.flow='login';mobile()};$('#oNs').onclick=()=>{S.flow='signup';S.gmail='';mobile()};$('#oNc').onclick=login;});
+ ob.querySelectorAll('.acct').forEach(b=>b.onclick=()=>{const a=A[+b.dataset.k];chosen(mode,a[0].replace(/ Work$/,''),a[1])});
  $('#oPc').onclick=mode==='link'?linkMail:login;
 }
 /* name and age, with the minimum-age state (18+) */
@@ -219,6 +237,7 @@ function about(){
 }
 /* city: the browser's own location prompt (next to the address bar); if allowed, the nearest city fills in */
 const CITIES=[['Mumbai',19.076,72.877],['Delhi',28.614,77.209],['Bengaluru',12.972,77.594],['Hyderabad',17.385,78.487],['Ahmedabad',23.023,72.571],['Chennai',13.083,80.271],['Kolkata',22.573,88.364],['Pune',18.520,73.857],['Jaipur',26.912,75.787],['Surat',21.170,72.831],['Lucknow',26.847,80.947],['Kanpur',26.449,80.332],['Nagpur',21.146,79.088],['Indore',22.720,75.858],['Thane',19.218,72.978],['Bhopal',23.260,77.413],['Visakhapatnam',17.687,83.219],['Patna',25.594,85.138],['Vadodara',22.307,73.181],['Ghaziabad',28.669,77.454],['Ludhiana',30.901,75.857],['Agra',27.177,78.008],['Nashik',19.998,73.790],['Noida',28.535,77.391],['Gurugram',28.459,77.027],['Chandigarh',30.733,76.779],['Coimbatore',11.017,76.956],['Kochi',9.931,76.267],['Thiruvananthapuram',8.524,76.937],['Mysuru',12.296,76.639],['Rajkot',22.303,70.802],['Navi Mumbai',19.033,73.030],['Goa',15.491,73.828],['Bhubaneswar',20.296,85.825],['Guwahati',26.144,91.736],['Dehradun',30.317,78.032],['Raipur',21.251,81.630],['Ranchi',23.344,85.310],['Amritsar',31.634,74.872],['Varanasi',25.318,82.974],['Madurai',9.925,78.120],['Vijayawada',16.506,80.648],['Jodhpur',26.239,73.024],['Udaipur',24.585,73.712],['Mangaluru',12.915,74.856],['Aurangabad',19.876,75.343],['Jabalpur',23.181,79.986],['Gwalior',26.218,78.183],['Kozhikode',11.259,75.780],['Srinagar',34.084,74.797]];
+window.WXNEAR=(a,b)=>nearCity(a,b);
 function nearCity(lat,lon){let best=null,bd=1e9;CITIES.forEach(([n,a,o])=>{const dx=(o-lon)*Math.cos(lat*Math.PI/180),dy=a-lat,d=Math.sqrt(dx*dx+dy*dy)*111;if(d<bd){bd=d;best=n}});return bd<=80?best+', India':''}
 function loc(){
  card(step(6,'Make it local')+'<h2>Where are you based?</h2><p class="d">Your city helps WayaX bring you more relevant news, insights and recommendations.</p>'+
@@ -251,6 +270,9 @@ function setName(nm){const hi=$('#hi');if(hi)hi.textContent=nm?'X, '+nm:'X';cons
 function done(back){
  const l=last()||{};const nm=S.name||l.name||'Rahul';
  LS.set('wxwLast',{name:nm,phone:S.phone||l.phone||'9876543210',gmail:S.gmail||l.gmail||''});LS.set('wxwIn',1);
+ if(!back){ /* sign-up details fill Edit profile (email from Google or Mail) */
+  const ph=(S.phone||'').replace(/^(\d{5})(\d{5})$/,'$1 $2'),u=Object.assign(LS.get('wxWebUser')||{},{name:nm,age:S.age||'',phone:ph||'98765 43210',email:S.mail||S.gmail||'',city:S.city||''});
+  LS.set('wxWebUser',u);if(window.WXST){Object.assign(window.WXST,u)}}
  setName(nm);ob.classList.add('out');setTimeout(()=>ob.remove(),400);
  setTimeout(()=>window.toast&&toast(back?'Welcome back, '+nm:'Welcome, '+nm+' · 3 free AI questions a day for 3 days'),500);
 }

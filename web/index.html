@@ -1215,6 +1215,25 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 #pnl .pv[data-v=port] .hc,#pnl .pv[data-v=watch] .wc{padding:8px!important;border-radius:26px!important}
 #pnl .pv[data-v=port] .hc-in,#pnl .pv[data-v=watch] .wc-in{border-radius:19px!important}
 #pnl .pv[data-v=port] .hc-x,#pnl .pv[data-v=watch] .wc-x{border-radius:19px!important}
+
+/* ===== polish: phones. The side panel covers the screen (it was squeezed beside the chat) ===== */
+@media(max-width:600px){
+  .pnl{left:8px!important;right:8px!important;width:auto!important;z-index:60!important}
+  .shell{padding:6px!important}
+  #pnl .pv{min-width:0}
+  .ask{padding:0 8px 0 14px!important;gap:8px!important}
+}
+
+/* ===== polish: sign-up and log-in. Helper text a little larger and darker so it reads at laptop size ===== */
+#ob .hint,#ob .note{font-size:12.5px!important;line-height:1.5;color:#6b7080!important}
+#ob .lnk.mut{font-size:13px!important;color:#6b7080!important}
+#ob p.eb,#ob .stp{font-size:12.5px!important;color:#6b7080!important}
+#ob .lg span{font-size:12px!important;color:#6b7080!important}
+#ob .demo{color:#6b7080!important}
+#ob p.d{color:#525a6e!important}
+
+/* polish: on phones the demo 'Plan state' button sits at the top right so it doesn't cover the SEBI line */
+@media(max-width:600px){#demoBtn{top:62px!important;bottom:auto!important;right:14px!important}}
 </style><link rel="stylesheet" href="rsx.css">
 <link rel="stylesheet" href="plan.css">
 </head><body>
@@ -1633,7 +1652,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
   <div class="wxbn" id="wxBn"></div>
   <div class="ask focus" id="ask">
     <button class="attach" id="plusBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Add file, image or saved prompt"><img src="../assets/ai/plus-dark.svg" width="34" height="34" alt=""></button><div class="pm-pop" id="pmPop" role="menu" aria-label="Add to your question"><button role="menuitem" id="pmFile"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e98ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></i>Add file</button><button role="menuitem" id="pmImg"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e98ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></i>Add image</button><hr><button role="menuitem" id="pmSaved"><i style="background:#fdf3e4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d68a1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i>Saved prompts</button><input type="file" id="pmFileIn" accept=".pdf,.csv,.xls,.xlsx,.doc,.docx,.txt" hidden><input type="file" id="pmImgIn" accept="image/*" hidden></div>
-        <textarea id="q" rows="1" placeholder="Ask WayaX about stocks, entry zones, F&amp;Q, portfolio analysis, track record.."></textarea>
+        <textarea id="q" rows="1" placeholder="Ask WayaX about stocks, entry zones, F&amp;O, portfolio analysis, track record..."></textarea>
     <div class="qwrap" style="position:relative"><button class="qual" id="qual" aria-haspopup="menu" aria-expanded="false" aria-label="Effort"><span id="qv">Medium</span><img src="fx/chev-up-quality.svg" width="13" height="13" alt=""></button>
       <div class="qmenu" id="qmenu" role="menu"><p class="eh">Effort</p>
         <button data-q="Low" role="menuitemradio"><b>Low</b><span>Quick answers</span></button>
@@ -1725,7 +1744,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
   </div>
 <script>
 const $=s=>document.querySelector(s),shell=$('#shell');
-const fitUI=()=>{const z=Math.max(.8,Math.min(1.2,innerWidth/1920,innerHeight/950));document.documentElement.style.setProperty('--z',z.toFixed(3));window.UIZ=z};fitUI();addEventListener('resize',fitUI);
+const fitUI=()=>{const lo=innerWidth<600?.9:innerWidth>=1280?.86:.8;const z=Math.max(lo,Math.min(1.2,innerWidth/1920,innerHeight/950));   /* laptops read a little larger; phones keep text legible */document.documentElement.style.setProperty('--z',z.toFixed(3));window.UIZ=z};fitUI();addEventListener('resize',fitUI);
 const LSget=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const NAME='Rahul';$('#hi').textContent='X, '+NAME;$('#uName').textContent=NAME;$('#ava').textContent=NAME[0];
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),1600)};
@@ -2114,7 +2133,7 @@ function send(){
   if(window.planGate&&planGate())return;
   const demo=matchDemo(v);main.classList.add('chatting');
   addBub(v,demo?'qd':'');addChat(v);
-  q.value='';q.style.height='24px';openKey=null;drawPanel();
+  q.value='';q.style.height='22px';ask.classList.remove('tall');openKey=null;drawPanel();
   const dots=addBub('','ai dots');dots.innerHTML='<i></i><i></i><i></i>';scrollChat();
   setTimeout(()=>{dots.remove();if(demo)addHtml(demo.render());else addBub('Demo build: responses will appear here once WayaX is connected.','ai');scrollChat();document.dispatchEvent(new Event('wx:answer'))},2300);
 }

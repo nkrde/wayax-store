@@ -2,6 +2,7 @@
 :root{--wxp:#a05ec8;--wxpl:#ecd3fd;--wxt:#19b7ac;--wxa:#edb168}
 /* sidebar usage widget (replaces the old question counter) */
 .quota{padding-bottom:8px}
+.shell:not(.open) .quota{padding-bottom:18px}   /* closed sidebar: more room under the AI ring */
 .qmini{width:44px!important;height:44px!important;border-radius:50%!important;background:none!important;border:0!important;position:relative;cursor:pointer}
 .qmini svg{position:absolute;inset:0}.qmini b{position:relative;font:700 10px Sora;color:#fff}
 .qfull{height:auto!important;padding:10px 10px 10px 10px!important;cursor:pointer;display:none;transition:background .15s,border-color .15s}

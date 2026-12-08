@@ -1761,6 +1761,13 @@ body.kb .seg2,body.kb .seg3{opacity:0;pointer-events:none}
 .pm em{display:flex;align-items:center;gap:4.3px;margin-top:9px;font:400 10.72px Inter,sans-serif;font-style:normal;color:#3e3e3e}
 .pm em img{width:10.7px;height:10.5px}
 .nt-ver{text-align:center;font:400 11px Inter,sans-serif;color:#6b7280;padding:20px 0}
+/* filter chips, same as the web: All · Research · Watchlist · Account */
+.nt-tabs{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -21.44px;padding:18px 21.44px 12px;background:#fefefe}
+.nt-tabs::-webkit-scrollbar{display:none}
+.nt-tabs button{flex:none;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:#f3f4f8;color:#5b6070;transition:background .2s,color .2s}
+.nt-tabs button.on{background:#1c1c1e;color:#fff}
+.nt-tabs button i{font-style:normal;margin-left:6px;background:#ef4444;color:#fff;border-radius:999px;padding:1px 6px;font-size:10.5px}
+.nt-empty{padding:48px 0;text-align:center;font:400 13.5px Inter,sans-serif;color:#9aa0ad}
 
 /* side menu: Tutorials switch (Figma 586:10005) */
 .m-plus{position:relative;width:16px;height:16px}
@@ -4318,7 +4325,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   </section>
   <section class="screen wxs" id="notifs" data-theme="#1b1b1d">
     <header class="wx-hd ctr"><button class="wx-bk" id="ntBack" aria-label="Back"><svg viewBox="0 0 14 14" fill="none"><path d="M7 2L2 7l5 5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2L7 7l5 5" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>Notifications</h1></header>
-    <div class="nt-scroll"><div class="nt-list" id="ntList"></div><p class="nt-ver">App Version 1.0</p></div>
+    <div class="nt-scroll"><div class="nt-tabs" id="ntTabs" role="tablist"></div><div class="nt-list" id="ntList"></div><p class="nt-empty" id="ntEmpty" hidden>No notifications here yet.</p><p class="nt-ver">App Version 1.0</p></div>
   </section>
 
   <!-- Active plan (Figma 1199:3002 / 3072 / 3142 / 3212 / 3282) — filled by the plans module -->
@@ -6261,27 +6268,33 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 
   /* ---- Notifications ---- */
   const NOTES = [
-    { av:'<span class="nt-av m">M</span>', t:'Congratulations, Mohit!', time:'Just Now', p:'You have taken first step towards your successful investment journey.', unread:1 },
-    { av:'<span class="nt-av"><img src="assets/v2/logo-zee.webp" alt=""></span>', t:'Buy <b>Zee Entertainment</b>', time:'5m', a:'See more details', unread:1 },
-    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-video.svg" alt=""></span>', t:'Bursting myths about P/E ratio', time:'1w', a:'Check our latest video byte', unread:1, go:'bytes' },
-    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-target.svg" alt=""></span>', t:'Target achieved', time:'2w', p:'Yay! Target achieved on Vinati Organics with upside of 26% in 10 days! Team Waya', a:'Check our subscription plans', unread:1 },
-    { av:'<span class="nt-av"><img class="ic flip" src="assets/v2/n-stock.svg" alt=""></span>', t:'Pre-market info', time:'3w', pm:1 },
-    { av:'<span class="nt-av w"><img src="assets/v2/logo-hdfc.webp" alt=""></span>', t:'Hurray! <b>HDFC</b> is up <b>5%</b>', time:'4w', p:'Our recommended stock is up 5% from buying price and we are still holding.', a:'See more details' },
-    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-head.svg" alt=""></span>', t:'Bursting myths about P/E ratio', time:'5w', a:'Check our latest audio byte', go:'bytes' },
-    { av:'<span class="nt-av"><img src="assets/v2/logo-elecon.webp" alt=""></span>', t:'Sell <b>Elecon Engineering</b>', time:'6w', p:'Reached our target.', a:'See more details' }
+    { av:'<span class="nt-av m">M</span>', cat:'ac', t:'Congratulations, Mohit!', time:'Just Now', p:'You have taken first step towards your successful investment journey.', unread:1 },
+    { av:'<span class="nt-av"><img src="assets/v2/logo-zee.webp" alt=""></span>', cat:'rs', t:'Buy <b>Zee Entertainment</b>', time:'5m', a:'See more details', unread:1 },
+    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-video.svg" alt=""></span>', cat:'rs', t:'Bursting myths about P/E ratio', time:'1w', a:'Check our latest video byte', unread:1, go:'bytes' },
+    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-target.svg" alt=""></span>', cat:'wl', t:'Target achieved', time:'2w', p:'Yay! Target achieved on Vinati Organics with upside of 26% in 10 days! Team Waya', a:'Check our subscription plans', unread:1 },
+    { av:'<span class="nt-av"><img class="ic flip" src="assets/v2/n-stock.svg" alt=""></span>', cat:'rs', t:'Pre-market info', time:'3w', pm:1 },
+    { av:'<span class="nt-av w"><img src="assets/v2/logo-hdfc.webp" alt=""></span>', cat:'wl', t:'Hurray! <b>HDFC</b> is up <b>5%</b>', time:'4w', p:'Our recommended stock is up 5% from buying price and we are still holding.', a:'See more details' },
+    { av:'<span class="nt-av"><img class="ic" src="assets/v2/n-head.svg" alt=""></span>', cat:'rs', t:'Bursting myths about P/E ratio', time:'5w', a:'Check our latest audio byte', go:'bytes' },
+    { av:'<span class="nt-av"><img src="assets/v2/logo-elecon.webp" alt=""></span>', cat:'rs', t:'Sell <b>Elecon Engineering</b>', time:'6w', p:'Reached our target.', a:'See more details' }
   ];
   let readN = LS.get('wxRead', []);
+  const NT_TABS = [['all','All'],['rs','Research'],['wl','Watchlist'],['ac','Account']]; let ntTab = 'all';
+  function drawTabs(){ const un = NOTES.filter((n, i) => n.unread && !readN.includes(i)).length;
+    $('#ntTabs').innerHTML = NT_TABS.map(([k, l]) => `<button type="button" role="tab" data-t="${k}" class="${k === ntTab ? 'on' : ''}" aria-selected="${k === ntTab}">${l}${k === 'all' && un ? `<i>${un}</i>` : ''}</button>`).join(''); }
   function drawNotes(){
-    $('#ntList').innerHTML = NOTES.map((n, i) => `<div class="nt-row${n.unread && !readN.includes(i) ? '' : ' read'}" data-i="${i}" style="animation-delay:${i * 35}ms">${n.av}
+    drawTabs();
+    $('#ntList').innerHTML = NOTES.map((n, i) => (ntTab !== 'all' && n.cat !== ntTab) ? '' : `<div class="nt-row${n.unread && !readN.includes(i) ? '' : ' read'}" data-i="${i}" style="animation-delay:${i * 35}ms">${n.av}
       <div class="nt-c"><h3>${n.t}</h3>${n.p ? `<p>${n.p}</p>` : ''}${n.pm ? `<div class="pm"><div><span>SGX</span><b>9.77<small>SGD</small></b><em><img src="assets/v2/n-down.svg" alt="" style="transform:rotate(180deg)">1.36%</em></div><div><span>NASDAQ</span><b>12,574.75</b><em><img src="assets/v2/n-up.svg" alt="">1.36%</em></div><div><span>DOW</span><b>32,036.90</b><em><img src="assets/v2/n-up.svg" alt="">0.51%</em></div></div>` : ''}${n.a ? `<a href="#" data-a="${i}">${n.a}</a>` : ''}</div>
       <span class="nt-t">${n.time}</span>${n.unread ? '<i class="nt-dot"></i>' : ''}</div>`).join('');
+    $('#ntEmpty').hidden = !!$('#ntList').children.length;
   }
+  $('#ntTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; ntTab = b.dataset.t; drawNotes(); });
   ENTER.notifs = () => drawNotes();
   $$('.apphdr .circ[aria-label=Notifications]').forEach(b => b.addEventListener('click', () => go('notifs')));
   $('#ntBack').addEventListener('click', () => history.length > 1 ? history.back() : go('ai', true));
   $('#ntList').addEventListener('click', e => {
     const r = e.target.closest('.nt-row'); if (!r) return; const i = +r.dataset.i;
-    if (!readN.includes(i)) { readN.push(i); LS.set('wxRead', readN); r.classList.add('read'); }
+    if (!readN.includes(i)) { readN.push(i); LS.set('wxRead', readN); r.classList.add('read'); drawTabs(); }
     const a = e.target.closest('[data-a]'); if (!a) return; e.preventDefault();
     if (NOTES[i].go === 'bytes' && window.WXBYTES) { WXBYTES.open(); return; } if (NOTES[i].go === 'bytes') { history.back(); setTimeout(() => { setPage(1, true); setRTab('swing'); setTimeout(() => { const h = $('#cbHdr'); $('#rscroll').scrollTo({ top: h.offsetTop + h.offsetParent.offsetTop - 120, behavior: 'smooth' }); }, 350); }, 120); }
     else toast('Details will open here once WayaX is connected.');

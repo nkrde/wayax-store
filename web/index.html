@@ -763,6 +763,7 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
 .acm .row2{display:flex;align-items:center;gap:6px;padding:6px 10px 2px;font:400 11px Inter;color:#6f7180}.acm .row2 button{font:400 11px Inter;color:#8a8c99}.acm .row2 button:hover{color:#fff;text-decoration:underline}
 .acm .out{margin-top:6px;border-top:1px solid rgba(255,255,255,.07);border-radius:0 0 8px 8px;padding-top:2px;height:38px;color:#ff7a85}.acm .out img{filter:none;opacity:1}.acm .out:hover{background:rgba(229,72,77,.12);color:#ff8f98}
 /* Notifications panel */
+nav.ntnav{margin:0 0 10px;padding-top:0;padding-bottom:0}
 .pnl[data-v=nt] .pv[data-v=nt]{display:block;overflow-y:auto;padding-bottom:20px}
 .nt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 16px}
 .nt-tabs button{font:600 12.5px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:0;background:#f3f4f8;color:#5b6070;cursor:pointer}
@@ -1336,6 +1337,10 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
     <button class="collapse" id="collapseBtn" aria-label="Collapse sidebar"><img src="fx/chev-left.svg" width="14" height="14" alt=""></button>
   </div>
 
+  <nav class="ntnav" aria-label="Notifications">
+    <button class="nv" id="navNotif"><span class="ico"><img src="fx/bell.svg" width="17" height="17" alt=""><span class="badge narrow ncount" style="background:#ef4444">0</span></span><span class="t">Notifications</span><span class="badge wide ncount" style="background:#ef4444">0</span><img class="ch" src="fx/chev-right-nav.svg" width="14" height="14" alt=""></button>
+  </nav>
+
   <div class="sub">
     <button class="ib dark narrow" data-sub aria-label="Subscription Plan"><img src="fx/crown-collapsed.svg" width="16" height="16" alt=""></button>
     <button class="row subw dark wide" data-sub><span class="crown"><img src="fx/crown.svg" width="15" height="15" alt=""></span><span class="lbl">Subscription Plan</span><img src="fx/chev-right-violet.svg" width="14" height="14" alt=""></button>
@@ -1353,7 +1358,6 @@ body .f4 input.bad{border-color:#f43f5e;animation:shake .35s}
     <button class="nv" id="navPort"><img src="fx/briefcase.svg" width="17" height="17" alt=""><span class="t">My Portfolio</span><img class="ch" src="fx/chev-right-nav.svg" width="14" height="14" alt=""></button>
     <button class="nv" id="navWatch"><span class="ico"><img src="fx/binoculars.svg" width="17" height="17" alt=""><span class="badge narrow wcount">7</span></span><span class="t">My Watchlist</span><span class="badge wide wcount">7</span><img class="ch" src="fx/chev-right-nav.svg" width="14" height="14" alt=""></button>
     <button class="nv" id="navHist"><img src="fx/history.svg" width="17" height="17" alt=""><span class="t">History</span><img class="ch" src="fx/chev-right-nav.svg" width="14" height="14" alt=""></button>
-    <button class="nv" id="navNotif"><span class="ico"><img src="fx/bell.svg" width="17" height="17" alt=""><span class="badge narrow ncount" style="background:#ef4444">0</span></span><span class="t">Notifications</span><span class="badge wide ncount" style="background:#ef4444">0</span><img class="ch" src="fx/chev-right-nav.svg" width="14" height="14" alt=""></button>
   </nav>
 
   <div class="skillsw"><button class="skillsb dark" id="skillsBtn"><span class="row" style="gap:10px"><img src="fx/skills.svg" width="18" height="18" alt=""><span class="t wide">Skills</span></span><img class="wide" src="fx/chev-right-skills.svg" width="14" height="14" alt=""></button></div>

@@ -3307,6 +3307,18 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 .wx-use{border-color:#c3c7cf!important}
 .promo-b{border-color:#c4c8d1!important}
 .m-x{border-color:rgba(255,255,255,.85)!important}
+
+/* Basket detail header: back button, centred 2-line title, clear type hierarchy (title 20 > section 16 > body 14 > labels 13) */
+.bd-head{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:10px;margin:0 0 20px}
+.bd-back{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;display:grid;place-items:center;box-shadow:0 1px 4px rgba(23,24,41,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.bd-back:active{transform:scale(.92)}
+.bd-title{font:700 20px/27px Sora,sans-serif!important;letter-spacing:-.4px!important;color:#0f172a;text-align:center;text-wrap:balance;padding:0!important;margin:0!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.bc{padding:18px 16px}
+.bc+.bc{margin-top:14px}
+.bc h4,.me-h{font:700 16px/22px Sora,sans-serif!important;letter-spacing:-.25px!important;color:#0f172a}
+.bc p.t,.me-b{font:400 14px/22px Inter,sans-serif!important;color:#526072}
+.me-b li+li{padding-top:10px}.me-b b{font-weight:600;color:#1e293b}
+.me-b{padding-top:10px!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
@@ -3969,7 +3981,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     </div>
     <!-- Basket detail (Figma 576:7183 · 576:7297 · 576:7566) -->
     <div class="bdet" id="bDet" aria-hidden="true">
-      <div class="bd-scroll" id="bdScroll"><h2 class="bd-title" id="bdTitle">Waya Promising MicroCaps Fundamental</h2><div class="bd-body" id="bdBody"></div></div>
+      <div class="bd-scroll" id="bdScroll"><div class="bd-head"><button class="bd-back" id="bdBack" type="button" aria-label="Back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2L2 7l5 5" stroke="#171829" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2L7 7l5 5" stroke="#171829" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 class="bd-title" id="bdTitle">Waya Promising MicroCaps Fundamental</h2><i aria-hidden="true"></i></div><div class="bd-body" id="bdBody"></div></div>
       <i class="bd-dock" aria-hidden="true"></i><div class="seg3" id="bdSeg"><i></i><button class="on" data-v="ov">Overview</button><button data-v="cw">Constituents &amp; Weights</button><button data-v="me">Methodology</button></div>
     </div>
     <div class="rgate" id="rGate"><div class="rg-card"><span class="rg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Sign up to keep exploring</b><p>You’ve had a look around. Sign up free to see every call, basket and PMS in full.</p><button type="button" data-guest="signup">Sign up free</button><button type="button" class="rg-l" data-guest="login">Log in</button></div></div>
@@ -6264,6 +6276,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   }
   $('#bdSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.v === bdTab) return; bdTab = b.dataset.v; paintBD(); $('#bdScroll').scrollTo({ top: 0 }); });
   function openBasket(i){ $('#bdTitle').textContent = BASKETS[i][1]; bdTab = 'ov'; $('#bDet').classList.add('on'); document.body.classList.add('bd-open'); $('#bDet').setAttribute('aria-hidden', 'false'); $('#bdScroll').scrollTop = 0; requestAnimationFrame(paintBD); pushOv(); $('.apphdr').classList.add('sh'); }
+  $('#bdBack').addEventListener('click', () => closeBasket());
   function closeBasket(fromBack){ const d = $('#bDet'); if (!d.classList.contains('on')) return; d.classList.remove('on'); document.body.classList.remove('bd-open'); d.setAttribute('aria-hidden', 'true'); if (!fromBack) popOv(); }
 
   /* ---- Notifications ---- */

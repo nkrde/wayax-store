@@ -3344,10 +3344,6 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 #panel .m-item .m-ic,#panel .m-item .m-ic.out{width:40px;height:40px;border-radius:11px}
 
 
-/* Believer card star: plain tinted tile like the menu icons, with an outline */
-.wx-plan .wp-t:has(.wp-gl){gap:12px}
-.wp-gl{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;background:#faf5ff;border:1px solid #e3cffc}
-.wx-plan .wp-gl svg{width:20px!important;height:20px!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
@@ -6562,7 +6558,6 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${bg}" stroke-width="${sw}"/>`
       + (pct > 0 ? `<circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${fg}" stroke-width="${sw}" stroke-dasharray="${L}" stroke-dashoffset="${off}"/>` : '') + '</svg>'; }
   const chev = c => `<svg viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="${c||'#9aa0ad'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const gstar = () => `<span class="wp-gl"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" stroke="#9333ea" stroke-width="1.7" stroke-linejoin="round"/></svg></span>`;
   const star = c => `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" stroke="${c||'#171829'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const tick = '<svg viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="#1f9d6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const back = '<svg viewBox="0 0 14 14" fill="none"><path d="M7 2L2 7l5 5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2L7 7l5 5" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -6600,9 +6595,9 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     let fc = $('#wxFaCta'); if (!fc) { pc.insertAdjacentHTML('beforebegin', '<button class="wx-facta" id="wxFaCta"><span>Become a Waya Believer</span><span class="g2">Subscribe' + chev('#fff') + '</span></button>'); fc = $('#wxFaCta'); fc.addEventListener('click', () => openPro()); }
     fc.style.display = trial && !document.body.classList.contains('guest') ? '' : 'none';
     if (trial) { const used = Math.min(3, S.used != null ? S.used : Math.round(total() * 3 / 100));
-      pc.innerHTML = `<div class="wp-top"><span class="wp-t">${gstar()}Free access</span><span class="wp-tag">ACTIVE</span></div>
+      pc.innerHTML = `<div class="wp-top"><span class="wp-t">${star()}Free access</span><span class="wp-tag">ACTIVE</span></div>
       <div class="wp-fa"><span>3 free questions per day</span><span>Ends 18 Nov</span></div>`; }
-    else if (!noplan) pc.innerHTML = `<div class="wp-top"><span class="wp-t">${gstar()}You’re a Waya Believer</span><span class="wp-tag">ACTIVE</span></div>
+    else if (!noplan) pc.innerHTML = `<div class="wp-top"><span class="wp-t">${star()}You’re a Waya Believer</span><span class="wp-tag">ACTIVE</span></div>
       <div class="wp-sub"><span>Renews 30 Aug 2027</span><span>${PLANS[S.plan][0] === 'Combo Plan' ? 'Combo' : PLANS[S.plan][0]}</span></div><button class="wp-link">Manage plan${chev()}</button>`;
     else pc.innerHTML = `<svg class="wp-star" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="wpg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7065fb"/><stop offset="1" stop-color="#df59b4"/></linearGradient></defs><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" stroke="url(#wpg)" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div class="wp-t">Become a Waya Believer</div><p class="wp-d">Stock Recommendations + WayaX AI</p><button class="wp-cta">Subscribe</button>`;

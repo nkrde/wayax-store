@@ -3320,12 +3320,23 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 .me-b li+li{padding-top:10px}.me-b b{font-weight:600;color:#1e293b}
 .me-b{padding-top:10px!important}
 
-/* Menu: darker card outlines and dividers (v2) */
-#panel .m-card{border:1.4px solid #a9aeb8!important}
-#panel .m-item+.m-item{border-top-color:#bcc0c8!important}
-#panel .m-card:not(.c1) .m-item+.m-item::before{background:#bcc0c8!important;height:1.2px}
-#panel .wx-use{border:1.4px solid #a9aeb8!important}
-#panel .promo-b{border-color:#a9aeb8}
+/* Menu icons: tinted tiles with coloured icons, same as the Methodology cards */
+#panel .m-item .m-ic,#panel .m-item .m-ic.out{width:36px;height:36px;border-radius:10px;padding:0;position:relative;display:grid;place-items:center}
+#panel .m-item .m-ic img{display:none}
+#panel .m-item .m-ic::before{content:"";width:20px;height:20px;background:var(--ic);-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat}
+#panel .m-item .m-ic:has(svg)::before{display:none}
+#panel .m-item .m-ic svg{width:20px;height:20px;stroke:var(--ic)!important}#panel .m-item .m-ic svg [fill="#5f6680"],#panel .m-item .m-ic svg [fill="#3d4356"]{fill:var(--ic)!important}
+#mUsage .m-ic{background:#eff6ff!important;--ic:#2563eb;--mk:url(assets/v5/usage.svg)}
+#mScore .m-ic{background:#eff6ff!important;--ic:#2563eb;--mk:url(assets/v5/score.svg)}
+#mHowWatch .m-ic{background:#faf5ff!important;--ic:#9333ea;--mk:url(assets/v5/watch.svg)}
+#mHowSkills .m-ic{background:#ecfdf5!important;--ic:#059669;--mk:url(assets/v5/skills.svg)}
+#mApps .m-ic{background:#eff6ff!important;--ic:#2563eb;--mk:url(assets/v5/waya.svg)}
+#mAbout .m-ic{background:#faf5ff!important;--ic:#9333ea;--mk:url(assets/v5/waya.svg)}
+#mFaq .m-ic{background:#ecfdf5!important;--ic:#059669;--mk:url(assets/v5/faq.svg)}
+#mLogout .m-ic{background:#fff1f2!important;--ic:#fe587c;--mk:url(assets/v5/logout.svg)}
+#mLang .m-ic{background:#fffbeb!important;--ic:#d97706}
+#mBytes .m-ic{background:#fff1f2!important;--ic:#fe587c}
+#panel #mScore .m-ic::before{width:26px;height:26px}#panel #mApps .m-ic::before,#panel #mAbout .m-ic::before{width:16px;height:16px}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */

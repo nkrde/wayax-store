@@ -7220,21 +7220,22 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
     energy*=Math.exp(-dt*1.5);
     const amp=reduce?0:energy*16, idle=0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    const top=cur, col=3; ctx.globalAlpha=.55;
-    for(let x=0;x<W;x+=col){ // field in slices so the ripple bends the colour
-      const dy=wave(x,t,amp)+idle*Math.sin(x/W*6.28+t*.9);
-      const h=Math.max(H-top+40,FH); ctx.drawImage(field,x*dpr,0,col*dpr,field.height,x,top+dy,col,h);
-    }
-    ctx.globalAlpha=1;
+    const top=cur, col=3;
     // grid of Waya marks, only inside the colour, pushed by the same ripple
     const gap=15, mw=MW, mh=mark.height/dpr;
     for(let y=top+edge(W/2)*0-4; y<H; y+=gap){
       const row=Math.round((y-top)/gap);
       for(let x=(row%2?gap/2:0)+6; x<W; x+=gap){
-        const d=y-top; if(d<60) continue;
-        const k=Math.min(1,(d-60)/260), push=wave(x,t,amp)*1.25+Math.cos(x/W*9-t*7.2)*amp*.25*(d/240);
-        ctx.globalAlpha=.04+.14*k; ctx.drawImage(mark,x-mw/2,y+push+idle*Math.sin(x/W*6.28+t*.9),mw,mh);
+        const d=(y-top)/FH; if(d<=0) continue;
+        const k=d>=1?1:d<.68?d/.68*.85:.85+(d-.68)/.32*.15, push=wave(x,t,amp)*1.25+Math.cos(x/W*9-t*7.2)*amp*.25*(d*FH/240);
+        ctx.globalAlpha=.3*k; ctx.drawImage(mark,x-mw/2,y+push+idle*Math.sin(x/W*6.28+t*.9),mw,mh);
       }
+    }
+    ctx.globalAlpha=1;
+    ctx.globalAlpha=.55;
+    for(let x=0;x<W;x+=col){ // field in slices so the ripple bends the colour
+      const dy=wave(x,t,amp)+idle*Math.sin(x/W*6.28+t*.9);
+      const h=Math.max(H-top+40,FH); ctx.drawImage(field,x*dpr,0,col*dpr,field.height,x,top+dy,col,h);
     }
     ctx.globalAlpha=1;
     const moving=Math.abs(tg-cur)>.4||energy>.02;

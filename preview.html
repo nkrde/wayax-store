@@ -3363,6 +3363,14 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
 #ai .greet .gs-l i{width:8px;height:8px;border-radius:50%;background:#10a36e}
 #ai .greet .gs-ra{letter-spacing:.3px}
 #ai .greet p.g-disc{white-space:nowrap;width:max-content;position:relative;left:50%;transform:translateX(-50%);margin:8px 0 0;font:400 12px/1.55 Inter,sans-serif;color:#6b7080;letter-spacing:.2px}
+
+/* Greeting type hierarchy: H1 32 > subtitle 17 > meta 12 (minimum) */
+#ai .greet h1{font:700 32px/1.12 Sora,sans-serif!important;letter-spacing:-1px!important;color:#14152a}
+#ai .greet .gtxt>p:not(.g-disc){font:400 17px/1.4 Inter,sans-serif!important;color:#5b6074!important;margin-top:6px!important}
+#ai .greet .g-sebi{margin-top:28px!important;font:400 12px/1.3 Inter,sans-serif!important;color:#5b6074!important;gap:10px}
+#ai .greet .gs-l{font:700 12px/1.3 Inter,sans-serif!important;letter-spacing:.8px!important;color:#4a4f63}
+#ai .greet .gs-ra{font:500 12px/1.3 Inter,sans-serif!important;color:#6b7080}
+#ai .greet p.g-disc{margin-top:10px!important;font:400 12px/1.6 Inter,sans-serif!important;color:#7a7f92!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
@@ -7243,6 +7251,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
     ctx.globalAlpha=.55;
     const rh=3, fh=field.height/dpr; if(!tmp||tmp.width!==cv.width||tmp.height!==cv.height){tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tc=tmp.getContext('2d');}
     tc.setTransform(dpr,0,0,dpr,0,0); tc.clearRect(0,0,W,H);
+    tc.drawImage(field,0,top,W,fh); if(false)
     for(let y=0;y<fh;y+=rh){ // field in rows, each row stretched to meet the next, so the ripple rises without seams
       const y0=top+y+wave(y,t,amp), y1=top+y+rh+wave(y+rh,t,amp);
       tc.drawImage(field,0,y*dpr,field.width,Math.min(rh,fh-y)*dpr,0,y0,W,Math.max(.5,y1-y0)+.4);

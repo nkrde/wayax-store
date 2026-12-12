@@ -7173,7 +7173,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
   // Waya mark (from logo.svg), drawn as one monochrome path
   const L=new Path2D('M10.33 9.84V41.43L5.93 31.52C5.86 31.36 5.77 31.22 5.66 31.1L.41 25.13C.15 24.82 0 24.43 0 24.03V0L9.77 8.6C10.13 8.91 10.33 9.37 10.33 9.84Z');
   const C=new Path2D('M22.98 10.75V43.98C22.98 44.9 22.23 45.65 21.29 45.65H13.84C12.91 45.65 12.15 44.9 12.15 43.98V10.75C12.15 9.83 12.91 9.09 13.84 9.09H21.29C22.23 9.09 22.98 9.83 22.98 10.75Z');
-  let REST=null,W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
+  let DA=0,REST=null,W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
   const MW=7; // mark width in css px
   function makeMark(){
     const s=MW/35.2, m=document.createElement('canvas'); m.width=Math.ceil(MW*dpr)+2; m.height=Math.ceil(45.7*s*dpr)+2;
@@ -7217,8 +7217,8 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
     raf=0; if(!W && !size()) return;
     const t=(now-t0)/1000, dt=Math.min(.05,(now-last)/1000||.016); last=now;
     if(REST===null) target(); const tg=target(); cur+= (tg-cur)*Math.min(1,dt*9);
-    energy*=Math.exp(-dt*1.5);
-    const amp=reduce?0:energy*16, idle=0;
+    energy*=Math.exp(-dt*1.05); const want=(ai.classList.contains('kbf')||document.body.classList.contains('kb'))?1:0; DA+=(want-DA)*Math.min(1,dt*(want?3.2:5));
+    const amp=reduce?0:energy*30, idle=0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     const top=cur, col=3;
     // grid of Waya marks, only inside the colour, pushed by the same ripple
@@ -7227,8 +7227,8 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
       const row=Math.round((y-top)/gap);
       for(let x=(row%2?gap/2:0)+6; x<W; x+=gap){
         const d=(y-top)/FH; if(d<=0) continue;
-        const k=d>=1?1:d<.68?d/.68*.85:.85+(d-.68)/.32*.15, push=wave(x,t,amp)*1.25+Math.cos(x/W*9-t*7.2)*amp*.25*(d*FH/240);
-        const f=Math.pow(k,3.2); if(f<.02) continue; ctx.globalAlpha=.34*f; ctx.beginPath(); ctx.arc(x,y+push,1.25,0,6.2832); ctx.fill();
+        const k=d>=1?1:d<.68?d/.68*.85:.85+(d-.68)/.32*.15, push=wave(x,t,amp)*1.6+Math.cos(x/W*9-t*7.2)*amp*.25*(d*FH/240);
+        const f=Math.pow(k,3.2)*DA; if(f<.02) continue; ctx.globalAlpha=.42*f; ctx.beginPath(); ctx.arc(x,y+push,1.25,0,6.2832); ctx.fill();
       }
     }
     ctx.globalAlpha=1;
@@ -7238,7 +7238,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
       const h=Math.max(H-top+40,FH); ctx.drawImage(field,x*dpr,0,col*dpr,field.height,x,top+dy,col,h);
     }
     ctx.globalAlpha=1;
-    const moving=Math.abs(tg-cur)>.4||energy>.02;
+    const moving=Math.abs(tg-cur)>.4||energy>.02||Math.abs(want-DA)>.01;
     if(moving) raf=requestAnimationFrame(frame);
   }
   function kick(e){ energy=Math.max(energy,e); if(!raf) raf=requestAnimationFrame(frame); }

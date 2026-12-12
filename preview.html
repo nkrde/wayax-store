@@ -7248,7 +7248,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
       }
     }
     ctx.globalAlpha=1;
-    ctx.globalAlpha=.55;
+    ctx.globalAlpha=.55+.22*DA; // a touch deeper while the search bar is active
     const rh=3, fh=field.height/dpr; if(!tmp||tmp.width!==cv.width||tmp.height!==cv.height){tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tc=tmp.getContext('2d');}
     tc.setTransform(dpr,0,0,dpr,0,0); tc.clearRect(0,0,W,H);
     tc.drawImage(field,0,top,W,fh); if(false)
@@ -7259,7 +7259,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
     const yb=top+fh+wave(fh,t,amp); if(yb<H) tc.drawImage(field,0,field.height-2,field.width,2,0,yb-.4,W,H-yb+40);
     ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(tmp,0,0); ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.globalAlpha=1;
-    if(amp>.3){ // soft rings of light spreading from the bottom-centre
+    if(false){ // soft rings (off) of light spreading from the bottom-centre
       ctx.globalCompositeOperation='lighter';
       for(let i=0;i<4;i++){ const r=((t*6/(Math.PI*2))*120+i*120)%(H*1.1); const a=.16*energy*Math.max(0,1-r/(H*1.1));
         const g=ctx.createRadialGradient(W/2,H,Math.max(0,r-34),W/2,H,r+34); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,'rgba(255,255,255,'+a+')'); g.addColorStop(1,'rgba(255,255,255,0)');

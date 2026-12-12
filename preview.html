@@ -7180,7 +7180,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
   // Waya mark (from logo.svg), drawn as one monochrome path
   const L=new Path2D('M10.33 9.84V41.43L5.93 31.52C5.86 31.36 5.77 31.22 5.66 31.1L.41 25.13C.15 24.82 0 24.43 0 24.03V0L9.77 8.6C10.13 8.91 10.33 9.37 10.33 9.84Z');
   const C=new Path2D('M22.98 10.75V43.98C22.98 44.9 22.23 45.65 21.29 45.65H13.84C12.91 45.65 12.15 44.9 12.15 43.98V10.75C12.15 9.83 12.91 9.09 13.84 9.09H21.29C22.23 9.09 22.98 9.83 22.98 10.75Z');
-  let DA=0,REST=null,W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
+  let tmp=null,tc=null,DA=0,REST=null,W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
   const MW=7; // mark width in css px
   function makeMark(){
     const s=MW/35.2, m=document.createElement('canvas'); m.width=Math.ceil(MW*dpr)+2; m.height=Math.ceil(45.7*s*dpr)+2;
@@ -7217,15 +7217,15 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
   function target(){ // the arch's side edges sit ~18px above the top of the chat box
     const a=ai.getBoundingClientRect(), b=comp.getBoundingClientRect(); if(!document.body.classList.contains('kb')) REST=(a.height-FH)-(b.top-a.top); return b.top-a.top+REST;
   }
-  function wave(x,t,amp){ // travelling ripple, bigger in the middle
-    return amp*Math.sin(x/W*Math.PI*2.2-t*7.2)*(0.55+0.45*Math.sin(x/W*Math.PI));
+  function wave(y,t,amp){ // ripple travelling from the bottom up (y = px from the field top)
+    return amp*Math.sin(y/170*Math.PI*2+t*6)*(0.35+0.65*Math.min(1,Math.max(0,y/FH)));
   }
   function frame(now){
     raf=0; if(!W && !size()) return;
     const t=(now-t0)/1000, dt=Math.min(.05,(now-last)/1000||.016); last=now;
     if(REST===null) target(); const tg=target(); cur+= (tg-cur)*Math.min(1,dt*9);
     energy*=Math.exp(-dt*1.05); const want=(ai.classList.contains('kbf')||document.body.classList.contains('kb'))?1:0; DA+=(want-DA)*Math.min(1,dt*(want?3.2:5));
-    const amp=reduce?0:energy*30, idle=0;
+    const amp=reduce?0:energy*22, idle=0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     const top=cur, col=3;
     // grid of Waya marks, only inside the colour, pushed by the same ripple
@@ -7234,16 +7234,20 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
       const row=Math.round((y-top)/gap);
       for(let x=(row%2?gap/2:0)+6; x<W; x+=gap){
         const d=(y-top)/FH; if(d<=0) continue;
-        const k=d>=1?1:d<.68?d/.68*.85:.85+(d-.68)/.32*.15, push=wave(x,t,amp)*1.6+Math.cos(x/W*9-t*7.2)*amp*.25*(d*FH/240);
+        const k=d>=1?1:d<.68?d/.68*.85:.85+(d-.68)/.32*.15, push=wave(y-top,t,amp)*1.4;
         const f=Math.pow(k,3.2)*DA; if(f<.02) continue; ctx.globalAlpha=.42*f; ctx.beginPath(); ctx.arc(x,y+push,1.25,0,6.2832); ctx.fill();
       }
     }
     ctx.globalAlpha=1;
     ctx.globalAlpha=.55;
-    for(let x=0;x<W;x+=col){ // field in slices so the ripple bends the colour
-      const dy=wave(x,t,amp)+idle*Math.sin(x/W*6.28+t*.9);
-      const h=Math.max(H-top+40,FH); ctx.drawImage(field,x*dpr,0,col*dpr,field.height,x,top+dy,col,h);
+    const rh=3, fh=field.height/dpr; if(!tmp||tmp.width!==cv.width||tmp.height!==cv.height){tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tc=tmp.getContext('2d');}
+    tc.setTransform(dpr,0,0,dpr,0,0); tc.clearRect(0,0,W,H);
+    for(let y=0;y<fh;y+=rh){ // field in rows, each row stretched to meet the next, so the ripple rises without seams
+      const y0=top+y+wave(y,t,amp), y1=top+y+rh+wave(y+rh,t,amp);
+      tc.drawImage(field,0,y*dpr,field.width,Math.min(rh,fh-y)*dpr,0,y0,W,Math.max(.5,y1-y0)+.4);
     }
+    const yb=top+fh+wave(fh,t,amp); if(yb<H) tc.drawImage(field,0,field.height-2,field.width,2,0,yb-.4,W,H-yb+40);
+    ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(tmp,0,0); ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.globalAlpha=1;
     const moving=Math.abs(tg-cur)>.4||energy>.02||Math.abs(want-DA)>.01;
     if(moving) raf=requestAnimationFrame(frame);

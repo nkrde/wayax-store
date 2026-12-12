@@ -3352,6 +3352,10 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 #ai .gxf .gx-idle,#ai .gxf .gx-blue,#ai .gxf .gx-green{display:none!important}
 #ai .wfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease}
 #ai.chatting .wfx{opacity:0}
+
+/* keyboard open: logo + greeting fade out slowly */
+#ai .greet{transition:top .3s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
+body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-bezier(.2,.8,.2,1),opacity .9s ease!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
@@ -7169,16 +7173,16 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   // Waya mark (from logo.svg), drawn as one monochrome path
   const L=new Path2D('M10.33 9.84V41.43L5.93 31.52C5.86 31.36 5.77 31.22 5.66 31.1L.41 25.13C.15 24.82 0 24.43 0 24.03V0L9.77 8.6C10.13 8.91 10.33 9.37 10.33 9.84Z');
   const C=new Path2D('M22.98 10.75V43.98C22.98 44.9 22.23 45.65 21.29 45.65H13.84C12.91 45.65 12.15 44.9 12.15 43.98V10.75C12.15 9.83 12.91 9.09 13.84 9.09H21.29C22.23 9.09 22.98 9.83 22.98 10.75Z');
-  let W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
-  const MW=8.4; // mark width in css px
+  let REST=null,W=0,H=0,dpr=1,field=null,mark=null,base=0,cur=0,energy=0,t0=performance.now(),raf=0,lastKb=false,last=0;
+  const MW=7; // mark width in css px
   function makeMark(){
     const s=MW/35.2, m=document.createElement('canvas'); m.width=Math.ceil(MW*dpr)+2; m.height=Math.ceil(45.7*s*dpr)+2;
     const c=m.getContext('2d'); c.scale(s*dpr,s*dpr); c.translate(1/(s*dpr),1/(s*dpr)); c.fillStyle='#5b5f8f';
     c.fill(L); c.fill(C); c.save(); c.translate(35.14,0); c.scale(-1,1); c.fill(L); c.restore(); mark=m;
   }
   // the colour field, drawn once per size: arch top edge, soft feather, pastel teal/blue/lavender + a little amber
-  const FH=420, DIP=84;
-  function edge(x){const u=x/W*2-1;return DIP*Math.pow(1-u*u,1.6)} // 0 at sides, DIP in the middle
+  const FH=430, DIP=0;
+  function edge(x){return 0} // 0 at sides, DIP in the middle
   function makeField(){
     const f=document.createElement('canvas'); f.width=Math.round(W*dpr); f.height=Math.round(FH*dpr);
     const c=f.getContext('2d'); c.scale(dpr,dpr);
@@ -7192,8 +7196,8 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     rad(W*.95,FH*.05,W*.55,FH*.55,[[0,'rgba(195,120,245,.85)'],[.7,'rgba(195,120,245,0)'],[1,'rgba(195,120,245,0)']]);
     // fade in from the arched edge downward, column by column
     const mk=document.createElement('canvas'); mk.width=f.width; mk.height=f.height; const m=mk.getContext('2d'); m.scale(dpr,dpr);
-    for(let x=0;x<W;x+=2){const e=edge(x),a=m.createLinearGradient(0,e,0,e+70);
-      a.addColorStop(0,'rgba(0,0,0,0)');a.addColorStop(.5,'rgba(0,0,0,.7)');a.addColorStop(1,'rgba(0,0,0,1)');m.fillStyle=a;m.fillRect(x,0,2,FH);}
+    for(let x=0;x<W;x+=2){const e=edge(x),a=m.createLinearGradient(0,0,0,FH);
+      a.addColorStop(0,'rgba(0,0,0,0)');a.addColorStop(.68,'rgba(0,0,0,.85)');a.addColorStop(1,'rgba(0,0,0,1)');m.fillStyle=a;m.fillRect(x,0,2,FH);}
     c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='destination-in'; c.drawImage(mk,0,0); c.setTransform(dpr,0,0,dpr,0,0);
 
     field=f;
@@ -7204,7 +7208,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); makeMark(); makeField(); return true;
   }
   function target(){ // the arch's side edges sit ~18px above the top of the chat box
-    const a=ai.getBoundingClientRect(), b=comp.getBoundingClientRect(); return b.top-a.top-46;
+    const a=ai.getBoundingClientRect(), b=comp.getBoundingClientRect(); if(!document.body.classList.contains('kb')) REST=(a.height-FH)-(b.top-a.top); return b.top-a.top+REST;
   }
   function wave(x,t,amp){ // travelling ripple, bigger in the middle
     return amp*Math.sin(x/W*Math.PI*2.2-t*7.2)*(0.55+0.45*Math.sin(x/W*Math.PI));
@@ -7212,7 +7216,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   function frame(now){
     raf=0; if(!W && !size()) return;
     const t=(now-t0)/1000, dt=Math.min(.05,(now-last)/1000||.016); last=now;
-    const tg=target(); cur+= (tg-cur)*Math.min(1,dt*9);
+    if(REST===null) target(); const tg=target(); cur+= (tg-cur)*Math.min(1,dt*9);
     energy*=Math.exp(-dt*1.5);
     const amp=reduce?0:energy*16, idle=0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
@@ -7223,13 +7227,13 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     }
     ctx.globalAlpha=1;
     // grid of Waya marks, only inside the colour, pushed by the same ripple
-    const gap=26, mw=MW, mh=mark.height/dpr;
+    const gap=15, mw=MW, mh=mark.height/dpr;
     for(let y=top+edge(W/2)*0-4; y<H; y+=gap){
       const row=Math.round((y-top)/gap);
       for(let x=(row%2?gap/2:0)+6; x<W; x+=gap){
-        const d=y-top-edge(x); if(d<14) continue;
-        const k=Math.min(1,(d-14)/90), push=wave(x,t,amp)*1.25+Math.cos(x/W*9-t*7.2)*amp*.25*(d/240);
-        ctx.globalAlpha=.07+.11*k; ctx.drawImage(mark,x-mw/2,y+push+idle*Math.sin(x/W*6.28+t*.9),mw,mh);
+        const d=y-top; if(d<60) continue;
+        const k=Math.min(1,(d-60)/260), push=wave(x,t,amp)*1.25+Math.cos(x/W*9-t*7.2)*amp*.25*(d/240);
+        ctx.globalAlpha=.04+.14*k; ctx.drawImage(mark,x-mw/2,y+push+idle*Math.sin(x/W*6.28+t*.9),mw,mh);
       }
     }
     ctx.globalAlpha=1;
@@ -7238,7 +7242,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   }
   function kick(e){ energy=Math.max(energy,e); if(!raf) raf=requestAnimationFrame(frame); }
   new ResizeObserver(()=>{ if(size()) kick(0); }).observe(ai);
-  ask&&ask.addEventListener('focus',()=>kick(1)); ask&&ask.addEventListener('blur',()=>kick(.7));
+  ask&&ask.addEventListener('focus',()=>{ai.classList.add('kbf');kick(1)}); ask&&ask.addEventListener('blur',()=>{ai.classList.remove('kbf');kick(.7)});
   new MutationObserver(()=>{const k=document.body.classList.contains('kb'); if(k!==lastKb){lastKb=k;kick(1)}}).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) kick(0) });
   setTimeout(()=>{ if(size()){ cur=target(); kick(0);} },60);

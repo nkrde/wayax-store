@@ -7182,18 +7182,20 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
   function makeField(){
     const f=document.createElement('canvas'); f.width=Math.round(W*dpr); f.height=Math.round(FH*dpr);
     const c=f.getContext('2d'); c.scale(dpr,dpr);
-    const g=c.createLinearGradient(0,0,W,0);
-    g.addColorStop(0,'#9fece2'); g.addColorStop(.26,'#aacdfa'); g.addColorStop(.5,'#cfbff9');
-    g.addColorStop(.7,'#fbe3c0'); g.addColorStop(.82,'#bccbf8'); g.addColorStop(1,'#9fe9e3');
+    // original home colours: blue-to-violet base, teal bloom low right, violet glow top right
+    const ang=20*Math.PI/180, dx=Math.sin(ang)*W, dy=Math.cos(ang)*FH;
+    const g=c.createLinearGradient(W/2-dx/2,FH/2+dy/2,W/2+dx/2,FH/2-dy/2);
+    g.addColorStop(0,'#4fb6ea'); g.addColorStop(.45,'#4aa6e6'); g.addColorStop(.75,'#5d95df'); g.addColorStop(1,'#8a7ff0');
     c.fillStyle=g; c.fillRect(0,0,W,FH);
+    const rad=(cx,cy,rx,ry,stops)=>{c.save();c.translate(cx,cy);c.scale(1,ry/rx);const r=c.createRadialGradient(0,0,0,0,0,rx);stops.forEach(([o,col])=>r.addColorStop(o,col));c.fillStyle=r;c.fillRect(-cx,-cy*rx/ry,W,FH*rx/ry);c.restore();};
+    rad(W*.7,FH*.8,W*.75,FH*.85,[[0,'#5ff3e6'],[.45,'rgba(95,243,230,.55)'],[.8,'rgba(95,243,230,0)'],[1,'rgba(95,243,230,0)']]);
+    rad(W*.95,FH*.05,W*.55,FH*.55,[[0,'rgba(195,120,245,.85)'],[.7,'rgba(195,120,245,0)'],[1,'rgba(195,120,245,0)']]);
     // fade in from the arched edge downward, column by column
     const mk=document.createElement('canvas'); mk.width=f.width; mk.height=f.height; const m=mk.getContext('2d'); m.scale(dpr,dpr);
     for(let x=0;x<W;x+=2){const e=edge(x),a=m.createLinearGradient(0,e,0,e+70);
       a.addColorStop(0,'rgba(0,0,0,0)');a.addColorStop(.5,'rgba(0,0,0,.7)');a.addColorStop(1,'rgba(0,0,0,1)');m.fillStyle=a;m.fillRect(x,0,2,FH);}
     c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='destination-in'; c.drawImage(mk,0,0); c.setTransform(dpr,0,0,dpr,0,0);
-    // a slightly deeper wash low down
-    c.globalCompositeOperation='source-atop'; const v=c.createLinearGradient(0,FH-170,0,FH);
-    v.addColorStop(0,'rgba(120,170,240,0)'); v.addColorStop(1,'rgba(120,170,240,.22)'); c.fillStyle=v; c.fillRect(0,0,W,FH);
+
     field=f;
   }
   function size(){
@@ -7214,7 +7216,7 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
     energy*=Math.exp(-dt*1.5);
     const amp=reduce?0:energy*16, idle=0;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    const top=cur, col=3; ctx.globalAlpha=.82;
+    const top=cur, col=3; ctx.globalAlpha=.55;
     for(let x=0;x<W;x+=col){ // field in slices so the ripple bends the colour
       const dy=wave(x,t,amp)+idle*Math.sin(x/W*6.28+t*.9);
       const h=Math.max(H-top+40,FH); ctx.drawImage(field,x*dpr,0,col*dpr,field.height,x,top+dy,col,h);

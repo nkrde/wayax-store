@@ -3356,6 +3356,13 @@ html[data-rnav=glass] #rsNav button.on{flex-grow:1;width:auto;color:#fff;font-we
 /* keyboard open: logo + greeting fade out slowly */
 #ai .greet{transition:top .3s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
 body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-bezier(.2,.8,.2,1),opacity .9s ease!important}
+
+/* Home greeting: SEBI line + risk note */
+#ai .greet .g-sebi{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;width:max-content;margin:22px auto 0;position:relative;left:50%;transform:translateX(-50%);font:400 12.5px/1.3 Inter,sans-serif;color:#6b7080}
+#ai .greet .gs-l{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.9px;font-size:11.5px}
+#ai .greet .gs-l i{width:8px;height:8px;border-radius:50%;background:#10a36e}
+#ai .greet .gs-ra{letter-spacing:.3px}
+#ai .greet p.g-disc{white-space:nowrap;width:max-content;position:relative;left:50%;transform:translateX(-50%);margin:8px 0 0;font:400 12px/1.55 Inter,sans-serif;color:#6b7080;letter-spacing:.2px}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
@@ -3852,7 +3859,7 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
     </div>
     <div class="greet" id="greet">
       <img src="assets/ai/logo-t.svg" alt="">
-      <div class="gtxt"><h1>Hey <span class="uname">Rahul</span></h1><p>Welcome to Waya<span class="gx" style="background-image:linear-gradient(108.73deg,#7065fb 26.447%,#df59b4 84.367%);font-weight:700">X</span> AI</p></div>
+      <div class="gtxt"><h1>Hey <span class="uname">Rahul</span></h1><p>Welcome to Waya<span class="gx" style="background-image:linear-gradient(108.73deg,#7065fb 26.447%,#df59b4 84.367%);font-weight:700">X</span> AI</p><div class="g-sebi"><span class="gs-l"><i></i>SEBI REGISTERED ANALYST</span><span class="gs-ra">RA INH000010876</span></div><p class="g-disc">Investments are subject to market risk.<br>Past performance is not indicative of future results.</p></div>
     </div>
     <div class="chat" id="chat"></div>
     <form class="composer" id="composer" autocomplete="off">

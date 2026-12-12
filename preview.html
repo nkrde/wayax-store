@@ -3371,6 +3371,14 @@ body.kb #ai .greet,#ai.kbf .greet{opacity:0!important;transition:top .3s cubic-b
 #ai .greet .gs-l{font:700 12px/1.3 Inter,sans-serif!important;letter-spacing:.8px!important;color:#4a4f63}
 #ai .greet .gs-ra{font:500 12px/1.3 Inter,sans-serif!important;color:#6b7080}
 #ai .greet p.g-disc{margin-top:10px!important;font:400 12px/1.6 Inter,sans-serif!important;color:#7a7f92!important}
+
+/* Search bar active: a little taller, inner elements scale with it */
+#ai .composer,#ai .composer .send,#ai .composer .eff,#ai .composer .plus,#ai .composer textarea{transition:height .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),border-radius .35s,padding .35s,font-size .35s,transform .35s cubic-bezier(.2,.8,.2,1),bottom .22s ease}
+html #ai.kbf .composer{height:68px!important;border-radius:34px!important;padding-left:18px!important;padding-right:8px!important}
+html #ai.kbf .composer .send{width:52px!important;height:52px!important}
+html #ai.kbf .composer .eff{height:32px!important;padding:0 14px!important;font-size:13px!important}
+html #ai.kbf .composer .plus{transform:scale(1.14)}
+html #ai.kbf .composer textarea{font-size:17px!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */

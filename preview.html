@@ -3382,6 +3382,10 @@ html #ai.kbf .composer textarea{font-size:17px!important}
 
 html #ai.kbf .composer{align-items:center!important}
 html #ai.kbf .composer .plus,html #ai.kbf .composer .eff,html #ai.kbf .composer .send,html #ai.kbf .composer textarea{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
+
+/* grow together with the keyboard: one shared transition, also while body.kb is set */
+html #ai .composer,html body.kb #ai .composer{transition:bottom .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),border-radius .28s cubic-bezier(.2,.8,.2,1),padding .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1)!important}
+html #ai .composer .send,html #ai .composer .eff,html #ai .composer .plus,html #ai .composer textarea{transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),font-size .28s cubic-bezier(.2,.8,.2,1),padding .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)!important}
 </style>
 <script>
 /* small phones: draw the 390-wide app and scale it to the screen width (transform, works the same on iOS and Android) */
